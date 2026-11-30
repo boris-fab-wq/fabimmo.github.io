@@ -35,7 +35,7 @@ var IMMOBLES={venda:[
   detalls:'3 hab. · 1 bany · 81,50 m² útils · Porxo i pati',
   descripcio:'⏳ Habitatge en procés de rehabilitació integral a tocar de la plaça Farners. Ho tindràs tot a peu: comerços, escoles i serveis.\n\n✨ Què ofereix:\n▪️ Planta baixa amb pati\n▪️ Sala-menjador-cuina oberta amb sortida directa al pati\n▪️ 3 habitacions\n▪️ Bany complet\n▪️ Galeria\n\nUna distribució pensada per al dia a dia, amb acabats d\'obra nova.',
   fitxa:[['Planta','Baixa'],['Estat','En rehabilitació integral'],['Superfície construïda','101,25 m²'],['Superfície útil','81,50 m²'],['Dormitoris','3'],['Banys','1'],['Exterior','Pati'],['Galeria','Sí']],
-  fotos:[[P+'sala-cuina.jpg','Sala amb la cuina al fons'],[P+'planol.jpg','Plànol de l\'habitatge'],[P+'sala-pati.jpg','Sala amb sortida al pati'],[P+'pati.jpg','Porxo i pati'],[P+'facana.jpg','Façana de l\'edifici']]},
+  fotos:[[P+'facana.jpg','Façana de l\'edifici'],[P+'sala-cuina.jpg','Sala amb la cuina al fons'],[P+'dormitori.jpg','Dormitori'],[P+'planol.jpg','Plànol de l\'habitatge']]},
  pis({titol:'Planta baixa A amb pati de 112 m²',preu:'220.500 €',detalls:'3 hab. · 2 banys · 62,73 m² útils · Pati 112,84 m²',
   desc:'Es comercialitza l\'habitatge de planta baixa A de Residencial Salt III: 62,73 m² útils amb 3 dormitoris, 2 banys i un pati privat de 112,84 m².',
   fitxa:[['Planta','Baixa'],['Superfície construïda','79,30 m²'],['Superfície útil','62,73 m²'],['Dormitoris','3'],['Banys','2'],['Pati privat','112,84 m²']],
