@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valoració gratuïta del seu immoble · FAB Serveis Immobiliaris</title>
+<meta name="description" content="Demani una valoració gratuïta i sense compromís del seu immoble a Santa Coloma de Farners i Girona. FAB Serveis Immobiliaris.">
+<meta name="theme-color" content="#13285B">
+<link rel="icon" type="image/png" href="logo-web.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#13285B;background:#FFFFFF}
+h1,h2{font-family:Montserrat,system-ui,sans-serif;margin:0}
+p{margin:0}
+a{color:#13285B}a:hover{color:#A8500C}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #E8832F;outline-offset:2px}
+[hidden]{display:none!important}
+.camp{display:flex;flex-direction:column;gap:8px}
+.camp label,.camp legend{font-size:14px;font-weight:600;padding:0}
+.camp input,.camp textarea{width:100%;box-sizing:border-box;font-family:Inter,sans-serif;font-size:16px;padding:14px 16px;border:1px solid #7B88A8;border-radius:6px;background:#FFFFFF;color:#13285B}
+.opcions{display:flex;flex-wrap:wrap;gap:10px;border:0;margin:0;padding:0}
+.opcions label{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;background:#FFFFFF;border:1px solid #7B88A8;border-radius:6px;padding:12px 14px;cursor:pointer}
+.opcions input{accent-color:#E8832F;width:18px;height:18px;margin:0}
+.opcions label:has(input:checked){border-color:#E8832F;box-shadow:0 0 0 1px #E8832F}
+</style>
+</head>
+<body>
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E3E8F2">
+<div style="max-width: 1100px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="display: block; line-height: 0"><img src="logo-web.png" alt="FAB Serveis Immobiliaris, inici" style="height: 60px; width: auto; display: block"></a>
+<a href="tel:+34650369778" style="font-size: 15px; font-weight: 700; text-decoration: none; background: #13285B; color: #FFFFFF; padding: 10px 16px; border-radius: 6px">650 369 778</a>
+</div>
+</header>
+
+<main>
+<section style="background: #13285B; position: relative; overflow: hidden; z-index: 0">
+<svg viewBox="0 0 1560 360" aria-hidden="true" style="position: absolute; right: 0; bottom: 0; width: 760px; max-width: 90%; height: auto; z-index: -1; opacity: 0.35; color: #FFFFFF">
+<path d="M0 235 L740 77 V360 M608 360 V145 L875 216 V360 M1250 360 V118 L1355 88 V360 M1355 205 L1559 142" fill="none" stroke="#E8832F" stroke-width="6" stroke-linejoin="round"></path>
+<path d="M797 360 V133 L1080 203 V360 M1080 258 L1208 222 M1208 360 V3 L1425 75 V360 M1355 208 L1559 258" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"></path>
+</svg>
+<div style="max-width: 1100px; margin: 0 auto; padding: 56px 24px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #F2A25E">SANTA COLOMA DE FARNERS · GIRONA</span>
+<h1 style="font-size: clamp(32px, 8vw, 48px); line-height: 1.1; font-weight: 800; color: #FFFFFF">Valoració <span style="color: #E8832F">gratuïta</span> del seu immoble</h1>
+<p style="font-size: 18px; line-height: 1.6; color: #D3DBEE; max-width: 620px">Vol vendre, llogar o comprar? Deixi'ns les seves dades i el trucarem sense cap compromís.</p>
+</div>
+</section>
+
+<section style="background: #F3F5FA">
+<div style="max-width: 720px; margin: 0 auto; padding: 40px 24px 72px; box-sizing: border-box">
+<form id="valForm" style="background: #FFFFFF; border-radius: 12px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 1px 3px rgba(19,40,91,0.12)">
+<div class="camp"><label for="nom">Nom i cognoms</label><input id="nom" type="text" required autocomplete="name"></div>
+<div class="camp"><label for="telefon">Telèfon</label><input id="telefon" type="tel" required autocomplete="tel" inputmode="tel"></div>
+<div class="camp"><label for="correu">Correu electrònic <span style="font-weight: 400; color: #5A6788">(opcional)</span></label><input id="correu" type="email" autocomplete="email"></div>
+<fieldset class="camp opcions-wrap" style="border: 0; margin: 0; padding: 0">
+<legend style="margin-bottom: 8px">Què necessita?</legend>
+<div class="opcions">
+<label><input type="radio" name="necessitat" value="Vendre" required checked> Vendre</label>
+<label><input type="radio" name="necessitat" value="Llogar el meu immoble"> Llogar el meu immoble</label>
+<label><input type="radio" name="necessitat" value="Comprar"> Comprar</label>
+<label><input type="radio" name="necessitat" value="Administració de la meva comunitat"> Administració de la meva comunitat</label>
+</div>
+</fieldset>
+<div class="camp"><label for="poblacio">A quina població?</label><input id="poblacio" type="text" required autocomplete="address-level2" placeholder="Ex.: Santa Coloma de Farners"></div>
+<div class="camp"><label for="comentaris">Vol afegir alguna cosa? <span style="font-weight: 400; color: #5A6788">(opcional)</span></label><textarea id="comentaris" rows="3" style="resize: vertical"></textarea></div>
+<input type="checkbox" id="botcheck" tabindex="-1" autocomplete="off" style="display: none">
+<button type="submit" id="send" style="font-family: Montserrat, sans-serif; font-size: 17px; font-weight: 700; border: 0; cursor: pointer; background: #E8832F; color: #13285B; padding: 16px 28px; border-radius: 6px">Demani la valoració gratuïta</button>
+<p id="formStatus" role="status" aria-live="polite" style="font-size: 15px; color: #3E4C70"></p>
+</form>
+<div id="gracies" hidden style="background: #FFFFFF; border-radius: 12px; padding: 40px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 1px 3px rgba(19,40,91,0.12)">
+<h2 style="font-size: 26px; font-weight: 800">Gràcies!</h2>
+<p style="font-size: 17px; line-height: 1.6; color: #3E4C70">Hem rebut les seves dades i el trucarem aviat. Si li corre pressa, truqui'ns al <a href="tel:+34650369778" style="font-weight: 700">650 369 778</a>.</p>
+<a href="immobles.html?op=venda" style="align-self: flex-start; font-size: 16px; font-weight: 700; text-decoration: none; background: #13285B; color: #FFFFFF; padding: 14px 24px; border-radius: 6px">Veure els nostres immobles</a>
+</div>
+<p style="font-size: 13px; line-height: 1.5; color: #5A6788; margin-top: 18px">Les seves dades només s'utilitzaran per contactar-lo en relació amb aquesta sol·licitud.</p>
+</div>
+</section>
+</main>
+
+<footer style="background: #13285B; color: #D3DBEE">
+<div style="max-width: 1100px; margin: 0 auto; padding: 36px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<a href="index.html" style="line-height: 0"><img src="logo-web-clar.png" alt="FAB Serveis Immobiliaris" style="height: 54px; width: auto; display: block"></a>
+<p style="font-size: 14px; line-height: 1.6">Ctra. de Sils, 39 · Santa Coloma de Farners · <a href="mailto:boris-fab@fabimmo.com" style="color: #FFFFFF">boris-fab@fabimmo.com</a></p>
+</div>
+</footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var WEB3FORMS_KEY='ba2afb10-fc47-41fe-a4f3-07c6c401b167';
+var f=$('valForm'),st=$('formStatus'),sb=$('send');
+f.addEventListener('submit',function(e){
+  e.preventDefault();
+  if($('botcheck').checked)return;
+  var nec=(f.querySelector('input[name="necessitat"]:checked')||{}).value||'';
+  sb.disabled=true;sb.style.opacity='.6';st.style.color='#3E4C70';st.textContent='Enviant…';
+  fetch('https://api.web3forms.com/submit',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({
+      access_key:WEB3FORMS_KEY,
+      subject:'Valoració gratuïta: '+nec+' · '+$('poblacio').value,
+      from_name:'Web FAB · Formulari de valoració',
+      name:$('nom').value,
+      phone:$('telefon').value,
+      email:$('correu').value||'(no indicat)',
+      necessitat:nec,
+      poblacio:$('poblacio').value,
+      message:$('comentaris').value||'(sense comentaris)'
+    })
+  }).then(function(r){return r.json()}).then(function(d){
+    if(!d.success)throw new Error(d.message||'error');
+    try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'Valoració enviada: '+nec,title:'Valoració enviada',event:true})}catch(_){}
+    f.hidden=true;$('gracies').hidden=false;$('gracies').scrollIntoView({behavior:'smooth',block:'center'});
+  }).catch(function(){
+    sb.disabled=false;sb.style.opacity='';st.style.color='#B42318';
+    st.innerHTML='No s\'ha pogut enviar. Truqui\'ns al <a href="tel:+34650369778">650 369 778</a> o escrigui\'ns a <a href="mailto:boris-fab@fabimmo.com">boris-fab@fabimmo.com</a>.';
+  });
+});
+})();
+</script>
+<!-- Estadístiques de visites (GoatCounter, sense galetes) -->
+<script data-goatcounter="https://fabimmo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
