@@ -37,13 +37,17 @@ var IMMOBLES={venda:[
   detalls:'3 hab. · 1 bany · 81,50 m² útils · Porxo i pati',
   descripcio:'⏳ Habitatge en procés de rehabilitació integral a tocar de la plaça Farners. Ho tindràs tot a peu: comerços, escoles i serveis.\n\n✨ Què ofereix:\n▪️ Planta baixa amb pati\n▪️ Sala-menjador-cuina oberta amb sortida directa al pati\n▪️ 3 habitacions\n▪️ Bany complet\n▪️ Galeria\n\nUna distribució pensada per al dia a dia, amb acabats d\'obra nova.',
   fitxa:[['Planta','Baixa'],['Estat','En rehabilitació integral'],['Superfície construïda','101,25 m²'],['Superfície útil','81,50 m²'],['Dormitoris','3'],['Banys','1'],['Exterior','Pati'],['Galeria','Sí']],
-  fotos:[[P+'facana.jpg','Façana de l\'edifici'],[P+'sala-cuina.jpg','Sala amb la cuina al fons'],[P+'dormitori.jpg','Dormitori'],[P+'planol.jpg','Plànol de l\'habitatge']]},
+  fotos:[[P+'facana.jpg','Façana de l\'edifici'],[P+'sala-cuina.jpg','Sala amb la cuina al fons'],[P+'dormitori.jpg','Dormitori'],[P+'planol.jpg','Plànol de l\'habitatge']]}
+],lloguer:[]};
+
+// Casa d'Anglès: retirada de la web de moment (30-11-2026). Per tornar-la a publicar, afegir CASA_ANGLES a la llista de venda.
+var CASA_ANGLES=
  {etiqueta:'CASA AMB PATI',tipus:['Cases'],estat:'En rehabilitació',fotosReals:true,municipi:'Anglès',titol:'Casa en procés de rehabilitació a Anglès',poblacio:'Anglès (Girona)',preu:'350.000 €',
   detalls:'4 hab. · 2 banys · Despatx · Pati i balcó',
   descripcio:'🏡 Casa de dues plantes amb pati, en procés de rehabilitació integral. S\'entrega totalment reformada, amb acabats d\'obra nova i a punt per entrar a viure.\n\n✨ Què ofereix:\n\nPlanta baixa\n▪️ Sala-menjador amb sortida directa al pati\n▪️ Cuina oberta\n▪️ 1 habitació\n▪️ Bany complet\n\nPlanta primera\n▪️ 3 habitacions\n▪️ Despatx\n▪️ Bany complet\n▪️ Sortida a balcó\n\nEn total, 4 habitacions, 2 banys i un despatx, amb espai exterior a les dues plantes. Una casa àmplia i pensada per al dia a dia, en un poble tranquil i ben comunicat.',
   fitxa:[['Tipus','Casa'],['Plantes','2 (baixa + primera)'],['Estat','En rehabilitació integral · s\'entrega reformada'],['Dormitoris','4'],['Banys','2'],['Despatx','Sí'],['Exterior','Pati i balcó']],
   fotos:[[A+'facana-pati.jpg','Pati i façana posterior'],[A+'sala-cuina-pati.jpg','Sala-menjador i cuina oberta amb sortida al pati'],[A+'cuina.jpg','Cuina'],[A+'dormitori.jpg','Habitació amb sortida al balcó'],[A+'bany.jpg','Bany complet']]}
-],lloguer:[]};
+;
 
 // Residencial Salt III (pisos i local): retirats de la web de moment (30-11-2026).
 // Per tornar-los a publicar, afegir ...SALT_III a la llista de venda.
