@@ -73,7 +73,10 @@ var SING={'Pisos':'Pis','Cases':'Casa','Locals':'Local','Pàrquings':'Pàrquing'
 function tipusTxt(it){var t=(it.tipus||[]).slice().sort(function(a,b){return (a==='Obra nova')-(b==='Obra nova')});return t.map(function(x){return SING[x]||x}).join(' · ')}
 function fotos(it){return it.fotos||(it.imatge?[[it.imatge,it.titol]]:[])}
 function missatge(it){return 'Hola, voldria rebre més informació sobre: '+it.titol+(it.promocio?' · '+it.promocio:'')+(it.municipi?' ('+it.municipi+')':'')+', '+it.preu+'.'}
+// Compta a GoatCounter quins anuncis s'obren i quantes peticions d'informació es fan
+function gc(acc,it){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:acc+': '+it.titol+(it.municipi?' ('+it.municipi+')':''),title:acc,event:true})}catch(e){}}
 function askInfo(it){
+  gc('Demani informació',it);
   closeIm();
   var m=$('missatge');
   if(m&&$('contactForm')){if(!m.value)m.value=missatge(it);var s=$('servei');if(s)s.selectedIndex=0;var c=$('contacte');if(c)c.scrollIntoView({behavior:'smooth'});return}
@@ -126,6 +129,7 @@ function show(i){
   var nx=new Image();nx.src=f[(idx+1)%f.length][0];
 }
 function openIm(it){
+  gc('Anunci obert',it);
   setup();cur=it;lastFocus=document.activeElement;var f=fotos(it);
   $('imEtiqueta').textContent=[it.etiqueta,it.estat&&it.estat.toUpperCase()].filter(Boolean).join(' · ');$('imTipus').textContent=tipusTxt(it);$('imTipus').hidden=!it.tipus;$('imPreu').textContent=it.preu||'';$('imTitol').textContent=it.titol||'';
   $('imPoblacio').textContent=it.poblacio||'';$('imDesc').textContent=it.descripcio||it.detalls||'';
