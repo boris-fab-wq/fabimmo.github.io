@@ -23,6 +23,7 @@ function fB(p){return [['Planta',p],['Superfície construïda','79,30 m²'],['Su
 function dA(n){return 'Es comercialitza el pis '+n+' de Residencial Salt III: 64,96 m² útils amb saló-menjador de 20,83 m² amb sortida a terrassa, cuina independent, 3 dormitoris i 2 banys.'}
 function dB(n){return 'Es comercialitza el pis '+n+' de Residencial Salt III: 63,84 m² útils amb saló-menjador de 19,97 m² amb sortida a terrassa, cuina independent, 3 dormitoris i 2 banys.'}
 var L='immobles/loft-santa-coloma/';
+var P='immobles/planta-baixa-prat/';
 var IMMOBLES={venda:[
  {etiqueta:'LOFT REFORMAT',municipi:'Santa Coloma de Farners',titol:'Loft totalment reformat amb balcó',poblacio:'Santa Coloma de Farners (Girona)',preu:'87.000 €',
   detalls:'Estudi · 1 bany · 1a planta · Balcó',
@@ -30,6 +31,11 @@ var IMMOBLES={venda:[
   descripcio:'Loft a la primera planta (sense ascensor), al costat de l\'estació d\'autobusos i a pocs minuts dels centres esportius i de les escoles. És un estudi totalment reformat: espai obert i lluminós amb sortida a balcó, cuina equipada amb placa d\'inducció, forn i microones, bany amb plat de dutxa, armari encastat, aire condicionat i safareig. A més, tota la instal·lació elèctrica de la comunitat és nova.',
   fitxa:[['Tipus','Loft / estudi'],['Planta','1a (sense ascensor)'],['Estat','Totalment reformat'],['Banys','1'],['Cuina','Equipada (inducció, forn i microones)'],['Climatització','Aire condicionat'],['Aigua calenta','Termo elèctric'],['Exterior','Balcó'],['Instal·lació elèctrica comunitat','Nova']],
   fotos:[[L+'sala-balco.jpg','Espai principal amb sortida al balcó'],[L+'sala-cuina.jpg','Espai obert amb cuina'],[L+'sala-passadis.jpg','Vista general del loft'],[L+'cuina.jpg','Cuina equipada'],[L+'cuina-2.jpg','Cuina i sortida al balcó'],[L+'cuina-armari.jpg','Cuina i armari encastat'],[L+'bany.jpg','Bany'],[L+'balco.jpg','Balcó'],[L+'balco-2.jpg','Balcó'],[L+'safareig.jpg','Safareig amb termo elèctric']]},
+ {etiqueta:'PLANTA BAIXA AMB PATI',estat:'En rehabilitació',municipi:'Santa Coloma de Farners',titol:'Planta baixa amb pati, al costat de la plaça Farners',poblacio:'Santa Coloma de Farners (Girona)',preu:'Preu a consultar',
+  detalls:'3 hab. · 1 bany · 81,50 m² útils · Porxo i pati',
+  descripcio:'Es comercialitza un habitatge en planta baixa amb pati privat, en un edifici en rehabilitació integral (antiga fàbrica Suprem), a tocar de la plaça Farners i amb comerços, escoles i serveis a peu. Té 81,50 m² útils amb una sala-menjador-cuina oberta de 30,75 m² amb sortida directa al porxo i al pati, 3 dormitoris, bany complet i galeria. Acabats d\'obra nova.',
+  fitxa:[['Planta','Baixa'],['Estat','En rehabilitació integral'],['Superfície construïda','101,25 m²'],['Superfície útil','81,50 m²'],['Sala-menjador-cuina','30,75 m²'],['Dormitoris','3 (11,30 · 10,28 · 7,25 m²)'],['Banys','1 (5,86 m²)'],['Galeria','4,85 m²'],['Porxo','6,08 m²']],
+  fotos:[[P+'sala-cuina.jpg','Sala amb la cuina al fons'],[P+'planol.jpg','Plànol de l\'habitatge'],[P+'sala-pati.jpg','Sala amb sortida al pati'],[P+'pati.jpg','Porxo i pati'],[P+'facana.jpg','Façana de l\'edifici']]},
  pis({titol:'Planta baixa A amb pati de 112 m²',preu:'220.500 €',detalls:'3 hab. · 2 banys · 62,73 m² útils · Pati 112,84 m²',
   desc:'Es comercialitza l\'habitatge de planta baixa A de Residencial Salt III: 62,73 m² útils amb 3 dormitoris, 2 banys i un pati privat de 112,84 m².',
   fitxa:[['Planta','Baixa'],['Superfície construïda','79,30 m²'],['Superfície útil','62,73 m²'],['Dormitoris','3'],['Banys','2'],['Pati privat','112,84 m²']],
