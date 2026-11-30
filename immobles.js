@@ -42,7 +42,12 @@ var IMMOBLES={venda:[
   detalls:'4 hab. · 2 banys · Despatx · Pati i balcó',
   descripcio:'🏡 Casa de dues plantes amb pati, en procés de rehabilitació integral. S\'entrega totalment reformada, amb acabats d\'obra nova i a punt per entrar a viure.\n\n✨ Què ofereix:\n\nPlanta baixa\n▪️ Sala-menjador amb sortida directa al pati\n▪️ Cuina oberta\n▪️ 1 habitació\n▪️ Bany complet\n\nPlanta primera\n▪️ 3 habitacions\n▪️ Despatx\n▪️ Bany complet\n▪️ Sortida a balcó\n\nEn total, 4 habitacions, 2 banys i un despatx, amb espai exterior a les dues plantes. Una casa àmplia i pensada per al dia a dia, en un poble tranquil i ben comunicat.',
   fitxa:[['Tipus','Casa'],['Plantes','2 (baixa + primera)'],['Estat','En rehabilitació integral · s\'entrega reformada'],['Dormitoris','4'],['Banys','2'],['Despatx','Sí'],['Exterior','Pati i balcó']],
-  fotos:[[A+'facana-pati.jpg','Pati i façana posterior'],[A+'sala-cuina-pati.jpg','Sala-menjador i cuina oberta amb sortida al pati'],[A+'cuina.jpg','Cuina'],[A+'dormitori.jpg','Habitació amb sortida al balcó'],[A+'bany.jpg','Bany complet']]},
+  fotos:[[A+'facana-pati.jpg','Pati i façana posterior'],[A+'sala-cuina-pati.jpg','Sala-menjador i cuina oberta amb sortida al pati'],[A+'cuina.jpg','Cuina'],[A+'dormitori.jpg','Habitació amb sortida al balcó'],[A+'bany.jpg','Bany complet']]}
+],lloguer:[]};
+
+// Residencial Salt III (pisos i local): retirats de la web de moment (30-11-2026).
+// Per tornar-los a publicar, afegir ...SALT_III a la llista de venda.
+var SALT_III=[
  pis({titol:'Planta baixa A amb pati de 112 m²',preu:'220.500 €',detalls:'3 hab. · 2 banys · 62,73 m² útils · Pati 112,84 m²',
   desc:'Es comercialitza l\'habitatge de planta baixa A de Residencial Salt III: 62,73 m² útils amb 3 dormitoris, 2 banys i un pati privat de 112,84 m².',
   fitxa:[['Planta','Baixa'],['Superfície construïda','79,30 m²'],['Superfície útil','62,73 m²'],['Dormitoris','3'],['Banys','2'],['Pati privat','112,84 m²']],
@@ -64,7 +69,7 @@ var IMMOBLES={venda:[
  {etiqueta:'RESIDENCIAL SALT III',estat:'En rehabilitació',tipus:['Locals'],promocio:'Residencial Salt III',municipi:'Salt',titol:'Local comercial a peu de carrer',poblacio:ADR,preu:'63.000 €',detalls:'Planta baixa · 20 m² construïts',
   descripcio:'Es comercialitza el local comercial de planta baixa de Residencial Salt III: 20 m² construïts a peu de carrer.'+EDIF,
   fitxa:[['Planta','Baixa'],['Superfície construïda','20 m²']],fotos:[F.facNit,F.facDia]}
-],lloguer:[]};
+];
 
 var $=function(i){return document.getElementById(i)};
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
