@@ -24,6 +24,7 @@ function dA(n){return 'Es comercialitza el pis '+n+' de Residencial Salt III: 64
 function dB(n){return 'Es comercialitza el pis '+n+' de Residencial Salt III: 63,84 m² útils amb saló-menjador de 19,97 m² amb sortida a terrassa, cuina independent, 3 dormitoris i 2 banys.'}
 var L='immobles/loft-santa-coloma/';
 var P='immobles/planta-baixa-prat/';
+var A='immobles/casa-angles/';
 var IMMOBLES={venda:[
  {etiqueta:'LOFT REFORMAT',municipi:'Santa Coloma de Farners',titol:'Loft totalment reformat amb balcó',poblacio:'Santa Coloma de Farners (Girona)',preu:'87.000 €',
   detalls:'Estudi · 1 bany · 1a planta · Balcó',
@@ -36,6 +37,11 @@ var IMMOBLES={venda:[
   descripcio:'⏳ Habitatge en procés de rehabilitació integral a tocar de la plaça Farners. Ho tindràs tot a peu: comerços, escoles i serveis.\n\n✨ Què ofereix:\n▪️ Planta baixa amb pati\n▪️ Sala-menjador-cuina oberta amb sortida directa al pati\n▪️ 3 habitacions\n▪️ Bany complet\n▪️ Galeria\n\nUna distribució pensada per al dia a dia, amb acabats d\'obra nova.',
   fitxa:[['Planta','Baixa'],['Estat','En rehabilitació integral'],['Superfície construïda','101,25 m²'],['Superfície útil','81,50 m²'],['Dormitoris','3'],['Banys','1'],['Exterior','Pati'],['Galeria','Sí']],
   fotos:[[P+'facana.jpg','Façana de l\'edifici'],[P+'sala-cuina.jpg','Sala amb la cuina al fons'],[P+'dormitori.jpg','Dormitori'],[P+'planol.jpg','Plànol de l\'habitatge']]},
+ {etiqueta:'CASA AMB PATI',estat:'En rehabilitació',fotosReals:true,municipi:'Anglès',titol:'Casa en procés de rehabilitació a Anglès',poblacio:'Anglès (Girona)',preu:'Preu a consultar',
+  detalls:'4 hab. · 2 banys · Despatx · Pati i balcó',
+  descripcio:'🏡 Casa de dues plantes amb pati, en procés de rehabilitació integral. S\'entrega totalment reformada, amb acabats d\'obra nova i a punt per entrar a viure.\n\n✨ Què ofereix:\n\nPlanta baixa\n▪️ Sala-menjador amb sortida directa al pati\n▪️ Cuina oberta\n▪️ 1 habitació\n▪️ Bany complet\n\nPlanta primera\n▪️ 3 habitacions\n▪️ Despatx\n▪️ Bany complet\n▪️ Sortida a balcó\n\nEn total, 4 habitacions, 2 banys i un despatx, amb espai exterior a les dues plantes. Una casa àmplia i pensada per al dia a dia, en un poble tranquil i ben comunicat.',
+  fitxa:[['Tipus','Casa'],['Plantes','2 (baixa + primera)'],['Estat','En rehabilitació integral · s\'entrega reformada'],['Dormitoris','4'],['Banys','2'],['Despatx','Sí'],['Exterior','Pati i balcó']],
+  fotos:[[A+'facana-pati.jpg','Pati i façana posterior'],[A+'sala-cuina-pati.jpg','Sala-menjador i cuina oberta amb sortida al pati'],[A+'cuina.jpg','Cuina'],[A+'dormitori.jpg','Habitació amb sortida al balcó'],[A+'bany.jpg','Bany complet']]},
  pis({titol:'Planta baixa A amb pati de 112 m²',preu:'220.500 €',detalls:'3 hab. · 2 banys · 62,73 m² útils · Pati 112,84 m²',
   desc:'Es comercialitza l\'habitatge de planta baixa A de Residencial Salt III: 62,73 m² útils amb 3 dormitoris, 2 banys i un pati privat de 112,84 m².',
   fitxa:[['Planta','Baixa'],['Superfície construïda','79,30 m²'],['Superfície útil','62,73 m²'],['Dormitoris','3'],['Banys','2'],['Pati privat','112,84 m²']],
