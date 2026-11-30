@@ -15,7 +15,7 @@ var F={
 function pis(o){
   var g=[o.portada,o.planol].concat(o.extra||[]);
   [F.salo,F.cuina,F.dorm,F.facDia].forEach(function(f){if(g.indexOf(f)<0)g.push(f)});
-  return {etiqueta:'RESIDENCIAL SALT III',estat:'Sobre plànol',tipus:['Obra nova','Pisos'],promocio:'Residencial Salt III',municipi:'Salt',titol:o.titol,poblacio:ADR,preu:o.preu,detalls:o.detalls,descripcio:o.desc+EDIF,fitxa:o.fitxa,fotos:g};
+  return {etiqueta:'RESIDENCIAL SALT III',estat:'En rehabilitació',tipus:['Pisos'],promocio:'Residencial Salt III',municipi:'Salt',titol:o.titol,poblacio:ADR,preu:o.preu,detalls:o.detalls,descripcio:o.desc+EDIF,fitxa:o.fitxa,fotos:g};
 }
 var tA=[D+'tipus-a-planol.jpg','Plànol de l\'habitatge A (plantes 1a a 3a)'],t3A=[D+'tipus-a-3d.jpg','Vista 3D de l\'habitatge A'];
 var tB=[D+'tipus-b-planol.jpg','Plànol de l\'habitatge B (plantes 1a a 3a)'],t3B=[D+'tipus-b-3d.jpg','Vista 3D de l\'habitatge B'];
@@ -61,7 +61,7 @@ var IMMOBLES={venda:[
   desc:'Es comercialitza el dúplex àtic 4t B de Residencial Salt III: 85,68 m² útils en dues plantes (altell de 22,01 m² útils inclòs), 2 dormitoris, 2 banys i una terrassa de 39,24 m².',
   fitxa:[['Planta','4a + altell'],['Superfície útil total','85,68 m²'],['Altell (útil)','22,01 m²'],['Altell (construït)','32,36 m²'],['Dormitoris','2'],['Banys','2'],['Terrassa','39,24 m²']],
   portada:F.seccio,planol:[D+'4b-planol.jpg','Plànol de la planta 4a (dúplex 4t B)'],extra:[[D+'4b-altell.jpg','Plànol de l\'altell (dúplex 4t B)'],[D+'4b-3d.jpg','Vista 3D del dúplex 4t B'],F.atic]}),
- {etiqueta:'RESIDENCIAL SALT III',estat:'Sobre plànol',tipus:['Obra nova','Locals'],promocio:'Residencial Salt III',municipi:'Salt',titol:'Local comercial a peu de carrer',poblacio:ADR,preu:'63.000 €',detalls:'Planta baixa · 20 m² construïts',
+ {etiqueta:'RESIDENCIAL SALT III',estat:'En rehabilitació',tipus:['Locals'],promocio:'Residencial Salt III',municipi:'Salt',titol:'Local comercial a peu de carrer',poblacio:ADR,preu:'63.000 €',detalls:'Planta baixa · 20 m² construïts',
   descripcio:'Es comercialitza el local comercial de planta baixa de Residencial Salt III: 20 m² construïts a peu de carrer.'+EDIF,
   fitxa:[['Planta','Baixa'],['Superfície construïda','20 m²']],fotos:[F.facNit,F.facDia]}
 ],lloguer:[]};
