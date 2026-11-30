@@ -1,5 +1,6 @@
 /* FAB Serveis Immobiliaris · dades i fitxes dels immobles (compartit per index.html i immobles.html) */
 (function(){
+// tipus: un o més de TIPUS (Obra nova, Cases, Pisos, Pàrquings, Locals) per al filtre de tipus
 // Immobles: { etiqueta, municipi (per al filtre de població), titol, poblacio, preu, detalls, descripcio, fitxa:[[nom,valor]], fotos:[[fitxer,peu]] }
 // La primera foto és la portada (diferent a cada anunci); la segona, el plànol del pis.
 var D='immobles/salt-iii/';
@@ -14,7 +15,7 @@ var F={
 function pis(o){
   var g=[o.portada,o.planol].concat(o.extra||[]);
   [F.salo,F.cuina,F.dorm,F.facDia].forEach(function(f){if(g.indexOf(f)<0)g.push(f)});
-  return {etiqueta:'RESIDENCIAL SALT III',estat:'Sobre plànol',promocio:'Residencial Salt III',municipi:'Salt',titol:o.titol,poblacio:ADR,preu:o.preu,detalls:o.detalls,descripcio:o.desc+EDIF,fitxa:o.fitxa,fotos:g};
+  return {etiqueta:'RESIDENCIAL SALT III',estat:'Sobre plànol',tipus:['Obra nova','Pisos'],promocio:'Residencial Salt III',municipi:'Salt',titol:o.titol,poblacio:ADR,preu:o.preu,detalls:o.detalls,descripcio:o.desc+EDIF,fitxa:o.fitxa,fotos:g};
 }
 var tA=[D+'tipus-a-planol.jpg','Plànol de l\'habitatge A (plantes 1a a 3a)'],t3A=[D+'tipus-a-3d.jpg','Vista 3D de l\'habitatge A'];
 var tB=[D+'tipus-b-planol.jpg','Plànol de l\'habitatge B (plantes 1a a 3a)'],t3B=[D+'tipus-b-3d.jpg','Vista 3D de l\'habitatge B'];
@@ -26,18 +27,18 @@ var L='immobles/loft-santa-coloma/';
 var P='immobles/planta-baixa-prat/';
 var A='immobles/casa-angles/';
 var IMMOBLES={venda:[
- {etiqueta:'LOFT REFORMAT',municipi:'Santa Coloma de Farners',titol:'Loft totalment reformat amb balcó',poblacio:'Santa Coloma de Farners (Girona)',preu:'87.000 €',
+ {etiqueta:'LOFT REFORMAT',tipus:['Pisos'],municipi:'Santa Coloma de Farners',titol:'Loft totalment reformat amb balcó',poblacio:'Santa Coloma de Farners (Girona)',preu:'87.000 €',
   detalls:'Estudi · 1 bany · 1a planta · Balcó',
   fotosReals:true,
   descripcio:'Loft a la primera planta (sense ascensor), al costat de l\'estació d\'autobusos i a pocs minuts dels centres esportius i de les escoles. És un estudi totalment reformat: espai obert i lluminós amb sortida a balcó, cuina equipada amb placa d\'inducció, forn i microones, bany amb plat de dutxa, armari encastat, aire condicionat i safareig. A més, tota la instal·lació elèctrica de la comunitat és nova.',
   fitxa:[['Tipus','Loft / estudi'],['Planta','1a (sense ascensor)'],['Estat','Totalment reformat'],['Banys','1'],['Cuina','Equipada (inducció, forn i microones)'],['Climatització','Aire condicionat'],['Aigua calenta','Termo elèctric'],['Exterior','Balcó'],['Instal·lació elèctrica comunitat','Nova']],
   fotos:[[L+'sala-balco.jpg','Espai principal amb sortida al balcó'],[L+'sala-cuina.jpg','Espai obert amb cuina'],[L+'sala-passadis.jpg','Vista general del loft'],[L+'cuina.jpg','Cuina equipada'],[L+'cuina-2.jpg','Cuina i sortida al balcó'],[L+'cuina-armari.jpg','Cuina i armari encastat'],[L+'bany.jpg','Bany'],[L+'balco.jpg','Balcó'],[L+'balco-2.jpg','Balcó'],[L+'safareig.jpg','Safareig amb termo elèctric']]},
- {etiqueta:'PLANTA BAIXA AMB PATI',estat:'En rehabilitació',fotosReals:true,municipi:'Santa Coloma de Farners',titol:'Planta baixa amb pati, al costat de la plaça Farners',poblacio:'Santa Coloma de Farners (Girona)',preu:'295.000 €',
+ {etiqueta:'PLANTA BAIXA AMB PATI',tipus:['Pisos'],estat:'En rehabilitació',fotosReals:true,municipi:'Santa Coloma de Farners',titol:'Planta baixa amb pati, al costat de la plaça Farners',poblacio:'Santa Coloma de Farners (Girona)',preu:'295.000 €',
   detalls:'3 hab. · 1 bany · 81,50 m² útils · Porxo i pati',
   descripcio:'⏳ Habitatge en procés de rehabilitació integral a tocar de la plaça Farners. Ho tindràs tot a peu: comerços, escoles i serveis.\n\n✨ Què ofereix:\n▪️ Planta baixa amb pati\n▪️ Sala-menjador-cuina oberta amb sortida directa al pati\n▪️ 3 habitacions\n▪️ Bany complet\n▪️ Galeria\n\nUna distribució pensada per al dia a dia, amb acabats d\'obra nova.',
   fitxa:[['Planta','Baixa'],['Estat','En rehabilitació integral'],['Superfície construïda','101,25 m²'],['Superfície útil','81,50 m²'],['Dormitoris','3'],['Banys','1'],['Exterior','Pati'],['Galeria','Sí']],
   fotos:[[P+'facana.jpg','Façana de l\'edifici'],[P+'sala-cuina.jpg','Sala amb la cuina al fons'],[P+'dormitori.jpg','Dormitori'],[P+'planol.jpg','Plànol de l\'habitatge']]},
- {etiqueta:'CASA AMB PATI',estat:'En rehabilitació',fotosReals:true,municipi:'Anglès',titol:'Casa en procés de rehabilitació a Anglès',poblacio:'Anglès (Girona)',preu:'Preu a consultar',
+ {etiqueta:'CASA AMB PATI',tipus:['Cases'],estat:'En rehabilitació',fotosReals:true,municipi:'Anglès',titol:'Casa en procés de rehabilitació a Anglès',poblacio:'Anglès (Girona)',preu:'Preu a consultar',
   detalls:'4 hab. · 2 banys · Despatx · Pati i balcó',
   descripcio:'🏡 Casa de dues plantes amb pati, en procés de rehabilitació integral. S\'entrega totalment reformada, amb acabats d\'obra nova i a punt per entrar a viure.\n\n✨ Què ofereix:\n\nPlanta baixa\n▪️ Sala-menjador amb sortida directa al pati\n▪️ Cuina oberta\n▪️ 1 habitació\n▪️ Bany complet\n\nPlanta primera\n▪️ 3 habitacions\n▪️ Despatx\n▪️ Bany complet\n▪️ Sortida a balcó\n\nEn total, 4 habitacions, 2 banys i un despatx, amb espai exterior a les dues plantes. Una casa àmplia i pensada per al dia a dia, en un poble tranquil i ben comunicat.',
   fitxa:[['Tipus','Casa'],['Plantes','2 (baixa + primera)'],['Estat','En rehabilitació integral · s\'entrega reformada'],['Dormitoris','4'],['Banys','2'],['Despatx','Sí'],['Exterior','Pati i balcó']],
@@ -60,7 +61,7 @@ var IMMOBLES={venda:[
   desc:'Es comercialitza el dúplex àtic 4t B de Residencial Salt III: 85,68 m² útils en dues plantes (altell de 22,01 m² útils inclòs), 2 dormitoris, 2 banys i una terrassa de 39,24 m².',
   fitxa:[['Planta','4a + altell'],['Superfície útil total','85,68 m²'],['Altell (útil)','22,01 m²'],['Altell (construït)','32,36 m²'],['Dormitoris','2'],['Banys','2'],['Terrassa','39,24 m²']],
   portada:F.seccio,planol:[D+'4b-planol.jpg','Plànol de la planta 4a (dúplex 4t B)'],extra:[[D+'4b-altell.jpg','Plànol de l\'altell (dúplex 4t B)'],[D+'4b-3d.jpg','Vista 3D del dúplex 4t B'],F.atic]}),
- {etiqueta:'RESIDENCIAL SALT III',estat:'Sobre plànol',promocio:'Residencial Salt III',municipi:'Salt',titol:'Local comercial a peu de carrer',poblacio:ADR,preu:'63.000 €',detalls:'Planta baixa · 20 m² construïts',
+ {etiqueta:'RESIDENCIAL SALT III',estat:'Sobre plànol',tipus:['Obra nova','Locals'],promocio:'Residencial Salt III',municipi:'Salt',titol:'Local comercial a peu de carrer',poblacio:ADR,preu:'63.000 €',detalls:'Planta baixa · 20 m² construïts',
   descripcio:'Es comercialitza el local comercial de planta baixa de Residencial Salt III: 20 m² construïts a peu de carrer.'+EDIF,
   fitxa:[['Planta','Baixa'],['Superfície construïda','20 m²']],fotos:[F.facNit,F.facDia]}
 ],lloguer:[]};
@@ -134,5 +135,5 @@ function openIm(it){
   $('imModal').hidden=false;document.body.style.overflow='hidden';show(0);$('imClose').focus();
 }
 function closeIm(){if(!ready||$('imModal').hidden)return;$('imModal').hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
-window.FAB={IMMOBLES:IMMOBLES,card:card,open:openIm};
+window.FAB={TIPUS:['Obra nova','Cases','Pisos','Pàrquings','Locals'],IMMOBLES:IMMOBLES,card:card,open:openIm};
 })();

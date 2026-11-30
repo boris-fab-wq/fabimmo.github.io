@@ -59,7 +59,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
 <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #F2A25E">ELS NOSTRES IMMOBLES</span>
 <h1 id="pTitol" style="font-size: 48px; line-height: 1.1; font-weight: 800">Immobles en <span style="color: #E8832F">venda</span></h1>
-<p id="pSub" style="font-size: 18px; line-height: 1.6; color: #D3DBEE; max-width: 640px">Triï l'operació i la població per veure els immobles disponibles, amb fotos, plànols i preu.</p>
+<p id="pSub" style="font-size: 18px; line-height: 1.6; color: #D3DBEE; max-width: 640px">Triï l'operació, el tipus d'immoble i la població per veure els immobles disponibles, amb fotos, plànols i preu.</p>
 </div>
 </section>
 
@@ -69,9 +69,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <button type="button" role="tab" class="op-tab" data-op="venda" aria-selected="true">En venda <span></span></button>
 <button type="button" role="tab" class="op-tab" data-op="lloguer" aria-selected="false">En lloguer <span></span></button>
 </div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 20px">
+<label style="display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600">Tipus
+<select id="fTip" style="font-family: Inter, sans-serif; font-size: 16px; padding: 12px 14px; border: 1px solid #7B88A8; border-radius: 6px; background: #FFFFFF; color: #13285B; min-width: 200px"></select>
+</label>
 <label style="display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600">Població
 <select id="fPob" style="font-family: Inter, sans-serif; font-size: 16px; padding: 12px 14px; border: 1px solid #7B88A8; border-radius: 6px; background: #FFFFFF; color: #13285B; min-width: 220px"></select>
 </label>
+</div>
 </div>
 </section>
 
@@ -135,25 +140,35 @@ $('menuBtn').addEventListener('click',function(){setMenu($('menuPanel').hidden)}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
 var IM=window.FAB.IMMOBLES,NOM={venda:'venda',lloguer:'lloguer'};
 var p=new URLSearchParams(location.search);
-var st={op:p.get('op')==='lloguer'?'lloguer':'venda',pob:p.get('poblacio')||''};
-function pobs(op){var c={};IM[op].forEach(function(it){var m=it.municipi||'Altres';c[m]=(c[m]||0)+1});return c}
+var st={op:p.get('op')==='lloguer'?'lloguer':'venda',pob:p.get('poblacio')||'',tip:p.get('tipus')||''};
+var TIP=window.FAB.TIPUS;
+function teTip(it,t){return !t||(it.tipus||[]).indexOf(t)>=0}
+function tePob(it,m){return !m||(it.municipi||'Altres')===m}
+function pobs(op){var c={};IM[op].forEach(function(it){if(!teTip(it,st.tip))return;var m=it.municipi||'Altres';c[m]=(c[m]||0)+1});return c}
 function draw(push){
-  var list=IM[st.op],c=pobs(st.op),sel=$('fPob');
+  var list=IM[st.op];
+  if(TIP.indexOf(st.tip)<0)st.tip='';
+  var ct={};TIP.forEach(function(t){ct[t]=list.filter(function(it){return teTip(it,t)&&tePob(it,st.pob)}).length});
+  var ts=$('fTip');
+  ts.innerHTML='<option value="">Tots els tipus ('+list.filter(function(it){return tePob(it,st.pob)}).length+')</option>'+TIP.map(function(t){return '<option value="'+t+'"'+(ct[t]?'':' disabled')+'>'+t+' ('+ct[t]+')</option>'}).join('');
+  ts.value=st.tip;
+  var c=pobs(st.op),sel=$('fPob');
   if(st.pob&&!c[st.pob])st.pob='';
-  sel.innerHTML='<option value="">Totes les poblacions ('+list.length+')</option>'+Object.keys(c).sort().map(function(m){return '<option value="'+m.replace(/"/g,'&quot;')+'">'+m+' ('+c[m]+')</option>'}).join('');
+  sel.innerHTML='<option value="">Totes les poblacions ('+list.filter(function(it){return teTip(it,st.tip)}).length+')</option>'+Object.keys(c).sort().map(function(m){return '<option value="'+m.replace(/"/g,'&quot;')+'">'+m+' ('+c[m]+')</option>'}).join('');
   sel.value=st.pob;
   document.querySelectorAll('.op-tab').forEach(function(t){var o=t.getAttribute('data-op');t.setAttribute('aria-selected',o===st.op);t.querySelector('span').textContent='('+IM[o].length+')'});
-  var f=list.filter(function(it){return !st.pob||(it.municipi||'Altres')===st.pob});
-  $('pTitol').innerHTML='Immobles en <span style="color: #E8832F">'+NOM[st.op]+'</span>'+(st.pob?' a '+st.pob.replace(/</g,''):'');
+  var f=list.filter(function(it){return teTip(it,st.tip)&&tePob(it,st.pob)});
+  $('pTitol').innerHTML=(st.tip||'Immobles')+' en <span style="color: #E8832F">'+NOM[st.op]+'</span>'+(st.pob?' a '+st.pob.replace(/</g,''):'');
   var g=$('pGrid');g.innerHTML='';f.forEach(function(it){g.appendChild(window.FAB.card(it))});
   $('pCount').textContent=f.length?f.length+(f.length===1?' immoble':' immobles')+(st.pob?' a '+st.pob:''):'';
   $('pEmpty').hidden=f.length>0;$('pEmptyT').textContent='Properament publicarem aquí els immobles en '+NOM[st.op];
-  document.title='Immobles en '+NOM[st.op]+(st.pob?' a '+st.pob:'')+' · FAB Serveis Immobiliaris';
-  var q='?op='+st.op+(st.pob?'&poblacio='+encodeURIComponent(st.pob):'');
+  document.title=(st.tip||'Immobles')+' en '+NOM[st.op]+(st.pob?' a '+st.pob:'')+' · FAB Serveis Immobiliaris';
+  var q='?op='+st.op+(st.tip?'&tipus='+encodeURIComponent(st.tip):'')+(st.pob?'&poblacio='+encodeURIComponent(st.pob):'');
   if(push)history.replaceState(null,'',q);
 }
-document.querySelectorAll('.op-tab').forEach(function(t){t.addEventListener('click',function(){st.op=t.getAttribute('data-op');st.pob='';draw(true)})});
+document.querySelectorAll('.op-tab').forEach(function(t){t.addEventListener('click',function(){st.op=t.getAttribute('data-op');st.pob='';st.tip='';draw(true)})});
 $('fPob').addEventListener('change',function(){st.pob=this.value;draw(true)});
+$('fTip').addEventListener('change',function(){st.tip=this.value;draw(true)});
 draw(false);
 })();
 </script>
