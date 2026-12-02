@@ -27,10 +27,10 @@ var L='immobles/loft-santa-coloma/';
 var P='immobles/planta-baixa-prat/';
 var A='immobles/casa-angles/';
 var IMMOBLES={venda:[
- {etiqueta:'LOFT REFORMAT',tipus:['Pisos'],municipi:'Santa Coloma de Farners',titol:'Loft amb acabats d\'obra nova i balcó',poblacio:'Santa Coloma de Farners (Girona)',preu:'87.000 €',
+ {etiqueta:'OBRA NOVA · INVERSIÓ',tipus:['Pisos'],municipi:'Santa Coloma de Farners',titol:'Loft amb acabats d\'obra nova i balcó',poblacio:'Santa Coloma de Farners (Girona)',preu:'87.000 €',
   detalls:'Estudi · 1 bany · 1a planta · Balcó',
   fotosReals:true,
-  descripcio:'Loft en venda amb acabats d\'obra nova, al costat de l\'estació d\'autobusos i dels centres escolars.\n\n- Bany complet\n- Cuina totalment reformada amb sortida al balcó\n- Molta llum natural\n- Primera planta sense ascensor\n\nIdeal per a inversió o per a una persona.',
+  descripcio:'Loft en venda amb acabats d\'obra nova, al costat de l\'estació d\'autobusos i dels centres escolars.\n\n- Bany complet\n- Cuina totalment reformada amb sortida al balcó\n- Molta llum natural\n- Primera planta sense ascensor\n\nIdeal per a inversió o per a una parella.',
   fitxa:[['Tipus','Loft / estudi'],['Planta','1a (sense ascensor)'],['Estat','Totalment reformat'],['Banys','1'],['Cuina','Equipada (inducció, forn i microones)'],['Climatització','Aire condicionat'],['Aigua calenta','Termo elèctric'],['Exterior','Balcó'],['Instal·lació elèctrica comunitat','Nova']],
   fotos:[[L+'sala-balco.jpg','Espai principal amb sortida al balcó'],[L+'sala-cuina.jpg','Espai obert amb cuina'],[L+'sala-passadis.jpg','Vista general del loft'],[L+'cuina.jpg','Cuina equipada'],[L+'cuina-2.jpg','Cuina i sortida al balcó'],[L+'cuina-armari.jpg','Cuina i armari encastat'],[L+'bany.jpg','Bany'],[L+'balco.jpg','Balcó'],[L+'balco-2.jpg','Balcó'],[L+'safareig.jpg','Safareig amb termo elèctric']]},
  {etiqueta:'PLANTA BAIXA AMB PATI',tipus:['Cases'],estat:'En rehabilitació',fotosReals:true,municipi:'Santa Coloma de Farners',titol:'Planta baixa amb pati, al costat de la plaça Farners',poblacio:'Santa Coloma de Farners (Girona)',preu:'295.000 €',
