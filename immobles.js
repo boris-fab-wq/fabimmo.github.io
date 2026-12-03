@@ -26,7 +26,13 @@ function dB(n){return 'Es comercialitza el pis '+n+' de Residencial Salt III: 63
 var L='immobles/loft-santa-coloma/';
 var P='immobles/planta-baixa-prat/';
 var A='immobles/casa-angles/';
+var V='immobles/pis-devesa/';
 var IMMOBLES={venda:[
+ {etiqueta:'CCEE E187 / E39',tipus:['Pisos'],fotosReals:true,municipi:'Girona',titol:'Pis amb pati de 70 m² a la Devesa, al costat del centre de Girona',poblacio:'Girona',preu:'425.000 €',
+  detalls:'2 hab. · 1 bany · 91 m² construïts · Pati de 70 m²',
+  descripcio:'Pis situat just a la Devesa, a pocs minuts a peu del centre de Girona. Està en un carrer tranquil i amb poc trànsit, i té el que més costa de trobar a la ciutat: un pati privat de 70 m².\n\nLa sala-menjador és el cor de la casa. Té bigues de fusta, una paret de pedra vista i llar de foc, i surt directament al pati. És perfecte per aprofitar l\'exterior tot l\'any.\n\nDistribució:\n- 2 habitacions dobles i àmplies\n- Cuina totalment equipada, amb molt espai d\'emmagatzematge\n- Bany complet amb dutxa\n- Espai de rentador independent amb accés des del pati\n\nAltres característiques:\n- Calefacció amb radiadors i llar de foc a la sala\n- Edifici amb pocs veïns i sense despeses de comunitat\n- Subministrament d\'aigua de pou directe\n\nUna oportunitat única per viure amb la tranquil·litat d\'una casa i tenir tots els serveis del centre a tocar.',
+  fitxa:[['Tipus','Pis'],['Superfície construïda','91 m²'],['Pati privat','70 m²'],['Dormitoris','2 dobles'],['Banys','1'],['Calefacció','Radiadors i llar de foc'],['Rentador','Sí, independent'],['Despeses de comunitat','No'],['Certificat energètic','E (187 kWh/m² any) · E (39 kg CO₂/m² any)']],
+  fotos:[[V+'sala.jpg','Sala amb llar de foc'],[V+'pati.jpg','Pati de 70 m²'],[V+'pati-2.jpg','Pati'],[V+'pati-3.jpg','Pati'],[V+'menjador.jpg','Sala-menjador amb sortida al pati'],[V+'cuina.jpg','Cuina equipada'],[V+'habitacio.jpg','Habitació doble'],[V+'habitacio-2.jpg','Habitació doble'],[V+'bany.jpg','Bany complet amb dutxa'],[V+'rentador.jpg','Rentador']]},
  {etiqueta:'OBRA NOVA · INVERSIÓ',tipus:['Pisos'],municipi:'Santa Coloma de Farners',titol:'Loft amb acabats d\'obra nova i balcó',poblacio:'Santa Coloma de Farners (Girona)',preu:'87.000 €',
   detalls:'Estudi · 1 bany · 1a planta · Balcó',
   fotosReals:true,
