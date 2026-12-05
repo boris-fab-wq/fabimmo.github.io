@@ -1,6 +1,7 @@
 /* FAB Serveis Immobiliaris · dades i fitxes dels immobles (compartit per index.html i immobles.html) */
 (function(){
 // tipus: un o més de TIPUS (Obra nova, Cases, Pisos, Pàrquings, Locals) per al filtre de tipus
+// planol:{img, ample}: activa «Dissenyi el seu espai» sobre aquest plànol (ample = metres reals que ocupa l'amplada de la imatge)
 // Immobles: { etiqueta, municipi (per al filtre de població), titol, poblacio, preu, detalls, descripcio, fitxa:[[nom,valor]], fotos:[[fitxer,peu]] }
 // La primera foto és la portada (diferent a cada anunci); la segona, el plànol del pis.
 var D='immobles/salt-iii/';
@@ -44,6 +45,7 @@ var IMMOBLES={venda:[
   detalls:'3 hab. · 1 bany · 81,50 m² útils · Porxo i pati',
   descripcio:'Habitatge en procés de rehabilitació integral a tocar de la plaça Farners. Ho tindràs tot a peu: comerços, escoles i serveis.\n\nQuè ofereix:\n- Planta baixa amb pati\n- Sala-menjador-cuina oberta amb sortida directa al pati\n- 3 habitacions\n- Bany complet\n- Galeria\n\nUna distribució pensada per al dia a dia, amb acabats d\'obra nova.',
   fitxa:[['Planta','Baixa'],['Estat','En rehabilitació integral'],['Superfície construïda','101,25 m²'],['Superfície útil','81,50 m²'],['Dormitoris','3'],['Banys','1'],['Exterior','Pati'],['Galeria','Sí']],
+  planol:{img:P+'planol.jpg',ample:17.5},
   fotos:[[P+'facana.jpg','Façana de l\'edifici'],[P+'sala-cuina.jpg','Sala amb la cuina al fons'],[P+'dormitori.jpg','Dormitori'],[P+'planol.jpg','Plànol de l\'habitatge']]}
 ],lloguer:[]};
 
@@ -123,7 +125,11 @@ var MODAL='<div id="imModal" hidden role="dialog" aria-modal="true" aria-labelle
  '<p id="imAvis" style="font-size:13px;color:#7B88A8">Imatges orientatives, no contractuals.</p>'+
  '<p id="imLegal" style="font-size:11px;line-height:1.45;color:#9AA3B8;margin:4px 0 14px"></p>'+
  '<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><a href="index.html#contacte" id="imInfoBtn" class="im-btn">Demani informació</a>'+
- '<a href="tel:+34650369778" class="im-tel">Truqui al 650 369 778</a></div></div></div></div>';
+ '<a href="tel:+34650369778" class="im-tel">Truqui al 650 369 778</a></div>'+
+ '<div id="imDz" class="im-dz"><div><strong>Dissenyi el seu espai</strong><span>Canviï la distribució sobre el plànol, hi col·loqui els mobles i enviï\'ns la proposta.</span></div>'+
+ '<button type="button" id="imDzBtn" class="im-dz-btn">Obrir l\'editor</button></div></div></div></div>';
+// Editor de distribució (disseny.js): es carrega només quan cal
+function withDz(fn){if(window.FABDisseny)return fn();var s=document.createElement('script');s.src='disseny.js?v=202612051900';s.onload=fn;document.body.appendChild(s)}
 var cur=null,idx=0,lastFocus=null,ready=false;
 function setup(){
   if(ready)return;ready=true;
@@ -132,8 +138,9 @@ function setup(){
   $('imNext').addEventListener('click',function(){show(idx+1)});
   $('imClose').addEventListener('click',closeIm);
   $('imInfoBtn').addEventListener('click',function(e){e.preventDefault();askInfo(cur)});
+  $('imDzBtn').addEventListener('click',function(){var it=cur;withDz(function(){window.FABDisseny.open(it)})});
   $('imModal').addEventListener('click',function(e){if(e.target===this)closeIm()});
-  document.addEventListener('keydown',function(e){if($('imModal').hidden)return;if(e.key==='Escape')closeIm();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
+  document.addEventListener('keydown',function(e){if($('imModal').hidden||(document.getElementById('dz')&&!document.getElementById('dz').hidden))return;if(e.key==='Escape')closeIm();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
   var tx=null;$('imMain').addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
   $('imMain').addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)show(idx+(d<0?1:-1));tx=null});
 }
@@ -156,9 +163,14 @@ function openIm(it){
   f.forEach(function(p,j){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Foto '+(j+1)+': '+p[1]);b.innerHTML='<img alt="" loading="lazy" src="'+esc(p[0])+'">';b.addEventListener('click',function(){show(j)});th.appendChild(b)});
   $('imPrev').hidden=$('imNext').hidden=f.length<2;
   $('imAvis').hidden=!!it.fotosReals;
+  $('imDz').hidden=!it.planol;
   $('imLegal').textContent=it.legal||'';$('imLegal').hidden=!it.legal;
   $('imModal').hidden=false;document.body.style.overflow='hidden';show(0);$('imClose').focus();
 }
 function closeIm(){if(!ready||$('imModal').hidden)return;$('imModal').hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+// Enllaç d'un disseny enviat (immobles.html?disseny=<immoble>.<dades>): obre l'anunci i l'editor amb el disseny
+(function(){var q=new URLSearchParams(location.search).get('disseny');if(!q)return;var k=q.indexOf('.'),id=q.slice(0,k),dades=q.slice(k+1);
+  setTimeout(function(){withDz(function(){var D=window.FABDisseny,all=IMMOBLES.venda.concat(IMMOBLES.lloguer||[]);
+    var it=all.filter(function(x){return x.planol&&D.slug(x)===id})[0];if(!it)return;openIm(it);D.open(it,D.decode(dades))})},300)})();
 window.FAB={TIPUS:['Obra nova','Cases','Pisos','Pàrquings','Locals'],IMMOBLES:IMMOBLES,card:card,open:openIm};
 })();

@@ -1,0 +1,263 @@
+/* FAB Serveis Immobiliaris · «Dissenyi el seu espai»: editor de distribució sobre el plànol de l'immoble.
+   El client hi afegeix mobles, parets noves i portes, els mou, gira i canvia de mida, i envia la proposta a FAB.
+   Cada immoble necessita planol:{img:'ruta del plànol', ample: metres reals que ocupa l'amplada de la imatge}. */
+(function(){
+var WEB3FORMS_KEY='ba2afb10-fc47-41fe-a4f3-07c6c401b167';
+var NAVY='#13285B',ORANGE='#E8832F';
+// Peces: [codi, nom, amplada m, fondària m, grup]
+var PECES=[
+ ['paret','Paret nova',1.5,0.12,'Parets i portes'],['treure','Treure paret',1.0,0.3,'Parets i portes'],['porta','Porta',0.8,0.8,'Parets i portes'],['corredissa','Porta corredissa',0.9,0.12,'Parets i portes'],
+ ['sofa','Sofà',2.0,0.9,'Sala i menjador'],['butaca','Butaca',0.8,0.8,'Sala i menjador'],['moble','Moble TV',1.6,0.45,'Sala i menjador'],['taula','Taula',1.6,0.9,'Sala i menjador'],['taulaR','Taula rodona',1.1,1.1,'Sala i menjador'],['cadira','Cadira',0.45,0.45,'Sala i menjador'],['planta','Planta',0.5,0.5,'Sala i menjador'],
+ ['llitD','Llit doble',1.5,2.0,'Dormitori'],['llitI','Llit individual',0.9,1.9,'Dormitori'],['armari','Armari',1.2,0.6,'Dormitori'],['escriptori','Escriptori',1.2,0.6,'Dormitori'],
+ ['cuina','Moble de cuina',2.4,0.6,'Cuina'],['illa','Illa de cuina',1.8,0.9,'Cuina'],['nevera','Nevera',0.6,0.65,'Cuina'],
+ ['dutxa','Dutxa',0.9,0.9,'Bany'],['banyera','Banyera',1.7,0.75,'Bany'],['wc','WC',0.4,0.65,'Bany'],['lavabo','Lavabo',0.6,0.45,'Bany']
+];
+var P={};PECES.forEach(function(p,i){P[p[0]]={i:i,nom:p[1],w:p[2],h:p[3],g:p[4]}});
+
+// Dibuix de cada peça (centrada a 0,0; unitats en metres)
+function r(x,y,w,h,ex){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"'+(ex||'')+'/>'}
+function shape(t,w,h){
+  var a=-w/2,b=-h/2,s='',m=Math.min(w,h);
+  switch(t){
+  case 'paret':return r(a,b,w,h,' fill="'+NAVY+'" stroke="none"');
+  case 'treure':return r(a,b,w,h,' fill="#FFFFFF" stroke="#B42318" stroke-dasharray="4 3"')+'<path d="M'+(-m*.25)+' '+(-m*.25)+'L'+(m*.25)+' '+(m*.25)+'M'+(m*.25)+' '+(-m*.25)+'L'+(-m*.25)+' '+(m*.25)+'" stroke="#B42318"/>';
+  case 'porta':return r(a,b,w,h,' fill="rgba(255,255,255,.01)" stroke="none"')+'<path d="M'+a+' '+(h/2)+'L'+a+' '+b+'" stroke-width="2.5"/><path d="M'+a+' '+b+'A'+w+' '+h+' 0 0 1 '+(w/2)+' '+(h/2)+'" fill="none" stroke-dasharray="4 3"/><path d="M'+a+' '+(h/2)+'L'+(w/2)+' '+(h/2)+'" stroke="'+ORANGE+'" stroke-width="3"/>';
+  case 'corredissa':return r(a,b,w,h,' fill="#FFFFFF"')+'<path d="M'+a+' 0L'+(w*.1)+' 0M'+(-w*.1)+' '+(h*.3)+'L'+(w/2)+' '+(h*.3)+'" stroke-width="2.5"/>';
+  case 'sofa':return r(a,b,w,h,' rx="0.08"')+r(a,b,w,h*.25)+r(a,b,w*.12,h)+r(w/2-w*.12,b,w*.12,h)+'<path d="M0 '+(b+h*.25)+'L0 '+(h/2)+'"/>';
+  case 'butaca':return r(a,b,w,h,' rx="0.08"')+r(a,b,w,h*.25)+r(a,b,w*.18,h)+r(w/2-w*.18,b,w*.18,h);
+  case 'moble':return r(a,b,w,h)+'<path d="M'+(a+w*.15)+' '+(h/2-h*.25)+'L'+(w/2-w*.15)+' '+(h/2-h*.25)+'" stroke-width="3"/>';
+  case 'taula':return r(a,b,w,h,' rx="0.03"');
+  case 'taulaR':return '<ellipse cx="0" cy="0" rx="'+(w/2)+'" ry="'+(h/2)+'"/>';
+  case 'cadira':return r(a,b,w,h,' rx="0.05"')+r(a,b,w,h*.18);
+  case 'planta':return '<circle r="'+(m/2)+'" fill="#E7F0DE"/><circle r="'+(m/4)+'" fill="#B9D3A1"/>';
+  case 'llitD':return r(a,b,w,h,' rx="0.04"')+r(a+w*.08,b+h*.04,w*.38,h*.14,' rx="0.05"')+r(w*.04,b+h*.04,w*.38,h*.14,' rx="0.05"')+'<path d="M'+a+' '+(b+h*.3)+'L'+(w/2)+' '+(b+h*.3)+'"/>';
+  case 'llitI':return r(a,b,w,h,' rx="0.04"')+r(a+w*.15,b+h*.04,w*.7,h*.14,' rx="0.05"')+'<path d="M'+a+' '+(b+h*.3)+'L'+(w/2)+' '+(b+h*.3)+'"/>';
+  case 'armari':return r(a,b,w,h)+'<path d="M'+a+' '+b+'L'+(w/2)+' '+(h/2)+'M'+(w/2)+' '+b+'L'+a+' '+(h/2)+'" stroke-dasharray="3 3"/>';
+  case 'escriptori':return r(a,b,w,h)+r(w/2-w*.3,b+h*.1,w*.25,h*.8,' fill="#F3F5FA"');
+  case 'cuina':
+    s=r(a,b,w,h,' fill="#F3F5FA"');
+    if(w>=1.2){var cx=a+Math.min(0.45,w*.2);s+='<circle cx="'+(cx-0.12)+'" cy="'+(-h*.15)+'" r="'+(m*.13)+'" fill="none"/><circle cx="'+(cx+0.12)+'" cy="'+(-h*.15)+'" r="'+(m*.13)+'" fill="none"/><circle cx="'+(cx-0.12)+'" cy="'+(h*.2)+'" r="'+(m*.1)+'" fill="none"/><circle cx="'+(cx+0.12)+'" cy="'+(h*.2)+'" r="'+(m*.1)+'" fill="none"/>';
+      s+=r(w/2-Math.min(0.75,w*.35),b+h*.15,Math.min(0.5,w*.25),h*.7,' rx="0.05" fill="#FFFFFF"')}
+    return s;
+  case 'illa':return r(a,b,w,h,' fill="#F3F5FA"')+r(a+w*.05,b+h*.1,w*.9,h*.8,' fill="none" stroke-dasharray="3 3"');
+  case 'nevera':return r(a,b,w,h,' fill="#F3F5FA"')+'<text x="0" y="0.06" font-size="'+(m*.3)+'" text-anchor="middle" fill="'+NAVY+'" stroke="none" font-family="Inter,sans-serif">N</text>';
+  case 'dutxa':return r(a,b,w,h,' fill="#EAF2FB"')+'<path d="M'+a+' '+b+'L'+(w/2)+' '+(h/2)+'M'+(w/2)+' '+b+'L'+a+' '+(h/2)+'"/><circle r="'+(m*.06)+'" fill="#FFFFFF"/>';
+  case 'banyera':return r(a,b,w,h,' rx="0.05"')+r(a+w*.05,b+h*.1,w*.9,h*.8,' rx="'+(h*.3)+'" fill="#EAF2FB"');
+  case 'wc':return r(a,b,w,h*.28,' rx="0.03"')+'<ellipse cx="0" cy="'+(h*.12)+'" rx="'+(w*.42)+'" ry="'+(h*.34)+'"/>';
+  case 'lavabo':return r(a,b,w,h,' rx="0.03"')+'<ellipse cx="0" cy="'+(h*.05)+'" rx="'+(w*.32)+'" ry="'+(h*.3)+'" fill="#EAF2FB"/>';
+  }
+  return r(a,b,w,h);
+}
+
+var CSS='#dz{position:fixed;inset:0;z-index:1100;background:#FFFFFF;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;color:'+NAVY+'}'+
+'#dz *{box-sizing:border-box}'+
+'#dzHead{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #E3E8F2}'+
+'#dzHead h2{font:700 18px Montserrat,sans-serif;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+'#dzHead p{margin:2px 0 0;font-size:13px;color:#5A6788;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+'.dzX{border:0;background:#F3F5FA;color:'+NAVY+';width:40px;height:40px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;flex:none}'+
+'#dzMain{flex:1;display:flex;min-height:0}'+
+'#dzPal{width:230px;flex:none;overflow-y:auto;border-right:1px solid #E3E8F2;padding:12px}'+
+'#dzPal h3{font:600 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#A8500C;margin:14px 0 6px}'+
+'#dzPal h3:first-child{margin-top:0}'+
+'.dzP{display:flex;align-items:center;gap:10px;width:100%;border:1px solid #E3E8F2;background:#FFFFFF;border-radius:6px;padding:6px 8px;margin-bottom:6px;cursor:pointer;font:500 14px Inter,sans-serif;color:'+NAVY+';text-align:left}'+
+'.dzP:hover{border-color:'+ORANGE+'}'+
+'.dzP svg{width:34px;height:26px;flex:none}'+
+'#dzWrap{flex:1;min-width:0;min-height:0;position:relative;display:flex}'+
+'#dzStage{flex:1;min-width:0;overflow:auto;background:#EEF1F7}'+
+'#dzSvg{display:block;margin:16px;background:#FFFFFF;box-shadow:0 1px 4px rgba(19,40,91,.2);touch-action:pan-x pan-y}'+
+'#dzSvg [data-i]{cursor:move;touch-action:none}'+
+'#dzSvg .dzH{cursor:nwse-resize;touch-action:none}'+
+'#dzBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid #E3E8F2}'+
+'.dzB{font:600 14px Inter,sans-serif;border:1px solid #C9D1E3;background:#FFFFFF;color:'+NAVY+';padding:9px 14px;border-radius:6px;cursor:pointer}'+
+'.dzB:disabled{opacity:.4;cursor:default}'+
+'.dzB.dzOk{background:'+ORANGE+';border-color:'+ORANGE+';font-family:Montserrat,sans-serif;font-weight:700}'+
+'#dzSel{display:flex;flex-wrap:wrap;gap:8px;align-items:center}'+
+'#dzSel span{font-size:14px;font-weight:600;margin-right:4px}'+
+'.dzSp{flex:1}'+
+'#dzZoom{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:6px;z-index:2}'+
+'#dzZoom button{width:38px;height:38px;border-radius:50%;border:0;background:#FFFFFF;color:'+NAVY+';font-size:20px;font-weight:700;box-shadow:0 1px 4px rgba(19,40,91,.3);cursor:pointer}'+
+'#dzSend{position:absolute;inset:0;background:rgba(10,20,46,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:3}'+
+'#dzSend form{background:#FFFFFF;border-radius:12px;padding:24px;width:100%;max-width:440px;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:14px}'+
+'#dzSend h3{font:700 20px Montserrat,sans-serif;margin:0}'+
+'#dzSend label{font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:6px}'+
+'#dzSend input,#dzSend textarea{font:16px Inter,sans-serif;padding:11px 12px;border:1px solid #7B88A8;border-radius:6px;color:'+NAVY+'}'+
+'#dzSend .dzOpc{font-weight:400;color:#5A6788}'+
+'#dzMsg{font-size:14px;margin:0}'+
+'@media (max-width:760px){#dzMain{flex-direction:column}#dzPal{width:auto;border-right:0;border-bottom:1px solid #E3E8F2;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:8px;flex:none}'+
+'#dzPal h3{display:none}.dzP{flex:none;width:auto;margin:0;flex-direction:column;gap:2px;font-size:11px;padding:4px 6px;max-width:84px;text-align:center}#dzHead p{display:none}#dzSvg{margin:8px}.dzB{padding:8px 10px;font-size:13px}}';
+
+var $=function(i){return document.getElementById(i)};
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function slug(it){return (it.titol+' '+(it.municipi||'')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function gc(acc,it){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:acc+': '+it.titol+(it.municipi?' ('+it.municipi+')':''),title:acc,event:true})}catch(e){}}
+// Codifica el disseny per a l'enllaç: [[peça, x, y, w, h, gir]] en centímetres
+function encode(items){var a=items.map(function(o){return [P[o.t].i,Math.round(o.x*100),Math.round(o.y*100),Math.round(o.w*100),Math.round(o.h*100),Math.round(o.r)]});
+  return btoa(JSON.stringify(a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function decode(s){try{var a=JSON.parse(atob(s.replace(/-/g,'+').replace(/_/g,'/')));return a.filter(function(v){return PECES[v[0]]}).map(function(v){return {t:PECES[v[0]][0],x:v[1]/100,y:v[2]/100,w:v[3]/100,h:v[4]/100,r:v[5]||0}})}catch(e){return null}}
+
+var it=null,items=[],sel=-1,W=10,H=10,img=null,zoom=1,fit=1,hist=[],built=false,drag=null;
+function pxm(){return fit*zoom}// píxels per metre
+function snap(){hist.push(JSON.stringify(items));if(hist.length>60)hist.shift();$('dzUndo').disabled=false}
+function save(){store('fabDisseny:'+slug(it),JSON.stringify(items))}
+
+function build(){
+  if(built)return;built=true;
+  var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
+  var pal='',g='';
+  PECES.forEach(function(p){
+    if(p[4]!==g){g=p[4];pal+='<h3>'+esc(g)+'</h3>'}
+    var k=Math.max(p[2],p[3])*1.15;
+    pal+='<button type="button" class="dzP" data-add="'+p[0]+'"><svg viewBox="'+(-k/2)+' '+(-k/2)+' '+k+' '+k+'" aria-hidden="true"><g fill="#FFFFFF" stroke="'+NAVY+'" stroke-width="1.2" vector-effect="non-scaling-stroke">'+shape(p[0],p[2],p[3]).replace(/<(rect|path|circle|ellipse)/g,'<$1 vector-effect="non-scaling-stroke"')+'</g></svg>'+esc(p[1])+'</button>';
+  });
+  document.body.insertAdjacentHTML('beforeend','<div id="dz" hidden role="dialog" aria-modal="true" aria-labelledby="dzTitol">'+
+   '<div id="dzHead"><div style="flex:1;min-width:0"><h2 id="dzTitol">Dissenyi el seu espai</h2><p>Afegeixi mobles o parets i arrossegui\'ls sobre el plànol. Toqui un element per girar-lo, canviar-ne la mida o eliminar-lo.</p></div>'+
+   '<button type="button" class="dzX" id="dzClose" aria-label="Tancar">×</button></div>'+
+   '<div id="dzMain"><div id="dzPal">'+pal+'</div>'+
+   '<div id="dzWrap"><div id="dzStage"><svg id="dzSvg" xmlns="http://www.w3.org/2000/svg"></svg></div>'+
+   '<div id="dzZoom"><button type="button" id="dzIn" aria-label="Ampliar">+</button><button type="button" id="dzOut" aria-label="Reduir">−</button></div></div></div>'+
+   '<div id="dzBar"><div id="dzSel" hidden><span id="dzSelNom"></span>'+
+   '<button type="button" class="dzB" id="dzRot">Girar 90°</button><button type="button" class="dzB" id="dzRot15">Girar 15°</button>'+
+   '<button type="button" class="dzB" id="dzDup">Duplicar</button><button type="button" class="dzB" id="dzDel">Eliminar</button></div>'+
+   '<div class="dzSp"></div><button type="button" class="dzB" id="dzUndo" disabled>Desfer</button><button type="button" class="dzB" id="dzClear">Començar de nou</button>'+
+   '<button type="button" class="dzB" id="dzPng">Descarregar imatge</button><button type="button" class="dzB dzOk" id="dzEnv">Enviar la proposta a FAB</button></div></div>');
+  $('dzPal').addEventListener('click',function(e){var b=e.target.closest('[data-add]');if(b)add(b.getAttribute('data-add'))});
+  $('dzClose').addEventListener('click',close);
+  $('dzIn').addEventListener('click',function(){setZoom(zoom*1.3)});
+  $('dzOut').addEventListener('click',function(){setZoom(zoom/1.3)});
+  $('dzRot').addEventListener('click',function(){rot(90)});
+  $('dzRot15').addEventListener('click',function(){rot(15)});
+  $('dzDup').addEventListener('click',function(){if(sel<0)return;snap();var o=JSON.parse(JSON.stringify(items[sel]));o.x+=0.3;o.y+=0.3;items.push(o);sel=items.length-1;render();save()});
+  $('dzDel').addEventListener('click',del);
+  $('dzUndo').addEventListener('click',function(){if(!hist.length)return;items=JSON.parse(hist.pop());sel=-1;render();save();$('dzUndo').disabled=!hist.length});
+  $('dzClear').addEventListener('click',function(){if(!items.length)return;snap();items=[];sel=-1;render();save()});
+  $('dzPng').addEventListener('click',png);
+  $('dzEnv').addEventListener('click',sendForm);
+  document.addEventListener('keydown',function(e){
+    if($('dz').hidden)return;
+    if(e.key==='Escape'){if($('dzSend'))$('dzSend').remove();else close();e.stopImmediatePropagation()}
+    if((e.key==='Delete'||e.key==='Backspace')&&sel>=0&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();del()}
+  },true);
+  var svg=$('dzSvg');
+  svg.addEventListener('pointerdown',down);
+  svg.addEventListener('pointermove',move);
+  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+  window.addEventListener('resize',function(){if(!$('dz').hidden){calcFit();render()}});
+}
+function calcFit(){var s=$('dzStage');var m=window.innerWidth<=760?16:32;fit=Math.max(10,Math.min((s.clientWidth-m)/W,(s.clientHeight-m)/H))}
+function setZoom(z){zoom=Math.max(0.6,Math.min(5,z));render()}
+function pt(e){var s=$('dzSvg'),p=s.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(s.getScreenCTM().inverse())}
+function tr(o){return 'translate('+o.x+' '+o.y+') rotate('+o.r+')'}
+function inner(o,i){
+  var k=14/pxm();
+  return '<g class="dzShape" fill="#FFFFFF" fill-opacity=".95" stroke="'+NAVY+'" stroke-width="1.4">'+shape(o.t,o.w,o.h).replace(/<(rect|path|circle|ellipse)/g,'<$1 vector-effect="non-scaling-stroke"')+'</g>'+
+   (i===sel?'<rect x="'+(-o.w/2-k*.3)+'" y="'+(-o.h/2-k*.3)+'" width="'+(o.w+k*.6)+'" height="'+(o.h+k*.6)+'" fill="none" stroke="'+ORANGE+'" stroke-width="2" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/>'+
+   '<circle class="dzH" data-h="'+i+'" cx="'+(o.w/2+k*.3)+'" cy="'+(o.h/2+k*.3)+'" r="'+(k*.75)+'" fill="'+ORANGE+'" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>':'');
+}
+function markup(withSel,href){
+  var s='<image href="'+esc(href)+'" x="0" y="0" width="'+W+'" height="'+H+'" preserveAspectRatio="none"/>';
+  var keep=sel;if(!withSel)sel=-1;
+  items.forEach(function(o,i){s+='<g data-i="'+i+'" transform="'+tr(o)+'">'+inner(o,i)+'</g>'});
+  sel=keep;return s;
+}
+function render(){
+  var svg=$('dzSvg');
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('width',Math.round(W*pxm()));svg.setAttribute('height',Math.round(H*pxm()));
+  svg.innerHTML=markup(true,it.planol.img);
+  var o=items[sel];$('dzSel').hidden=!o;if(o)$('dzSelNom').textContent=P[o.t].nom;
+}
+function redraw(i){var g=$('dzSvg').querySelector('[data-i="'+i+'"]');if(!g)return render();g.setAttribute('transform',tr(items[i]));
+  var o=items[i],k=14/pxm(),sh=g.querySelector('.dzShape'),h=g.querySelector('.dzH'),fr=h&&h.previousSibling;
+  if(drag&&drag.mode==='size'){sh.innerHTML=shape(o.t,o.w,o.h).replace(/<(rect|path|circle|ellipse)/g,'<$1 vector-effect="non-scaling-stroke"');
+    if(h){h.setAttribute('cx',o.w/2+k*.3);h.setAttribute('cy',o.h/2+k*.3)}
+    if(fr){fr.setAttribute('x',-o.w/2-k*.3);fr.setAttribute('y',-o.h/2-k*.3);fr.setAttribute('width',o.w+k*.6);fr.setAttribute('height',o.h+k*.6)}}
+}
+function down(e){
+  var h=e.target.closest('.dzH'),g=e.target.closest('[data-i]');
+  if(!g){if(sel>=0){sel=-1;render()}return}
+  var i=+g.getAttribute('data-i'),p=pt(e);
+  e.preventDefault();
+  if(i!==sel){sel=i;render()}
+  snap();
+  var o=items[i],a=o.r*Math.PI/180,c=Math.cos(a),sn=Math.sin(a);
+  // En canviar la mida, la cantonada oposada queda fixa
+  drag=h?{mode:'size',i:i,ax:o.x-(o.w/2*c-o.h/2*sn),ay:o.y-(o.w/2*sn+o.h/2*c)}:{mode:'move',i:i,dx:p.x-items[i].x,dy:p.y-items[i].y,moved:false};
+  try{$('dzSvg').setPointerCapture(e.pointerId)}catch(_){}
+}
+function move(e){
+  if(!drag)return;e.preventDefault();
+  var o=items[drag.i],p=pt(e);
+  if(drag.mode==='move'){o.x=Math.max(0,Math.min(W,p.x-drag.dx));o.y=Math.max(0,Math.min(H,p.y-drag.dy));drag.moved=true}
+  else{var a=o.r*Math.PI/180,c=Math.cos(a),sn=Math.sin(a),lx=p.x-drag.ax,ly=p.y-drag.ay,k=14/pxm()*.3;
+    o.w=Math.max(0.1,lx*c+ly*sn-k);o.h=Math.max(0.08,-lx*sn+ly*c-k);
+    o.x=drag.ax+(o.w/2*c-o.h/2*sn);o.y=drag.ay+(o.w/2*sn+o.h/2*c);drag.moved=true}
+  redraw(drag.i);
+}
+function up(){if(!drag)return;if(!drag.moved){hist.pop();$('dzUndo').disabled=!hist.length}else{save();render()}drag=null}
+function add(t){
+  snap();var s=$('dzStage'),sv=$('dzSvg').getBoundingClientRect(),sr=s.getBoundingClientRect();
+  var cx=(Math.max(sr.left,sv.left)+Math.min(sr.right,sv.right))/2,cy=(Math.max(sr.top,sv.top)+Math.min(sr.bottom,sv.bottom))/2;
+  var p=pt({clientX:cx,clientY:cy}),n=items.length%5*0.15;
+  items.push({t:t,x:Math.max(0,Math.min(W,p.x+n)),y:Math.max(0,Math.min(H,p.y+n)),w:P[t].w,h:P[t].h,r:0});
+  sel=items.length-1;render();save();
+}
+function rot(d){if(sel<0)return;snap();items[sel].r=(items[sel].r+d)%360;render();save()}
+function del(){if(sel<0)return;snap();items.splice(sel,1);sel=-1;render();save()}
+
+function open(item,shared){
+  if(!item||!item.planol)return;
+  build();it=item;hist=[];$('dzUndo').disabled=true;sel=-1;zoom=1;
+  var saved=null;try{saved=JSON.parse(store('fabDisseny:'+slug(it))||'null')}catch(e){}
+  items=shared||saved||[];
+  $('dzTitol').textContent='Dissenyi el seu espai · '+it.titol;
+  $('dz').hidden=false;document.body.style.overflow='hidden';
+  gc('Disseny obert',it);
+  img=new Image();img.onload=function(){W=it.planol.ample;H=W*img.naturalHeight/img.naturalWidth;calcFit();
+    // Al mòbil, el plànol s'amplia perquè ompli l'alçada i es recorre de costat
+    if(window.innerWidth<=760){var sh=$('dzStage').clientHeight-16;zoom=Math.max(1,Math.min(3,sh*0.8/(H*fit)))}
+    render();$('dzStage').scrollLeft=0};img.src=it.planol.img;
+}
+function close(){if($('dz').hidden)return;$('dz').hidden=true;var s=$('dzSend');if(s)s.remove();if(!document.getElementById('imModal')||document.getElementById('imModal').hidden)document.body.style.overflow=''}
+
+function link(){return location.origin+'/immobles.html?disseny='+slug(it)+'.'+encode(items)}
+function resum(){var c={};items.forEach(function(o){c[P[o.t].nom]=(c[P[o.t].nom]||0)+1});return Object.keys(c).map(function(k){return c[k]+' × '+k}).join(', ')||'(cap element)'}
+function sendForm(){
+  if(!items.length){alertMsg();return}
+  sel=-1;render();
+  $('dzWrap').insertAdjacentHTML('beforeend','<div id="dzSend"><form id="dzForm"><div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><h3>Enviar la proposta</h3><button type="button" class="dzX" id="dzSendX" aria-label="Tancar">×</button></div>'+
+   '<p style="margin:0;font-size:15px;line-height:1.5;color:#3E4C70">Rebrem el seu disseny i el revisarem per dir-li si és viable i què costaria.</p>'+
+   '<label>Nom i cognoms<input id="dzNom" required autocomplete="name"></label>'+
+   '<label>Telèfon<input id="dzTel" type="tel" required autocomplete="tel" inputmode="tel"></label>'+
+   '<label>Correu electrònic <span class="dzOpc">(opcional)</span><input id="dzMail" type="email" autocomplete="email"></label>'+
+   '<label>Comentaris <span class="dzOpc">(opcional)</span><textarea id="dzCom" rows="3" style="resize:vertical"></textarea></label>'+
+   '<input type="checkbox" id="dzBot" tabindex="-1" autocomplete="off" style="display:none">'+
+   '<button type="submit" class="dzB dzOk" id="dzGo" style="padding:14px 20px;font-size:16px">Enviar</button><p id="dzMsg" role="status" aria-live="polite"></p></form></div>');
+  $('dzSendX').addEventListener('click',function(){$('dzSend').remove()});
+  $('dzNom').focus();
+  $('dzForm').addEventListener('submit',function(e){
+    e.preventDefault();if($('dzBot').checked)return;
+    var b=$('dzGo'),m=$('dzMsg');b.disabled=true;m.style.color='#3E4C70';m.textContent='Enviant…';
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'Proposta de distribució: '+it.titol+(it.municipi?' ('+it.municipi+')':''),from_name:'Web FAB · Dissenyi el seu espai',
+        name:$('dzNom').value,phone:$('dzTel').value,email:$('dzMail').value||'(no indicat)',immoble:it.titol+(it.municipi?' ('+it.municipi+')':'')+' · '+it.preu,
+        elements:resum(),veure_el_disseny:link(),message:$('dzCom').value||'(sense comentaris)'})
+    }).then(function(r){return r.json()}).then(function(d){
+      if(!d.success)throw new Error(d.message||'error');
+      gc('Disseny enviat',it);
+      $('dzForm').innerHTML='<h3>Proposta enviada</h3><p style="margin:0;font-size:15px;line-height:1.5;color:#3E4C70">Gràcies. Hem rebut el seu disseny i el trucarem aviat per comentar-lo.</p><button type="button" class="dzB dzOk" id="dzFi" style="padding:12px 20px">D\'acord</button>';
+      $('dzFi').addEventListener('click',function(){$('dzSend').remove()});
+    }).catch(function(){b.disabled=false;m.style.color='#B42318';
+      m.innerHTML='No s\'ha pogut enviar. Truqui\'ns al <a href="tel:+34650369778">650 369 778</a> o escrigui\'ns a <a href="mailto:boris-fab@fabimmo.com">boris-fab@fabimmo.com</a>.'});
+  });
+}
+function alertMsg(){var b=$('dzEnv'),t=b.textContent;b.textContent='Afegeixi primer algun element';b.disabled=true;setTimeout(function(){b.textContent=t;b.disabled=false},1800)}
+function png(){
+  var nw=img.naturalWidth,nh=img.naturalHeight,c=document.createElement('canvas');c.width=nw;c.height=nh;
+  var x=c.getContext('2d');x.drawImage(img,0,0);
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+nw+'" height="'+nh+'">'+markup(false,c.toDataURL('image/jpeg',0.9))+'</svg>';
+  var u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})),im=new Image();
+  im.onload=function(){x.drawImage(im,0,0);URL.revokeObjectURL(u);c.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='disseny-'+slug(it)+'.png';document.body.appendChild(a);a.click();a.remove();gc('Disseny descarregat',it)},'image/png')};
+  im.src=u;
+}
+window.FABDisseny={open:open,slug:slug,decode:decode};
+})();
