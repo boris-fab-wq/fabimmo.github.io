@@ -11,7 +11,8 @@ var PECES=[
  ['llitD','Llit doble',1.5,2.0,'Dormitori'],['llitI','Llit individual',0.9,1.9,'Dormitori'],['armari','Armari',1.2,0.6,'Dormitori'],['escriptori','Escriptori',1.2,0.6,'Dormitori'],
  ['cuina','Moble de cuina',2.4,0.6,'Cuina'],['illa','Illa de cuina',1.8,0.9,'Cuina'],['nevera','Nevera',0.6,0.65,'Cuina'],
  ['dutxa','Dutxa',0.9,0.9,'Bany'],['banyera','Banyera',1.7,0.75,'Bany'],['wc','WC',0.4,0.65,'Bany'],['lavabo','Lavabo',0.6,0.45,'Bany'],
- ['tapar','Esborrar objecte',1.2,1.0,'Esborrar']
+ ['tapar','Esborrar objecte',1.2,1.0,'Esborrar'],
+ ['goma','Zona pintada amb la goma',0,0,'_']
 ];
 // Ordre dels grups a la paleta (les peces noves s'afegeixen al final de PECES perquè els enllaços antics continuïn funcionant)
 var GRUPS=['Esborrar','Parets i portes','Sala i menjador','Dormitori','Cuina','Bany'];
@@ -76,7 +77,11 @@ var CSS='#dz{position:fixed;inset:0;z-index:1100;background:#FFFFFF;display:flex
 '.dzB:disabled{opacity:.4;cursor:default}'+
 '.dzB.dzOk{background:'+ORANGE+';border-color:'+ORANGE+';font-family:Montserrat,sans-serif;font-weight:700}'+
 '#dzSel{display:flex;flex-wrap:wrap;gap:8px;align-items:center}'+
-'#dzSel span{font-size:14px;font-weight:600;margin-right:4px}'+
+'#dzSel span,#dzGomaOpts>span:first-child{font-size:14px;font-weight:600;margin-right:4px}'+
+'#dzGomaOpts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#dzGomaOpts[hidden]{display:none}'+
+'.dzB[aria-pressed="true"]{background:'+NAVY+';border-color:'+NAVY+';color:#FFFFFF}'+
+'#dzSw{width:28px;height:28px;border-radius:50%;border:2px solid #C9D1E3;background:conic-gradient(#E9DFD2 0 25%,#D8CBB9 0 50%,#E9DFD2 0 75%,#D8CBB9 0)}'+
+'#dzSvg.dzPaint,#dzSvg.dzPaint *{touch-action:none;cursor:crosshair}'+
 '.dzSp{flex:1}'+
 '#dzZoom{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:6px;z-index:2}'+
 '#dzZoom button{width:38px;height:38px;border-radius:50%;border:0;background:#FFFFFF;color:'+NAVY+';font-size:20px;font-weight:700;box-shadow:0 1px 4px rgba(19,40,91,.3);cursor:pointer}'+
@@ -96,10 +101,15 @@ function slug(it){return (it.titol+' '+(it.municipi||'')).toLowerCase().normaliz
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function gc(acc,it){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:acc+': '+it.titol+(it.municipi?' ('+it.municipi+')':''),title:acc,event:true})}catch(e){}}
 // Codifica el disseny per a l'enllaç: [[peça, x, y, w, h, gir]] en centímetres
-function encode(items){var a=items.map(function(o){return [P[o.t].i,Math.round(o.x*100),Math.round(o.y*100),Math.round(o.w*100),Math.round(o.h*100),Math.round(o.r)]});
+function encode(items){var a=items.map(function(o){
+    if(o.t==='goma')return [P.goma.i,parseInt(o.c.slice(1),16),Math.round(o.w*100),[].concat.apply([],o.p.map(function(q){return [Math.round(q[0]*100),Math.round(q[1]*100)]}))];
+    return [P[o.t].i,Math.round(o.x*100),Math.round(o.y*100),Math.round(o.w*100),Math.round(o.h*100),Math.round(o.r)]});
   return btoa(JSON.stringify(a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-function decode(s){try{var a=JSON.parse(atob(s.replace(/-/g,'+').replace(/_/g,'/')));return a.filter(function(v){return PECES[v[0]]}).map(function(v){return {t:PECES[v[0]][0],x:v[1]/100,y:v[2]/100,w:v[3]/100,h:v[4]/100,r:v[5]||0}})}catch(e){return null}}
+function decode(s){try{var a=JSON.parse(atob(s.replace(/-/g,'+').replace(/_/g,'/')));return a.filter(function(v){return PECES[v[0]]}).map(function(v){
+    if(PECES[v[0]][0]==='goma'){var q=[],j;for(j=0;j+1<v[3].length;j+=2)q.push([v[3][j]/100,v[3][j+1]/100]);return {t:'goma',c:'#'+('00000'+v[1].toString(16)).slice(-6),w:v[2]/100,p:q}}
+    return {t:PECES[v[0]][0],x:v[1]/100,y:v[2]/100,w:v[3]/100,h:v[4]/100,r:v[5]||0}})}catch(e){return null}}
 
+var goma=false,gomaW=0.35,gomaC=null,picking=false;
 var it=null,items=[],sel=-1,W=10,H=10,img=null,zoom=1,fit=1,hist=[],built=false,drag=null;
 // «Esborrar objecte»: color mitjà (mediana) del plànol just al voltant del pegat, perquè es confongui amb el terra
 var pix=null;
@@ -110,14 +120,24 @@ function colorFor(o){
   function at(lx,ly){var wx=o.x+lx*c-ly*sn,wy=o.y+lx*sn+ly*c,px=Math.round(wx/W*pix.width),py=Math.round(wy/H*pix.height);
     if(px<0||py<0||px>=pix.width||py>=pix.height)return;var k=(py*pix.width+px)*4;R.push(pix.data[k]);G.push(pix.data[k+1]);B.push(pix.data[k+2])}
   for(i=0;i<=n;i++){lx=-o.w/2-d+(o.w+2*d)*i/n;at(lx,-o.h/2-d);at(lx,o.h/2+d);ly=-o.h/2-d+(o.h+2*d)*i/n;at(-o.w/2-d,ly);at(o.w/2+d,ly)}
-  // Es descarten les parets blanques i les ombres: s'agafa la franja clara del terra (percentils 60-85 per lluminositat)
-  var px=R.map(function(v,j){return [v,G[j],B[j],0.3*v+0.59*G[j]+0.11*B[j]]}).filter(function(q){return q[3]<236});
-  if(!px.length)return '#E9DFD2';
+  return pickColor(R,G,B);
+}
+function hex2(v){return ('0'+Math.round(v).toString(16)).slice(-2)}
+// Es descarten les parets blanques i les ombres: s'agafa la franja clara del terra (percentils 60-85 per lluminositat)
+function pickColor(R,G,B){
+  var i,px=R.map(function(v,j){return [v,G[j],B[j],0.3*v+0.59*G[j]+0.11*B[j]]}).filter(function(q){return q[3]<236});
+  if(!px.length)return R.length?'#'+hex2(R[0])+hex2(G[0])+hex2(B[0]):'#E9DFD2';
   px.sort(function(p,q){return p[3]-q[3]});
   var lo=Math.floor(px.length*.6),hi=Math.max(lo+1,Math.ceil(px.length*.85)),t=[0,0,0];
   for(i=lo;i<hi;i++){t[0]+=px[i][0];t[1]+=px[i][1];t[2]+=px[i][2]}
-  return 'rgb('+Math.round(t[0]/(hi-lo))+','+Math.round(t[1]/(hi-lo))+','+Math.round(t[2]/(hi-lo))+')';
+  return '#'+hex2(t[0]/(hi-lo))+hex2(t[1]/(hi-lo))+hex2(t[2]/(hi-lo));
 }
+function samp(x,y,R,G,B){var px=Math.round(x/W*pix.width),py=Math.round(y/H*pix.height);if(px<0||py<0||px>=pix.width||py>=pix.height)return;var k=(py*pix.width+px)*4;R.push(pix.data[k]);G.push(pix.data[k+1]);B.push(pix.data[k+2])}
+// Goma: color del terra en dos anells al voltant del punt on es comença a pintar
+function ringColor(x,y,w){if(!pix)return '#E9DFD2';var R=[],G=[],B=[],j,a;[w*1.2,w*2.2].forEach(function(rr){for(j=0;j<36;j++){a=j*Math.PI/18;samp(x+rr*Math.cos(a),y+rr*Math.sin(a),R,G,B)}});return pickColor(R,G,B)}
+// Comptagotes: color exacte del punt (mitjana d'un quadrat petit)
+function dotColor(x,y){if(!pix)return '#E9DFD2';var R=[],G=[],B=[],d=W/pix.width,i,j;for(i=-2;i<=2;i++)for(j=-2;j<=2;j++)samp(x+i*d,y+j*d,R,G,B);if(!R.length)return '#E9DFD2';
+  var m=function(v){return v.reduce(function(a,b){return a+b},0)/v.length};return '#'+hex2(m(R))+hex2(m(G))+hex2(m(B))}
 function pxm(){return fit*zoom}// píxels per metre
 function snap(){hist.push(JSON.stringify(items));if(hist.length>60)hist.shift();$('dzUndo').disabled=false}
 function save(){store('fabDisseny:'+slug(it),JSON.stringify(items))}
@@ -131,7 +151,7 @@ function build(){
     pal+='<button type="button" class="dzP" data-add="'+p[0]+'"><svg viewBox="'+(-k/2)+' '+(-k/2)+' '+k+' '+k+'" aria-hidden="true"><g fill="#FFFFFF" stroke="'+NAVY+'" stroke-width="1.2" vector-effect="non-scaling-stroke">'+shape(p[0],p[2],p[3]).replace(/<(rect|path|circle|ellipse)/g,'<$1 vector-effect="non-scaling-stroke"')+'</g></svg>'+esc(p[1])+'</button>';
   })});
   document.body.insertAdjacentHTML('beforeend','<div id="dz" hidden role="dialog" aria-modal="true" aria-labelledby="dzTitol">'+
-   '<div id="dzHead"><div style="flex:1;min-width:0"><h2 id="dzTitol">Dissenyi el seu espai</h2><p>Afegeixi mobles o parets i arrossegui\'ls sobre el plànol. Toqui un element per girar-lo, canviar-ne la mida o eliminar-lo.</p></div>'+
+   '<div id="dzHead"><div style="flex:1;min-width:0"><h2 id="dzTitol">Dissenyi el seu espai</h2><p>Afegeixi mobles o parets i arrossegui\'ls sobre el plànol. Amb la goma, pinti a sobre dels mobles del plànol per esborrar-los.</p></div>'+
    '<button type="button" class="dzX" id="dzClose" aria-label="Tancar">×</button></div>'+
    '<div id="dzMain"><div id="dzPal">'+pal+'</div>'+
    '<div id="dzWrap"><div id="dzStage"><svg id="dzSvg" xmlns="http://www.w3.org/2000/svg"></svg></div>'+
@@ -139,9 +159,17 @@ function build(){
    '<div id="dzBar"><div id="dzSel" hidden><span id="dzSelNom"></span>'+
    '<button type="button" class="dzB" id="dzRot">Girar 90°</button><button type="button" class="dzB" id="dzRot15">Girar 15°</button>'+
    '<button type="button" class="dzB" id="dzDup">Duplicar</button><button type="button" class="dzB" id="dzDel">Eliminar</button></div>'+
-   '<div class="dzSp"></div><button type="button" class="dzB" id="dzUndo" disabled>Desfer</button><button type="button" class="dzB" id="dzClear">Començar de nou</button>'+
+   '<div id="dzGomaOpts" hidden><span>Goma</span>'+
+   '<button type="button" class="dzB" data-gw="0.15">Petita</button><button type="button" class="dzB" data-gw="0.35" aria-pressed="true">Mitjana</button><button type="button" class="dzB" data-gw="0.7">Gran</button>'+
+   '<span id="dzSw" title="Color de la goma"></span><button type="button" class="dzB" id="dzPick">Agafar color del terra</button><button type="button" class="dzB" id="dzAuto" hidden>Color automàtic</button></div>'+
+   '<div class="dzSp"></div><button type="button" class="dzB" id="dzGoma" aria-pressed="false">Goma</button><button type="button" class="dzB" id="dzUndo" disabled>Desfer</button><button type="button" class="dzB" id="dzClear">Començar de nou</button>'+
    '<button type="button" class="dzB" id="dzPng">Descarregar imatge</button><button type="button" class="dzB dzOk" id="dzEnv">Enviar la proposta a FAB</button></div></div>');
-  $('dzPal').addEventListener('click',function(e){var b=e.target.closest('[data-add]');if(b)add(b.getAttribute('data-add'))});
+  $('dzPal').addEventListener('click',function(e){var b=e.target.closest('[data-add]');if(b){setGoma(false);add(b.getAttribute('data-add'))}});
+  $('dzGoma').addEventListener('click',function(){setGoma(!goma)});
+  $('dzGomaOpts').addEventListener('click',function(e){var b=e.target.closest('[data-gw]');if(!b)return;gomaW=+b.getAttribute('data-gw');
+    $('dzGomaOpts').querySelectorAll('[data-gw]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});cursor()});
+  $('dzPick').addEventListener('click',function(){picking=!picking;$('dzPick').setAttribute('aria-pressed',picking)});
+  $('dzAuto').addEventListener('click',function(){gomaC=null;swatch()});
   $('dzClose').addEventListener('click',close);
   $('dzIn').addEventListener('click',function(){setZoom(zoom*1.3)});
   $('dzOut').addEventListener('click',function(){setZoom(zoom/1.3)});
@@ -164,6 +192,10 @@ function build(){
   svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
   window.addEventListener('resize',function(){if(!$('dz').hidden){calcFit();render()}});
 }
+function setGoma(on){goma=on;picking=false;$('dzGoma').setAttribute('aria-pressed',on);$('dzPick').setAttribute('aria-pressed',false);$('dzGomaOpts').hidden=!on;
+  $('dzSvg').classList.toggle('dzPaint',on);if(on)sel=-1;render();swatch()}
+function swatch(){$('dzSw').style.background=gomaC||'';$('dzAuto').hidden=!gomaC;$('dzSw').title=gomaC?'Color triat':'Color automàtic (el del terra del voltant)'}
+function cursor(p){var c=$('dzCur');if(!c)return;if(p){c.setAttribute('cx',p.x);c.setAttribute('cy',p.y)}c.setAttribute('r',gomaW/2)}
 function calcFit(){var s=$('dzStage');var m=window.innerWidth<=760?16:32;fit=Math.max(10,Math.min((s.clientWidth-m)/W,(s.clientHeight-m)/H))}
 function setZoom(z){zoom=Math.max(0.6,Math.min(5,z));render()}
 function pt(e){var s=$('dzSvg'),p=s.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(s.getScreenCTM().inverse())}
@@ -174,17 +206,21 @@ function inner(o,i){
    (i===sel?'<rect x="'+(-o.w/2-k*.3)+'" y="'+(-o.h/2-k*.3)+'" width="'+(o.w+k*.6)+'" height="'+(o.h+k*.6)+'" fill="none" stroke="'+ORANGE+'" stroke-width="2" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/>'+
    '<circle class="dzH" data-h="'+i+'" cx="'+(o.w/2+k*.3)+'" cy="'+(o.h/2+k*.3)+'" r="'+(k*.75)+'" fill="'+ORANGE+'" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>':'');
 }
+function pts(o){var q=o.p.map(function(v){return v[0].toFixed(3)+','+v[1].toFixed(3)});if(q.length===1)q.push((o.p[0][0]+0.001).toFixed(3)+','+o.p[0][1].toFixed(3));return q.join(' ')}
+function stroke(o,i){return '<polyline data-g="'+i+'" points="'+pts(o)+'" fill="none" stroke="'+o.c+'" stroke-width="'+o.w+'" stroke-linecap="round" stroke-linejoin="round"/>'}
 function markup(withSel,href){
   var s='<image href="'+esc(href)+'" x="0" y="0" width="'+W+'" height="'+H+'" preserveAspectRatio="none"/>';
   var keep=sel;if(!withSel)sel=-1;
-  items.forEach(function(o,i){s+='<g data-i="'+i+'" transform="'+tr(o)+'">'+inner(o,i)+'</g>'});
+  items.forEach(function(o,i){if(o.t==='goma')s+=stroke(o,i)});
+  items.forEach(function(o,i){if(o.t!=='goma')s+='<g data-i="'+i+'" transform="'+tr(o)+'">'+inner(o,i)+'</g>'});
+  if(withSel&&goma)s+='<circle id="dzCur" cx="-10" cy="-10" r="'+(gomaW/2)+'" fill="none" stroke="'+NAVY+'" stroke-width="1.5" stroke-dasharray="4 3" vector-effect="non-scaling-stroke" pointer-events="none"/>';
   sel=keep;return s;
 }
 function render(){
   var svg=$('dzSvg');
   svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('width',Math.round(W*pxm()));svg.setAttribute('height',Math.round(H*pxm()));
   svg.innerHTML=markup(true,it.planol.img);
-  var o=items[sel];$('dzSel').hidden=!o;if(o)$('dzSelNom').textContent=P[o.t].nom;
+  var o=goma?null:items[sel];$('dzSel').hidden=!o;if(o)$('dzSelNom').textContent=P[o.t].nom;
 }
 function redraw(i){var g=$('dzSvg').querySelector('[data-i="'+i+'"]');if(!g)return render();g.setAttribute('transform',tr(items[i]));
   var o=items[i],k=14/pxm(),sh=g.querySelector('.dzShape'),h=g.querySelector('.dzH'),fr=h&&h.previousSibling;
@@ -194,6 +230,14 @@ function redraw(i){var g=$('dzSvg').querySelector('[data-i="'+i+'"]');if(!g)retu
     if(fr){fr.setAttribute('x',-o.w/2-k*.3);fr.setAttribute('y',-o.h/2-k*.3);fr.setAttribute('width',o.w+k*.6);fr.setAttribute('height',o.h+k*.6)}}
 }
 function down(e){
+  if(goma){
+    var q=pt(e);e.preventDefault();
+    if(picking){gomaC=dotColor(q.x,q.y);picking=false;$('dzPick').setAttribute('aria-pressed',false);swatch();return}
+    snap();items.push({t:'goma',w:gomaW,c:gomaC||ringColor(q.x,q.y,gomaW),p:[[q.x,q.y]]});render();cursor(q);
+    drag={mode:'paint',i:items.length-1,el:$('dzSvg').querySelector('[data-g="'+(items.length-1)+'"]'),moved:true};
+    try{$('dzSvg').setPointerCapture(e.pointerId)}catch(_){}
+    return;
+  }
   var h=e.target.closest('.dzH'),g=e.target.closest('[data-i]');
   if(!g){if(sel>=0){sel=-1;render()}return}
   var i=+g.getAttribute('data-i'),p=pt(e);
@@ -206,6 +250,10 @@ function down(e){
   try{$('dzSvg').setPointerCapture(e.pointerId)}catch(_){}
 }
 function move(e){
+  if(goma){var q=pt(e);cursor(q);
+    if(drag&&drag.mode==='paint'){e.preventDefault();var o=items[drag.i],l=o.p[o.p.length-1];
+      if(Math.hypot(q.x-l[0],q.y-l[1])>o.w*0.15){o.p.push([q.x,q.y]);drag.el.setAttribute('points',pts(o))}}
+    return}
   if(!drag)return;e.preventDefault();
   var o=items[drag.i],p=pt(e);
   if(drag.mode==='move'){o.x=Math.max(0,Math.min(W,p.x-drag.dx));o.y=Math.max(0,Math.min(H,p.y-drag.dy));drag.moved=true}
@@ -214,7 +262,7 @@ function move(e){
     o.x=drag.ax+(o.w/2*c-o.h/2*sn);o.y=drag.ay+(o.w/2*sn+o.h/2*c);drag.moved=true}
   redraw(drag.i);
 }
-function up(){if(!drag)return;if(!drag.moved){hist.pop();$('dzUndo').disabled=!hist.length}else{save();render()}drag=null}
+function up(){if(!drag)return;if(drag.mode==='paint'){save();drag=null;return}if(!drag.moved){hist.pop();$('dzUndo').disabled=!hist.length}else{save();render()}drag=null}
 function add(t){
   snap();var s=$('dzStage'),sv=$('dzSvg').getBoundingClientRect(),sr=s.getBoundingClientRect();
   var cx=(Math.max(sr.left,sv.left)+Math.min(sr.right,sv.right))/2,cy=(Math.max(sr.top,sv.top)+Math.min(sr.bottom,sv.bottom))/2;
@@ -227,7 +275,7 @@ function del(){if(sel<0)return;snap();items.splice(sel,1);sel=-1;render();save()
 
 function open(item,shared){
   if(!item||!item.planol)return;
-  build();it=item;hist=[];$('dzUndo').disabled=true;sel=-1;zoom=1;
+  build();it=item;hist=[];goma=false;picking=false;$('dzGoma').setAttribute('aria-pressed',false);$('dzGomaOpts').hidden=true;$('dzSvg').classList.remove('dzPaint');$('dzUndo').disabled=true;sel=-1;zoom=1;
   var saved=null;try{saved=JSON.parse(store('fabDisseny:'+slug(it))||'null')}catch(e){}
   items=shared||saved||[];
   $('dzTitol').textContent='Dissenyi el seu espai · '+it.titol;
