@@ -16,6 +16,9 @@ var PECES=[
 ];
 // Ordre dels grups a la paleta (les peces noves s'afegeixen al final de PECES perquè els enllaços antics continuïn funcionant)
 var GRUPS=['Esborrar','Parets i portes','Sala i menjador','Dormitori','Cuina','Bany'];
+// Colors per als mobles afegits
+var COLORS=[['#FFFFFF','Blanc'],['#E8D9C0','Beix'],['#C8A27A','Fusta clara'],['#8B5E3C','Fusta fosca'],['#B8BEC9','Gris clar'],['#4A4F5C','Antracita'],['#8FB3D9','Blau'],['#A9C8A0','Verd'],['#D98C6A','Terracota'],['#E3B85C','Mostassa']];
+var NOCOLOR={paret:1,treure:1,tapar:1,porta:1};
 var P={};PECES.forEach(function(p,i){P[p[0]]={i:i,nom:p[1],w:p[2],h:p[3],g:p[4]}});
 
 // Dibuix de cada peça (centrada a 0,0; unitats en metres)
@@ -40,13 +43,13 @@ function shape(t,w,h,o){
   case 'armari':return r(a,b,w,h)+'<path d="M'+a+' '+b+'L'+(w/2)+' '+(h/2)+'M'+(w/2)+' '+b+'L'+a+' '+(h/2)+'" stroke-dasharray="3 3"/>';
   case 'escriptori':return r(a,b,w,h)+r(w/2-w*.3,b+h*.1,w*.25,h*.8,' fill="#F3F5FA"');
   case 'cuina':
-    s=r(a,b,w,h,' fill="#F3F5FA"');
+    s=r(a,b,w,h);
     if(w>=1.2){var cx=a+Math.min(0.45,w*.2);s+='<circle cx="'+(cx-0.12)+'" cy="'+(-h*.15)+'" r="'+(m*.13)+'" fill="none"/><circle cx="'+(cx+0.12)+'" cy="'+(-h*.15)+'" r="'+(m*.13)+'" fill="none"/><circle cx="'+(cx-0.12)+'" cy="'+(h*.2)+'" r="'+(m*.1)+'" fill="none"/><circle cx="'+(cx+0.12)+'" cy="'+(h*.2)+'" r="'+(m*.1)+'" fill="none"/>';
       s+=r(w/2-Math.min(0.75,w*.35),b+h*.15,Math.min(0.5,w*.25),h*.7,' rx="0.05" fill="#FFFFFF"')}
     return s;
-  case 'illa':return r(a,b,w,h,' fill="#F3F5FA"')+r(a+w*.05,b+h*.1,w*.9,h*.8,' fill="none" stroke-dasharray="3 3"');
-  case 'nevera':return r(a,b,w,h,' fill="#F3F5FA"')+'<text x="0" y="0.06" font-size="'+(m*.3)+'" text-anchor="middle" fill="'+NAVY+'" stroke="none" font-family="Inter,sans-serif">N</text>';
-  case 'dutxa':return r(a,b,w,h,' fill="#EAF2FB"')+'<path d="M'+a+' '+b+'L'+(w/2)+' '+(h/2)+'M'+(w/2)+' '+b+'L'+a+' '+(h/2)+'"/><circle r="'+(m*.06)+'" fill="#FFFFFF"/>';
+  case 'illa':return r(a,b,w,h)+r(a+w*.05,b+h*.1,w*.9,h*.8,' fill="none" stroke-dasharray="3 3"');
+  case 'nevera':return r(a,b,w,h)+'<text x="0" y="0.06" font-size="'+(m*.3)+'" text-anchor="middle" fill="'+NAVY+'" stroke="none" font-family="Inter,sans-serif">N</text>';
+  case 'dutxa':return r(a,b,w,h)+'<path d="M'+a+' '+b+'L'+(w/2)+' '+(h/2)+'M'+(w/2)+' '+b+'L'+a+' '+(h/2)+'"/><circle r="'+(m*.06)+'" fill="#FFFFFF"/>';
   case 'banyera':return r(a,b,w,h,' rx="0.05"')+r(a+w*.05,b+h*.1,w*.9,h*.8,' rx="'+(h*.3)+'" fill="#EAF2FB"');
   case 'wc':return r(a,b,w,h*.28,' rx="0.03"')+'<ellipse cx="0" cy="'+(h*.12)+'" rx="'+(w*.42)+'" ry="'+(h*.34)+'"/>';
   case 'lavabo':return r(a,b,w,h,' rx="0.03"')+'<ellipse cx="0" cy="'+(h*.05)+'" rx="'+(w*.32)+'" ry="'+(h*.3)+'" fill="#EAF2FB"/>';
@@ -78,6 +81,11 @@ var CSS='#dz{position:fixed;inset:0;z-index:1100;background:#FFFFFF;display:flex
 '.dzB.dzOk{background:'+ORANGE+';border-color:'+ORANGE+';font-family:Montserrat,sans-serif;font-weight:700}'+
 '#dzSel{display:flex;flex-wrap:wrap;gap:8px;align-items:center}'+
 '#dzSel span,#dzGomaOpts>span:first-child{font-size:14px;font-weight:600;margin-right:4px}'+
+'#dzCols{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:0 4px}#dzCols[hidden]{display:none}'+
+'.dzC{width:26px;height:26px;border-radius:50%;border:1px solid #C9D1E3;padding:0;cursor:pointer;position:relative;display:inline-block}'+
+'.dzC[aria-pressed="true"]{box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px '+ORANGE+'}'+
+'.dzCIn{background:conic-gradient(#E85A5A,#E3B85C,#A9C8A0,#8FB3D9,#B08FD9,#E85A5A);overflow:hidden}'+
+'.dzCIn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;border:0;padding:0}'+
 '#dzGomaOpts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#dzGomaOpts[hidden]{display:none}'+
 '.dzB[aria-pressed="true"]{background:'+NAVY+';border-color:'+NAVY+';color:#FFFFFF}'+
 '#dzSvg.dzPaint,#dzSvg.dzPaint *{touch-action:none;cursor:crosshair}'+
@@ -102,11 +110,11 @@ function gc(acc,it){try{if(window.goatcounter&&window.goatcounter.count)window.g
 // Codifica el disseny per a l'enllaç: [[peça, x, y, w, h, gir]] en centímetres
 function encode(items){var a=items.map(function(o){
     if(o.t==='goma')return [P.goma.i,parseInt(o.c.slice(1),16),Math.round(o.w*100),[].concat.apply([],o.p.map(function(q){return [Math.round(q[0]*100),Math.round(q[1]*100)]}))];
-    return [P[o.t].i,Math.round(o.x*100),Math.round(o.y*100),Math.round(o.w*100),Math.round(o.h*100),Math.round(o.r)]});
+    return [P[o.t].i,Math.round(o.x*100),Math.round(o.y*100),Math.round(o.w*100),Math.round(o.h*100),Math.round(o.r)].concat(o.f?[parseInt(o.f.slice(1),16)]:[])});
   return btoa(JSON.stringify(a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function decode(s){try{var a=JSON.parse(atob(s.replace(/-/g,'+').replace(/_/g,'/')));return a.filter(function(v){return PECES[v[0]]}).map(function(v){
     if(PECES[v[0]][0]==='goma'){var q=[],j;for(j=0;j+1<v[3].length;j+=2)q.push([v[3][j]/100,v[3][j+1]/100]);return {t:'goma',c:'#'+('00000'+v[1].toString(16)).slice(-6),w:v[2]/100,p:q}}
-    return {t:PECES[v[0]][0],x:v[1]/100,y:v[2]/100,w:v[3]/100,h:v[4]/100,r:v[5]||0}})}catch(e){return null}}
+    return {t:PECES[v[0]][0],x:v[1]/100,y:v[2]/100,w:v[3]/100,h:v[4]/100,r:v[5]||0,f:v[6]!=null?'#'+('00000'+v[6].toString(16)).slice(-6):undefined}})}catch(e){return null}}
 
 var goma=false,gomaW=0.35;
 var it=null,items=[],sel=-1,W=10,H=10,img=null,zoom=1,fit=1,hist=[],built=false,drag=null;
@@ -175,6 +183,8 @@ function build(){
    '<div id="dzZoom"><button type="button" id="dzIn" aria-label="Ampliar">+</button><button type="button" id="dzOut" aria-label="Reduir">−</button></div></div></div>'+
    '<div id="dzBar"><div id="dzSel" hidden><span id="dzSelNom"></span>'+
    '<button type="button" class="dzB" id="dzRot">Girar 90°</button><button type="button" class="dzB" id="dzRot15">Girar 15°</button>'+
+   '<span id="dzCols" role="group" aria-label="Color">'+COLORS.map(function(c){return '<button type="button" class="dzC" data-col="'+c[0]+'" title="'+c[1]+'" aria-label="'+c[1]+'" style="background:'+c[0]+'"></button>'}).join('')+
+   '<label class="dzC dzCIn" title="Un altre color"><input type="color" id="dzColIn" aria-label="Un altre color"></label></span>'+
    '<button type="button" class="dzB" id="dzDup">Duplicar</button><button type="button" class="dzB" id="dzDel">Eliminar</button></div>'+
    '<div id="dzGomaOpts" hidden><span>Goma</span>'+
    '<button type="button" class="dzB" data-gw="0.15">Petita</button><button type="button" class="dzB" data-gw="0.35" aria-pressed="true">Mitjana</button><button type="button" class="dzB" data-gw="0.7">Gran</button>'+
@@ -192,6 +202,9 @@ function build(){
   $('dzRot15').addEventListener('click',function(){rot(15)});
   $('dzDup').addEventListener('click',function(){if(sel<0)return;snap();var o=JSON.parse(JSON.stringify(items[sel]));o.x+=0.3;o.y+=0.3;items.push(o);sel=items.length-1;render();save()});
   $('dzDel').addEventListener('click',del);
+  $('dzCols').addEventListener('click',function(e){var b=e.target.closest('[data-col]');if(b)setColor(b.getAttribute('data-col'))});
+  $('dzColIn').addEventListener('input',function(){setColor(this.value,true)});
+  $('dzColIn').addEventListener('change',function(){colSnap=false;save()});
   $('dzUndo').addEventListener('click',function(){if(!hist.length)return;items=JSON.parse(hist.pop());sel=-1;render();save();$('dzUndo').disabled=!hist.length});
   $('dzClear').addEventListener('click',function(){if(!items.length)return;snap();items=[];sel=-1;render();save()});
   $('dzPng').addEventListener('click',png);
@@ -216,7 +229,7 @@ function pt(e){var s=$('dzSvg'),p=s.createSVGPoint();p.x=e.clientX;p.y=e.clientY
 function tr(o){return 'translate('+o.x+' '+o.y+') rotate('+o.r+')'}
 function inner(o,i){
   var k=14/pxm();
-  return '<g class="dzShape" fill="#FFFFFF" fill-opacity=".95" stroke="'+NAVY+'" stroke-width="1.4">'+shape(o.t,o.w,o.h,o).replace(/<(rect|path|circle|ellipse)/g,'<$1 vector-effect="non-scaling-stroke"')+'</g>'+
+  return '<g class="dzShape" fill="'+(o.f||'#FFFFFF')+'" fill-opacity=".95" stroke="'+NAVY+'" stroke-width="1.4">'+shape(o.t,o.w,o.h,o).replace(/<(rect|path|circle|ellipse)/g,'<$1 vector-effect="non-scaling-stroke"')+'</g>'+
    (i===sel?'<rect x="'+(-o.w/2-k*.3)+'" y="'+(-o.h/2-k*.3)+'" width="'+(o.w+k*.6)+'" height="'+(o.h+k*.6)+'" fill="none" stroke="'+ORANGE+'" stroke-width="2" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/>'+
    '<circle class="dzH" data-h="'+i+'" cx="'+(o.w/2+k*.3)+'" cy="'+(o.h/2+k*.3)+'" r="'+(k*.75)+'" fill="'+ORANGE+'" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>':'');
 }
@@ -235,7 +248,8 @@ function render(){
   $('dzImg').setAttribute('width',W);$('dzImg').setAttribute('height',H);
   updateBase();
   $('dzItems').innerHTML=markup(true,'');
-  var o=goma?null:items[sel];$('dzSel').hidden=!o;if(o)$('dzSelNom').textContent=P[o.t].nom;
+  var o=goma?null:items[sel];$('dzSel').hidden=!o;if(o){$('dzSelNom').textContent=P[o.t].nom;$('dzCols').hidden=!!NOCOLOR[o.t];var cur=(o.f||'#FFFFFF').toUpperCase();
+    $('dzCols').querySelectorAll('[data-col]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-col')===cur)});$('dzColIn').value=cur.toLowerCase()}
 }
 function redraw(i){var g=$('dzSvg').querySelector('[data-i="'+i+'"]');if(!g)return render();g.setAttribute('transform',tr(items[i]));
   var o=items[i],k=14/pxm(),sh=g.querySelector('.dzShape'),h=g.querySelector('.dzH'),fr=h&&h.previousSibling;
@@ -285,6 +299,10 @@ function add(t){
   items.push({t:t,x:Math.max(0,Math.min(W,p.x+n)),y:Math.max(0,Math.min(H,p.y+n)),w:P[t].w,h:P[t].h,r:0});
   sel=items.length-1;render();save();
 }
+// Color de l'element seleccionat (amb el selector lliure, tot l'arrossegament de color compta com un sol pas de «Desfer»)
+var colSnap=false;
+function setColor(c,live){if(sel<0)return;if(live){if(!colSnap){snap();colSnap=true}}else{snap();colSnap=false}
+  items[sel].f=c.toUpperCase()==='#FFFFFF'?undefined:c.toUpperCase();render();if(!live)save()}
 function rot(d){if(sel<0)return;snap();items[sel].r=(items[sel].r+d)%360;render();save()}
 function del(){if(sel<0)return;snap();items.splice(sel,1);sel=-1;render();save()}
 
