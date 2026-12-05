@@ -45,8 +45,8 @@ var IMMOBLES={venda:[
   detalls:'3 hab. · 1 bany · 81,50 m² útils · Porxo i pati',
   descripcio:'Habitatge en procés de rehabilitació integral a tocar de la plaça Farners. Ho tindràs tot a peu: comerços, escoles i serveis.\n\nQuè ofereix:\n- Planta baixa amb pati\n- Sala-menjador-cuina oberta amb sortida directa al pati\n- 3 habitacions\n- Bany complet\n- Galeria\n\nUna distribució pensada per al dia a dia, amb acabats d\'obra nova.',
   fitxa:[['Planta','Baixa'],['Estat','En rehabilitació integral'],['Superfície construïda','101,25 m²'],['Superfície útil','81,50 m²'],['Dormitoris','3'],['Banys','1'],['Exterior','Pati'],['Galeria','Sí']],
-  planol:{img:P+'planol.jpg',ample:17.5},
-  fotos:[[P+'facana.jpg','Façana de l\'edifici'],[P+'sala-cuina.jpg','Sala amb la cuina al fons'],[P+'dormitori.jpg','Dormitori'],[P+'planol.jpg','Plànol de l\'habitatge']]}
+  planol:{img:P+'planol.jpg?v=2',ample:17.5},
+  fotos:[[P+'facana.jpg','Façana de l\'edifici'],[P+'sala-cuina.jpg','Sala amb la cuina al fons'],[P+'dormitori.jpg','Dormitori'],[P+'planol.jpg?v=2','Plànol de l\'habitatge']]}
 ],lloguer:[]};
 
 // Casa d'Anglès: retirada de la web de moment (30-11-2026). Per tornar-la a publicar, afegir CASA_ANGLES a la llista de venda.
@@ -129,7 +129,7 @@ var MODAL='<div id="imModal" hidden role="dialog" aria-modal="true" aria-labelle
  '<div id="imDz" class="im-dz"><div><strong>Dissenyi el seu espai</strong><span>Canviï la distribució sobre el plànol, hi col·loqui els mobles i enviï\'ns la proposta.</span></div>'+
  '<button type="button" id="imDzBtn" class="im-dz-btn">Obrir l\'editor</button></div></div></div></div>';
 // Editor de distribució (disseny.js): es carrega només quan cal
-function withDz(fn){if(window.FABDisseny)return fn();var s=document.createElement('script');s.src='disseny.js?v=202612051900g';s.onload=fn;document.body.appendChild(s)}
+function withDz(fn){if(window.FABDisseny)return fn();var s=document.createElement('script');s.src='disseny.js?v=202612051915';s.onload=fn;document.body.appendChild(s)}
 var cur=null,idx=0,lastFocus=null,ready=false;
 function setup(){
   if(ready)return;ready=true;
