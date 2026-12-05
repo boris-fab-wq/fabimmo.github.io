@@ -129,7 +129,7 @@ var MODAL='<div id="imModal" hidden role="dialog" aria-modal="true" aria-labelle
  '<div id="imDz" class="im-dz"><div><strong>Dissenyi el seu espai</strong><span>Canviï la distribució sobre el plànol, hi col·loqui els mobles i enviï\'ns la proposta.</span></div>'+
  '<button type="button" id="imDzBtn" class="im-dz-btn">Obrir l\'editor</button></div></div></div></div>';
 // Editor de distribució (disseny.js): es carrega només quan cal
-function withDz(fn){if(window.FABDisseny)return fn();var s=document.createElement('script');s.src='disseny.js?v=202612051900';s.onload=fn;document.body.appendChild(s)}
+function withDz(fn){if(window.FABDisseny)return fn();var s=document.createElement('script');s.src='disseny.js?v=202612051845b';s.onload=fn;document.body.appendChild(s)}
 var cur=null,idx=0,lastFocus=null,ready=false;
 function setup(){
   if(ready)return;ready=true;

@@ -6,19 +6,23 @@ var WEB3FORMS_KEY='ba2afb10-fc47-41fe-a4f3-07c6c401b167';
 var NAVY='#13285B',ORANGE='#E8832F';
 // Peces: [codi, nom, amplada m, fondària m, grup]
 var PECES=[
- ['paret','Paret nova',1.5,0.12,'Parets i portes'],['treure','Treure paret',1.0,0.3,'Parets i portes'],['porta','Porta',0.8,0.8,'Parets i portes'],['corredissa','Porta corredissa',0.9,0.12,'Parets i portes'],
+ ['paret','Paret nova',1.5,0.12,'Parets i portes'],['treure','Treure paret',1.0,0.3,'Esborrar'],['porta','Porta',0.8,0.8,'Parets i portes'],['corredissa','Porta corredissa',0.9,0.12,'Parets i portes'],
  ['sofa','Sofà',2.0,0.9,'Sala i menjador'],['butaca','Butaca',0.8,0.8,'Sala i menjador'],['moble','Moble TV',1.6,0.45,'Sala i menjador'],['taula','Taula',1.6,0.9,'Sala i menjador'],['taulaR','Taula rodona',1.1,1.1,'Sala i menjador'],['cadira','Cadira',0.45,0.45,'Sala i menjador'],['planta','Planta',0.5,0.5,'Sala i menjador'],
  ['llitD','Llit doble',1.5,2.0,'Dormitori'],['llitI','Llit individual',0.9,1.9,'Dormitori'],['armari','Armari',1.2,0.6,'Dormitori'],['escriptori','Escriptori',1.2,0.6,'Dormitori'],
  ['cuina','Moble de cuina',2.4,0.6,'Cuina'],['illa','Illa de cuina',1.8,0.9,'Cuina'],['nevera','Nevera',0.6,0.65,'Cuina'],
- ['dutxa','Dutxa',0.9,0.9,'Bany'],['banyera','Banyera',1.7,0.75,'Bany'],['wc','WC',0.4,0.65,'Bany'],['lavabo','Lavabo',0.6,0.45,'Bany']
+ ['dutxa','Dutxa',0.9,0.9,'Bany'],['banyera','Banyera',1.7,0.75,'Bany'],['wc','WC',0.4,0.65,'Bany'],['lavabo','Lavabo',0.6,0.45,'Bany'],
+ ['tapar','Esborrar objecte',1.2,1.0,'Esborrar']
 ];
+// Ordre dels grups a la paleta (les peces noves s'afegeixen al final de PECES perquè els enllaços antics continuïn funcionant)
+var GRUPS=['Esborrar','Parets i portes','Sala i menjador','Dormitori','Cuina','Bany'];
 var P={};PECES.forEach(function(p,i){P[p[0]]={i:i,nom:p[1],w:p[2],h:p[3],g:p[4]}});
 
 // Dibuix de cada peça (centrada a 0,0; unitats en metres)
 function r(x,y,w,h,ex){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"'+(ex||'')+'/>'}
-function shape(t,w,h){
+function shape(t,w,h,o){
   var a=-w/2,b=-h/2,s='',m=Math.min(w,h);
   switch(t){
+  case 'tapar':return r(a,b,w,h,' fill="'+(o?colorFor(o):'#E9DFD2')+'" fill-opacity="1" stroke="none"');
   case 'paret':return r(a,b,w,h,' fill="'+NAVY+'" stroke="none"');
   case 'treure':return r(a,b,w,h,' fill="#FFFFFF" stroke="#B42318" stroke-dasharray="4 3"')+'<path d="M'+(-m*.25)+' '+(-m*.25)+'L'+(m*.25)+' '+(m*.25)+'M'+(m*.25)+' '+(-m*.25)+'L'+(-m*.25)+' '+(m*.25)+'" stroke="#B42318"/>';
   case 'porta':return r(a,b,w,h,' fill="rgba(255,255,255,.01)" stroke="none"')+'<path d="M'+a+' '+(h/2)+'L'+a+' '+b+'" stroke-width="2.5"/><path d="M'+a+' '+b+'A'+w+' '+h+' 0 0 1 '+(w/2)+' '+(h/2)+'" fill="none" stroke-dasharray="4 3"/><path d="M'+a+' '+(h/2)+'L'+(w/2)+' '+(h/2)+'" stroke="'+ORANGE+'" stroke-width="3"/>';
@@ -97,6 +101,23 @@ function encode(items){var a=items.map(function(o){return [P[o.t].i,Math.round(o
 function decode(s){try{var a=JSON.parse(atob(s.replace(/-/g,'+').replace(/_/g,'/')));return a.filter(function(v){return PECES[v[0]]}).map(function(v){return {t:PECES[v[0]][0],x:v[1]/100,y:v[2]/100,w:v[3]/100,h:v[4]/100,r:v[5]||0}})}catch(e){return null}}
 
 var it=null,items=[],sel=-1,W=10,H=10,img=null,zoom=1,fit=1,hist=[],built=false,drag=null;
+// «Esborrar objecte»: color mitjà (mediana) del plànol just al voltant del pegat, perquè es confongui amb el terra
+var pix=null;
+function loadPix(){try{var c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;var x=c.getContext('2d');x.drawImage(img,0,0);pix=x.getImageData(0,0,c.width,c.height)}catch(e){pix=null}}
+function colorFor(o){
+  if(!pix)return '#E9DFD2';
+  var a=o.r*Math.PI/180,c=Math.cos(a),sn=Math.sin(a),d=0.08,R=[],G=[],B=[],n=20,i,lx,ly;
+  function at(lx,ly){var wx=o.x+lx*c-ly*sn,wy=o.y+lx*sn+ly*c,px=Math.round(wx/W*pix.width),py=Math.round(wy/H*pix.height);
+    if(px<0||py<0||px>=pix.width||py>=pix.height)return;var k=(py*pix.width+px)*4;R.push(pix.data[k]);G.push(pix.data[k+1]);B.push(pix.data[k+2])}
+  for(i=0;i<=n;i++){lx=-o.w/2-d+(o.w+2*d)*i/n;at(lx,-o.h/2-d);at(lx,o.h/2+d);ly=-o.h/2-d+(o.h+2*d)*i/n;at(-o.w/2-d,ly);at(o.w/2+d,ly)}
+  // Es descarten les parets blanques i les ombres: s'agafa la franja clara del terra (percentils 60-85 per lluminositat)
+  var px=R.map(function(v,j){return [v,G[j],B[j],0.3*v+0.59*G[j]+0.11*B[j]]}).filter(function(q){return q[3]<236});
+  if(!px.length)return '#E9DFD2';
+  px.sort(function(p,q){return p[3]-q[3]});
+  var lo=Math.floor(px.length*.6),hi=Math.max(lo+1,Math.ceil(px.length*.85)),t=[0,0,0];
+  for(i=lo;i<hi;i++){t[0]+=px[i][0];t[1]+=px[i][1];t[2]+=px[i][2]}
+  return 'rgb('+Math.round(t[0]/(hi-lo))+','+Math.round(t[1]/(hi-lo))+','+Math.round(t[2]/(hi-lo))+')';
+}
 function pxm(){return fit*zoom}// píxels per metre
 function snap(){hist.push(JSON.stringify(items));if(hist.length>60)hist.shift();$('dzUndo').disabled=false}
 function save(){store('fabDisseny:'+slug(it),JSON.stringify(items))}
@@ -105,11 +126,10 @@ function build(){
   if(built)return;built=true;
   var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
   var pal='',g='';
-  PECES.forEach(function(p){
-    if(p[4]!==g){g=p[4];pal+='<h3>'+esc(g)+'</h3>'}
+  GRUPS.forEach(function(gr){pal+='<h3>'+esc(gr)+'</h3>';PECES.filter(function(p){return p[4]===gr}).forEach(function(p){
     var k=Math.max(p[2],p[3])*1.15;
     pal+='<button type="button" class="dzP" data-add="'+p[0]+'"><svg viewBox="'+(-k/2)+' '+(-k/2)+' '+k+' '+k+'" aria-hidden="true"><g fill="#FFFFFF" stroke="'+NAVY+'" stroke-width="1.2" vector-effect="non-scaling-stroke">'+shape(p[0],p[2],p[3]).replace(/<(rect|path|circle|ellipse)/g,'<$1 vector-effect="non-scaling-stroke"')+'</g></svg>'+esc(p[1])+'</button>';
-  });
+  })});
   document.body.insertAdjacentHTML('beforeend','<div id="dz" hidden role="dialog" aria-modal="true" aria-labelledby="dzTitol">'+
    '<div id="dzHead"><div style="flex:1;min-width:0"><h2 id="dzTitol">Dissenyi el seu espai</h2><p>Afegeixi mobles o parets i arrossegui\'ls sobre el plànol. Toqui un element per girar-lo, canviar-ne la mida o eliminar-lo.</p></div>'+
    '<button type="button" class="dzX" id="dzClose" aria-label="Tancar">×</button></div>'+
@@ -150,7 +170,7 @@ function pt(e){var s=$('dzSvg'),p=s.createSVGPoint();p.x=e.clientX;p.y=e.clientY
 function tr(o){return 'translate('+o.x+' '+o.y+') rotate('+o.r+')'}
 function inner(o,i){
   var k=14/pxm();
-  return '<g class="dzShape" fill="#FFFFFF" fill-opacity=".95" stroke="'+NAVY+'" stroke-width="1.4">'+shape(o.t,o.w,o.h).replace(/<(rect|path|circle|ellipse)/g,'<$1 vector-effect="non-scaling-stroke"')+'</g>'+
+  return '<g class="dzShape" fill="#FFFFFF" fill-opacity=".95" stroke="'+NAVY+'" stroke-width="1.4">'+shape(o.t,o.w,o.h,o).replace(/<(rect|path|circle|ellipse)/g,'<$1 vector-effect="non-scaling-stroke"')+'</g>'+
    (i===sel?'<rect x="'+(-o.w/2-k*.3)+'" y="'+(-o.h/2-k*.3)+'" width="'+(o.w+k*.6)+'" height="'+(o.h+k*.6)+'" fill="none" stroke="'+ORANGE+'" stroke-width="2" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/>'+
    '<circle class="dzH" data-h="'+i+'" cx="'+(o.w/2+k*.3)+'" cy="'+(o.h/2+k*.3)+'" r="'+(k*.75)+'" fill="'+ORANGE+'" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"/>':'');
 }
@@ -168,7 +188,8 @@ function render(){
 }
 function redraw(i){var g=$('dzSvg').querySelector('[data-i="'+i+'"]');if(!g)return render();g.setAttribute('transform',tr(items[i]));
   var o=items[i],k=14/pxm(),sh=g.querySelector('.dzShape'),h=g.querySelector('.dzH'),fr=h&&h.previousSibling;
-  if(drag&&drag.mode==='size'){sh.innerHTML=shape(o.t,o.w,o.h).replace(/<(rect|path|circle|ellipse)/g,'<$1 vector-effect="non-scaling-stroke"');
+  if(o.t==='tapar'&&sh.firstChild)sh.firstChild.setAttribute('fill',colorFor(o));
+  if(drag&&drag.mode==='size'){sh.innerHTML=shape(o.t,o.w,o.h,o).replace(/<(rect|path|circle|ellipse)/g,'<$1 vector-effect="non-scaling-stroke"');
     if(h){h.setAttribute('cx',o.w/2+k*.3);h.setAttribute('cy',o.h/2+k*.3)}
     if(fr){fr.setAttribute('x',-o.w/2-k*.3);fr.setAttribute('y',-o.h/2-k*.3);fr.setAttribute('width',o.w+k*.6);fr.setAttribute('height',o.h+k*.6)}}
 }
@@ -212,7 +233,7 @@ function open(item,shared){
   $('dzTitol').textContent='Dissenyi el seu espai · '+it.titol;
   $('dz').hidden=false;document.body.style.overflow='hidden';
   gc('Disseny obert',it);
-  img=new Image();img.onload=function(){W=it.planol.ample;H=W*img.naturalHeight/img.naturalWidth;calcFit();
+  img=new Image();img.onload=function(){loadPix();W=it.planol.ample;H=W*img.naturalHeight/img.naturalWidth;calcFit();
     // Al mòbil, el plànol s'amplia perquè ompli l'alçada i es recorre de costat
     if(window.innerWidth<=760){var sh=$('dzStage').clientHeight-16;zoom=Math.max(1,Math.min(3,sh*0.8/(H*fit)))}
     render();$('dzStage').scrollLeft=0};img.src=it.planol.img;
