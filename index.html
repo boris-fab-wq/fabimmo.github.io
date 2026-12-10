@@ -19,7 +19,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 [hidden]{display:none!important}
 </style>
-<link rel="stylesheet" href="immobles.css?v=202612051900">
+<link rel="stylesheet" href="immobles.css?v=202612100930">
 </head>
 <body>
 <div style="min-width: 0; background: #FFFFFF">
@@ -51,23 +51,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </header>
 
 <section id="inici" style="background: #13285B; color: #FFFFFF; position: relative; overflow: hidden; z-index: 0">
-<svg viewBox="0 0 1560 360" aria-hidden="true" style="position: absolute; left: 0; bottom: 0; width: 100%; height: auto; z-index: -1; color: #FFFFFF">
+<svg viewBox="0 0 1560 360" aria-hidden="true" style="position: absolute; left: 0; bottom: 0; width: 100%; height: auto; z-index: -1; color: #FFFFFF; opacity: 0.5">
 <path d="M0 235 L740 77 V360 M608 360 V145 L875 216 V360 M1250 360 V118 L1355 88 V360 M1355 205 L1559 142" fill="none" stroke="#E8832F" stroke-width="6" stroke-linejoin="round"></path>
 <path d="M797 360 V133 L1080 203 V360 M1080 258 L1208 222 M1208 360 V3 L1425 75 V360 M1355 208 L1559 258" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"></path>
 </svg>
-<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px 300px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
-<div style="flex: 1 1 460px; max-width: 760px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
-<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #F2A25E">AGÈNCIA IMMOBILIÀRIA · SANTA COLOMA DE FARNERS</span>
-<h1 style="font-size: clamp(38px, 9vw, 56px); line-height: 1.08; font-weight: 800; color: #FFFFFF; overflow-wrap: break-word">Deixi les claus del seu immoble <span style="color: #E8832F">en bones mans</span></h1>
-<p style="font-size: 19px; line-height: 1.6; color: #D3DBEE; max-width: 560px">Un tracte proper, una gestió transparent i compromís amb el seu immoble.</p>
-<p style="font-family: Montserrat, sans-serif; font-size: 16px; font-weight: 600; color: #FFFFFF; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px">
-<span>Professionalitat</span><span aria-hidden="true" style="width: 7px; height: 7px; background: #E8832F"></span><span>Proximitat</span><span aria-hidden="true" style="width: 7px; height: 7px; background: #E8832F"></span><span>Transparència</span>
-</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; padding-top: 8px">
-<a href="#contacte" style="font-size: 16px; font-weight: 700; text-decoration: none; background: #E8832F; color: #13285B; padding: 16px 28px; border-radius: 6px">Demani una valoració</a>
-<a href="#serveis" style="font-size: 16px; font-weight: 600; text-decoration: none; color: #FFFFFF; border: 2px solid #FFFFFF; padding: 14px 26px; border-radius: 6px">Descobreixi els serveis</a>
+<div id="immobles" style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 24px">
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.22em; color: #F2A25E">AGÈNCIA IMMOBILIÀRIA · SANTA COLOMA DE FARNERS</span>
+<h1 style="font-size: clamp(28px, 5vw, 40px); line-height: 1.12; font-weight: 800; color: #FFFFFF; overflow-wrap: break-word">Deixi les claus del seu immoble <span style="color: #E8832F">en bones mans</span></h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="immobles.html?op=venda" style="font-size: 16px; font-weight: 700; text-decoration: none; background: #FFFFFF; color: #13285B; padding: 13px 22px; border-radius: 6px">En venda <span id="nVenda"></span></a>
+<a href="immobles.html?op=lloguer" style="font-size: 16px; font-weight: 700; text-decoration: none; background: #E8832F; color: #13285B; padding: 13px 22px; border-radius: 6px">En lloguer <span id="nLloguer"></span></a>
 </div>
 </div>
+<div id="destacatsGrid" style="display: flex; flex-wrap: wrap; gap: 24px"></div>
+<a href="immobles.html?op=venda" style="align-self: center; font-size: 16px; font-weight: 700; color: #FFFFFF">Veure tots els immobles →</a>
 </div>
 </section>
 
@@ -80,6 +80,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
 <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #A8500C">ELS NOSTRES SERVEIS</span>
 <h2 style="font-size: 44px; line-height: 1.15; font-weight: 800">Com el podem <span style="color: #D9690F">ajudar?</span></h2>
+<p style="font-size: 19px; line-height: 1.6; color: #3E4C70; max-width: 560px">Un tracte proper, una gestió transparent i compromís amb el seu immoble.</p>
+<p style="font-family: Montserrat, sans-serif; font-size: 16px; font-weight: 600; color: #13285B; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px">
+<span>Professionalitat</span><span aria-hidden="true" style="width: 7px; height: 7px; background: #E8832F"></span><span>Proximitat</span><span aria-hidden="true" style="width: 7px; height: 7px; background: #E8832F"></span><span>Transparència</span>
+</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; padding-top: 6px">
+<a href="#contacte" style="font-size: 16px; font-weight: 700; text-decoration: none; background: #E8832F; color: #13285B; padding: 16px 28px; border-radius: 6px">Demani una valoració</a>
+</div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 24px; max-width: 920px">
 
@@ -100,23 +107,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </article>
 
 </div>
-</div>
-</section>
-
-<section id="immobles" style="background: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #A8500C">ELS NOSTRES IMMOBLES</span>
-<h2 style="font-size: 44px; line-height: 1.15; font-weight: 800">Immobles <span style="color: #D9690F">destacats</span></h2>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="immobles.html?op=venda" style="font-size: 16px; font-weight: 700; text-decoration: none; background: #13285B; color: #FFFFFF; padding: 14px 24px; border-radius: 6px">En venda <span id="nVenda"></span></a>
-<a href="immobles.html?op=lloguer" style="font-size: 16px; font-weight: 700; text-decoration: none; background: #E8832F; color: #13285B; padding: 14px 24px; border-radius: 6px">En lloguer <span id="nLloguer"></span></a>
-</div>
-</div>
-<div id="destacatsGrid" style="display: flex; flex-wrap: wrap; gap: 28px"></div>
-<a href="immobles.html?op=venda" style="align-self: center; font-size: 16px; font-weight: 700">Veure tots els immobles →</a>
 </div>
 </section>
 
