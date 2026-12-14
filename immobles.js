@@ -4,6 +4,7 @@
 // planol:{img, ample}: activa «Dissenyi el seu espai» sobre aquest plànol (ample = metres reals que ocupa l'amplada de la imatge)
 // Immobles: { etiqueta, municipi (per al filtre de població), titol, poblacio, preu, detalls, descripcio, fitxa:[[nom,valor]], fotos:[[fitxer,peu]] }
 // La primera foto és la portada (diferent a cada anunci); la segona, el plànol del pis.
+// portada: 1 a 6 = ordre a la pàgina d'inici (dues files de 3, els més rellevants). Sense «portada», l'immoble no surt a l'inici.
 var D='immobles/salt-iii/';
 var ADR='Salt (Girona)';
 var EDIF=' Es ven sobre plànol. Edifici de reforma integral amb ascensor, a 9 minuts en cotxe del centre de Girona i a 3 minuts de l\'AP-7 i l\'A-2.';
@@ -29,19 +30,19 @@ var P='immobles/planta-baixa-prat/';
 var A='immobles/casa-angles/';
 var V='immobles/pis-devesa/';
 var IMMOBLES={venda:[
- {tipus:['Pisos'],fotosReals:true,municipi:'Girona',titol:'Pis amb pati de 70 m² a la Devesa, al costat del centre de Girona',poblacio:'Girona',preu:'425.000 €',
+ {portada:1,tipus:['Pisos'],fotosReals:true,municipi:'Girona',titol:'Pis amb pati de 70 m² a la Devesa, al costat del centre de Girona',poblacio:'Girona',preu:'425.000 €',
   detalls:'2 hab. · 1 bany · 91 m² construïts · Pati de 70 m²',
   descripcio:'Pis situat just a la Devesa, a pocs minuts a peu del centre de Girona. Està en un carrer tranquil i amb poc trànsit, i té el que més costa de trobar a la ciutat: un pati privat de 70 m².\n\nLa sala-menjador és el cor de la casa. Té bigues de fusta, una paret de pedra vista i llar de foc, i surt directament al pati. És perfecte per aprofitar l\'exterior tot l\'any.\n\nDistribució:\n- 2 habitacions dobles i àmplies\n- Cuina totalment equipada, amb molt espai d\'emmagatzematge\n- Bany complet amb dutxa\n- Espai de rentador independent amb accés des del pati\n\nAltres característiques:\n- Calefacció amb radiadors i llar de foc a la sala\n- Edifici amb pocs veïns i sense despeses de comunitat\n- Subministrament d\'aigua de pou directe\n- Certificat energètic: E (187 kWh/m² any) / E (39 kg CO₂/m² any)\n\nUna oportunitat única per viure amb la tranquil·litat d\'una casa i tenir tots els serveis del centre a tocar.',
   fitxa:[['Tipus','Pis'],['Superfície construïda','91 m²'],['Pati privat','70 m²'],['Dormitoris','2 dobles'],['Banys','1'],['Calefacció','Radiadors i llar de foc'],['Rentador','Sí, independent'],['Despeses de comunitat','No'],['Certificat energètic','E (187 kWh/m² any) · E (39 kg CO₂/m² any)']],
   legal:'Honoraris de l\'agència a càrrec de la part compradora. El preu no inclou els impostos ni les despeses de la compravenda (notaria, registre i gestoria). Informació a disposició del consumidor d\'acord amb el Reial decret 515/1989, la Llei 18/2007 del dret a l\'habitatge i la Llei 22/2010 del Codi de consum de Catalunya.',
   fotos:[[V+'menjador.jpg','Sala d\'estar'],[V+'sala.jpg','Sala amb llar de foc'],[V+'cuina.jpg','Cuina equipada'],[V+'menjador-2.jpg','Menjador i entrada'],[V+'habitacio.jpg','Habitació doble'],[V+'habitacio-2.jpg','Habitació doble'],[V+'bany.jpg','Bany complet amb dutxa'],[V+'pati.jpg','Pati de 70 m²'],[V+'pati-3.jpg','Pati'],[V+'rentador.jpg','Rentador'],[V+'pati-2.jpg','Traster i rentador al pati']]},
- {etiqueta:'OBRA NOVA · INVERSIÓ',tipus:['Pisos'],municipi:'Santa Coloma de Farners',titol:'Loft amb acabats d\'obra nova i balcó',poblacio:'Santa Coloma de Farners (Girona)',preu:'87.000 €',
+ {portada:2,etiqueta:'OBRA NOVA · INVERSIÓ',tipus:['Pisos'],municipi:'Santa Coloma de Farners',titol:'Loft amb acabats d\'obra nova i balcó',poblacio:'Santa Coloma de Farners (Girona)',preu:'87.000 €',
   detalls:'Estudi · 1 bany · 1a planta · Balcó',
   fotosReals:true,
   descripcio:'Loft en venda amb acabats d\'obra nova, al costat de l\'estació d\'autobusos i dels centres escolars.\n\n- Bany complet\n- Cuina totalment reformada amb sortida al balcó\n- Molta llum natural\n- Primera planta sense ascensor\n- Certificat energètic: G (354 kWh/m² any) / G (68 kg CO₂/m² any)\n\nIdeal per a inversió o per a una parella.',
   fitxa:[['Tipus','Loft / estudi'],['Planta','1a (sense ascensor)'],['Estat','Totalment reformat'],['Banys','1'],['Cuina','Equipada (inducció, forn i microones)'],['Climatització','Aire condicionat'],['Aigua calenta','Termo elèctric'],['Exterior','Balcó'],['Instal·lació elèctrica comunitat','Nova'],['Certificat energètic','G (354 kWh/m² any) · G (68 kg CO₂/m² any)']],
   fotos:[[L+'cuina.jpg','Cuina equipada'],[L+'sala-balco.jpg','Espai principal amb sortida al balcó'],[L+'sala-cuina.jpg','Espai obert amb cuina'],[L+'sala-passadis.jpg','Vista general del loft'],[L+'cuina-2.jpg','Cuina i sortida al balcó'],[L+'cuina-armari.jpg','Cuina i armari encastat'],[L+'bany.jpg','Bany'],[L+'balco.jpg','Balcó'],[L+'balco-2.jpg','Balcó'],[L+'safareig.jpg','Safareig amb termo elèctric']]},
- {etiqueta:'PLANTA BAIXA AMB PATI',tipus:['Cases'],estat:'En rehabilitació',fotosReals:true,municipi:'Santa Coloma de Farners',titol:'Planta baixa amb pati, al costat de la plaça Farners',poblacio:'Santa Coloma de Farners (Girona)',preu:'295.000 €',
+ {portada:3,etiqueta:'PLANTA BAIXA AMB PATI',tipus:['Cases'],estat:'En rehabilitació',fotosReals:true,municipi:'Santa Coloma de Farners',titol:'Planta baixa amb pati, al costat de la plaça Farners',poblacio:'Santa Coloma de Farners (Girona)',preu:'295.000 €',
   detalls:'3 hab. · 1 bany · 81,50 m² útils · Porxo i pati',
   descripcio:'Habitatge en procés de rehabilitació integral a tocar de la plaça Farners. Ho tindràs tot a peu: comerços, escoles i serveis.\n\nQuè ofereix:\n- Planta baixa amb pati\n- Sala-menjador-cuina oberta amb sortida directa al pati\n- 3 habitacions\n- Bany complet\n- Galeria\n\nUna distribució pensada per al dia a dia, amb acabats d\'obra nova.',
   fitxa:[['Planta','Baixa'],['Estat','En rehabilitació integral'],['Superfície construïda','101,25 m²'],['Superfície útil','81,50 m²'],['Dormitoris','3'],['Banys','1'],['Exterior','Pati'],['Galeria','Sí']],
@@ -51,7 +52,7 @@ var IMMOBLES={venda:[
 
 // Casa d'Anglès: tornada a publicar el 14-12-2026 (rehabilitació integral prevista per al 2027).
 var CASA_ANGLES=
- {etiqueta:'CASA AMB PATI',tipus:['Cases'],estat:'Rehabilitació 2027',municipi:'Anglès',titol:'Casa de dues plantes amb pati a Anglès',poblacio:'Anglès (Girona)',preu:'350.000 €',
+ {etiqueta:'CASA AMB PATI',tipus:['Cases'],estat:'En rehabilitació',portada:4,municipi:'Anglès',titol:'Casa de dues plantes amb pati a Anglès',poblacio:'Anglès (Girona)',preu:'350.000 €',
   detalls:'4 hab. · 2 banys · 256 m² construïts aprox. · Parcel·la de 284 m²',
   descripcio:'Casa de dues plantes amb pati a Anglès. Durant el 2027 s\'hi iniciarà una rehabilitació integral i s\'entregarà totalment reformada, amb acabats d\'obra nova i a punt per entrar a viure.\n\nLa sala-menjador és el cor de la casa: oberta, lluminosa i amb sortida directa al pati, perfecta per aprofitar l\'exterior tot l\'any.\n\nDistribució:\n\nPlanta baixa\n- Sala-menjador amb sortida directa al pati\n- Cuina oberta\n- 1 habitació\n- Bany complet\n\nPlanta primera\n- 3 habitacions\n- Despatx\n- Bany complet\n- Sortida a balcó\n\nAltres característiques:\n- Aproximadament 256 m² construïts\n- Parcel·la de 284 m²\n- Rehabilitació integral amb inici previst durant el 2027\n- S\'entrega totalment reformada, amb acabats d\'obra nova\n- Espai exterior a les dues plantes: pati i balcó\n- Certificat energètic: en tràmit\n\nUna casa àmplia i pensada per al dia a dia, en un poble tranquil i ben comunicat.',
   fitxa:[['Tipus','Casa'],['Plantes','2 (baixa + primera)'],['Superfície construïda','256 m² aprox.'],['Parcel·la','284 m²'],['Estat','Rehabilitació integral prevista per al 2027 · s\'entrega reformada'],['Dormitoris','4'],['Banys','2'],['Despatx','Sí'],['Exterior','Pati i balcó'],['Certificat energètic','En tràmit']],
