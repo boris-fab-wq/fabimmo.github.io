@@ -114,7 +114,7 @@ function card(it){
     (f.length>1?'<span class="im-n">'+f.length+' fotos</span>':'')+'</button>'+
     '<div class="im-body">'+(it.tipus?'<span class="im-tipus">'+esc(tipusPoble(it))+'</span>':'')+'<span class="im-preu">'+esc(it.preu)+'</span><h3>'+esc(it.titol)+'</h3>'+
     '<div class="im-acc"><button type="button" data-open class="im-link">Veure fotos i detalls</button></div></div>';
-  if(window.FAB_TARGETA==='nova'){var cs=it.carac||[];a.querySelector('.im-body').innerHTML='<span class="c-poble">'+esc([it.municipi,(it.tipus?tipusTxt(it):'')].filter(Boolean).join(' · '))+'</span>'+(cs.length?'<span class="c-carac">'+esc(cs.join(' · '))+'</span>':'')+'<span class="c-preu">'+esc(it.preu)+'</span><div class="im-acc"><button type="button" data-open class="im-link">Veure fotos i detalls</button></div>';a.classList.add('c-nova')}
+  if(window.FAB_TARGETA==='nova'){var cs=it.carac||[];a.querySelector('.im-body').innerHTML='<span class="c-poble">'+esc([(it.municipi||'').replace(/^Santa /,'Sta. '),(it.tipus?tipusTxt(it):'')].filter(Boolean).join(' · '))+'</span>'+(cs.length?'<span class="c-carac">'+esc(cs.join(' · '))+'</span>':'')+'<span class="c-preu">'+esc(it.preu)+'</span><div class="im-acc"><button type="button" data-open class="im-link">Veure fotos i detalls</button></div>';a.classList.add('c-nova')}
   a.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){openIm(it)})});
   return a;
 }
