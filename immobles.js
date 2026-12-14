@@ -90,6 +90,8 @@ var $=function(i){return document.getElementById(i)};
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var SING={'Pisos':'Pis','Cases':'Casa','Locals':'Local','Pàrquings':'Pàrquing','Obra nova':'Obra nova'};
 // Tipus de l'immoble en singular: primer el tipus principal i després «Obra nova» si escau (p. ex. «Pis · Obra nova»)
+// Tipus i poble, p. ex. «Pis · Santa Coloma de Farners» (en majúscules per CSS)
+function tipusPoble(it){return [tipusTxt(it),it.municipi].filter(Boolean).join(' · ')}
 function tipusTxt(it){var t=(it.tipus||[]).slice().sort(function(a,b){return (a==='Obra nova')-(b==='Obra nova')});return t.map(function(x){return SING[x]||x}).join(' · ')}
 function fotos(it){return it.fotos||(it.imatge?[[it.imatge,it.titol]]:[])}
 function missatge(it){return 'Hola, voldria rebre més informació sobre: '+it.titol+(it.promocio?' · '+it.promocio:'')+(it.municipi?' ('+it.municipi+')':'')+', '+it.preu+'.'}
@@ -109,12 +111,9 @@ function card(it){
     '<img src="'+esc(f[0]?f[0][0]:'')+'" alt="'+esc(it.titol)+'" loading="lazy">'+
     (it.etiqueta?'<span class="im-tag">'+esc(it.etiqueta)+'</span>':'')+(it.estat?'<span class="im-estat">'+esc(it.estat)+'</span>':'')+
     (f.length>1?'<span class="im-n">'+f.length+' fotos</span>':'')+'</button>'+
-    '<div class="im-body">'+(it.tipus?'<span class="im-tipus">'+esc(tipusTxt(it))+'</span>':'')+'<span class="im-preu">'+esc(it.preu)+'</span><h3>'+esc(it.titol)+'</h3>'+
-    '<p>'+esc(it.poblacio)+'</p><p>'+esc(it.detalls)+'</p>'+
-    '<div class="im-acc"><button type="button" data-open class="im-link">Veure fotos i detalls</button>'+
-    '<a href="index.html#contacte" data-info>Demani informació</a></div></div>';
+    '<div class="im-body">'+(it.tipus?'<span class="im-tipus">'+esc(tipusPoble(it))+'</span>':'')+'<span class="im-preu">'+esc(it.preu)+'</span><h3>'+esc(it.titol)+'</h3>'+
+    '<div class="im-acc"><button type="button" data-open class="im-link">Veure fotos i detalls</button></div></div>';
   a.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){openIm(it)})});
-  a.querySelector('[data-info]').addEventListener('click',function(e){e.preventDefault();askInfo(it)});
   return a;
 }
 var MODAL='<div id="imModal" hidden role="dialog" aria-modal="true" aria-labelledby="imTitol"><div id="imBox"><div id="imGal">'+
@@ -157,7 +156,7 @@ function show(i){
 function openIm(it){
   gc('Anunci obert',it);
   setup();cur=it;lastFocus=document.activeElement;var f=fotos(it);
-  $('imEtiqueta').textContent=[it.etiqueta,it.estat&&it.estat.toUpperCase()].filter(Boolean).join(' · ');$('imTipus').textContent=tipusTxt(it);$('imTipus').hidden=!it.tipus;$('imPreu').textContent=it.preu||'';$('imTitol').textContent=it.titol||'';
+  $('imEtiqueta').textContent=[it.etiqueta,it.estat&&it.estat.toUpperCase()].filter(Boolean).join(' · ');$('imTipus').textContent=tipusPoble(it);$('imTipus').hidden=!it.tipus;$('imPreu').textContent=it.preu||'';$('imTitol').textContent=it.titol||'';
   $('imPoblacio').textContent=it.poblacio||'';$('imDesc').textContent=it.descripcio||it.detalls||'';
   var ul=$('imFitxa');ul.innerHTML='';
   (it.fitxa||[]).forEach(function(r){var li=document.createElement('li');li.innerHTML='<span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span>';ul.appendChild(li)});

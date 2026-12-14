@@ -55,3 +55,4 @@
 @media (max-width:560px){#destacatsGrid{grid-template-columns:1fr}}
 #destacatsGrid .im-tag,#destacatsGrid .im-estat{font-size:11px;padding:5px 8px}
 #destacatsGrid .im-estat{left:12px;right:auto;top:42px}
+#destacatsGrid .im-tipus{font-size:11px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
