@@ -48,7 +48,7 @@ var IMMOBLES={venda:[
   descripcio:'Habitatge en procés de rehabilitació integral a tocar de la plaça Farners. Ho tindràs tot a peu: comerços, escoles i serveis.\n\nQuè ofereix:\n- Planta baixa amb pati\n- Sala-menjador-cuina oberta amb sortida directa al pati\n- 3 habitacions\n- Bany complet\n- Galeria\n\nUna distribució pensada per al dia a dia, amb acabats d\'obra nova.',
   fitxa:[['Planta','Baixa'],['Estat','En rehabilitació integral'],['Superfície construïda','101,25 m²'],['Superfície útil','81,50 m²'],['Dormitoris','3'],['Banys','1'],['Exterior','Pati'],['Galeria','Sí']],
   planol:{img:P+'planol.jpg?v=2',ample:17.5},
-  fotos:[[P+'facana.jpg','Façana de l\'edifici'],[P+'sala-cuina.jpg','Sala amb la cuina al fons'],[P+'dormitori.jpg','Dormitori'],[P+'planol.jpg?v=2','Plànol de l\'habitatge']]}
+  fotos:[[P+'dormitori.jpg','Dormitori'],[P+'facana.jpg','Façana de l\'edifici'],[P+'sala-cuina.jpg','Sala amb la cuina al fons'],[P+'planol.jpg?v=2','Plànol de l\'habitatge']]}
 ],lloguer:[]};
 
 // Casa d'Anglès: tornada a publicar el 14-12-2026 (rehabilitació integral prevista per al 2027).
