@@ -4,7 +4,7 @@
 // planol:{img, ample}: activa «Dissenyi el seu espai» sobre aquest plànol (ample = metres reals que ocupa l'amplada de la imatge)
 // Immobles: { etiqueta, municipi (per al filtre de població), titol, poblacio, preu, detalls, descripcio, fitxa:[[nom,valor]], fotos:[[fitxer,peu]] }
 // La primera foto és la portada (diferent a cada anunci); la segona, el plànol del pis.
-// portada: 1 a 6 = ordre a la pàgina d'inici (dues files de 3, els més rellevants). Sense «portada», l'immoble no surt a l'inici.
+// portada: 1 a 8 = ordre a la pàgina d'inici (files de 4, els més rellevants). Sense «portada», l'immoble no surt a l'inici.
 var D='immobles/salt-iii/';
 var ADR='Salt (Girona)';
 var EDIF=' Es ven sobre plànol. Edifici de reforma integral amb ascensor, a 9 minuts en cotxe del centre de Girona i a 3 minuts de l\'AP-7 i l\'A-2.';

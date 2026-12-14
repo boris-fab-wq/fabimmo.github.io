@@ -46,4 +46,12 @@
 .im-dz span{font-size:14px;line-height:1.45;color:#3E4C70}
 .im-dz-btn{font:700 15px Montserrat,sans-serif;border:2px solid #13285B;background:#FFFFFF;color:#13285B;padding:10px 18px;border-radius:6px;cursor:pointer}
 .im-dz-btn:hover{background:#13285B;color:#FFFFFF}
+
+/* Inici: portades en files de 4 (2 a tauleta, 1 al mòbil) */
+#destacatsGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 #destacatsGrid .im-card{max-width:none}
+#destacatsGrid .im-photo img{height:170px}
+@media (max-width:1000px){#destacatsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){#destacatsGrid{grid-template-columns:1fr}}
+#destacatsGrid .im-tag,#destacatsGrid .im-estat{font-size:11px;padding:5px 8px}
+#destacatsGrid .im-estat{left:12px;right:auto;top:42px}
