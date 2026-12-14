@@ -49,14 +49,15 @@ var IMMOBLES={venda:[
   fotos:[[P+'facana.jpg','Façana de l\'edifici'],[P+'sala-cuina.jpg','Sala amb la cuina al fons'],[P+'dormitori.jpg','Dormitori'],[P+'planol.jpg?v=2','Plànol de l\'habitatge']]}
 ],lloguer:[]};
 
-// Casa d'Anglès: retirada de la web de moment (30-11-2026). Per tornar-la a publicar, afegir CASA_ANGLES a la llista de venda.
+// Casa d'Anglès: tornada a publicar el 14-12-2026 (rehabilitació integral prevista per al 2027).
 var CASA_ANGLES=
- {etiqueta:'CASA AMB PATI',tipus:['Cases'],estat:'En rehabilitació',fotosReals:true,municipi:'Anglès',titol:'Casa en procés de rehabilitació a Anglès',poblacio:'Anglès (Girona)',preu:'350.000 €',
+ {etiqueta:'CASA AMB PATI',tipus:['Cases'],estat:'Rehabilitació 2027',municipi:'Anglès',titol:'Casa de dues plantes amb pati a Anglès',poblacio:'Anglès (Girona)',preu:'350.000 €',
   detalls:'4 hab. · 2 banys · Despatx · Pati i balcó',
-  descripcio:'Casa de dues plantes amb pati, en procés de rehabilitació integral. S\'entrega totalment reformada, amb acabats d\'obra nova i a punt per entrar a viure.\n\nQuè ofereix:\n\nPlanta baixa\n- Sala-menjador amb sortida directa al pati\n- Cuina oberta\n- 1 habitació\n- Bany complet\n\nPlanta primera\n- 3 habitacions\n- Despatx\n- Bany complet\n- Sortida a balcó\n\nEn total, 4 habitacions, 2 banys i un despatx, amb espai exterior a les dues plantes. Una casa àmplia i pensada per al dia a dia, en un poble tranquil i ben comunicat.',
-  fitxa:[['Tipus','Casa'],['Plantes','2 (baixa + primera)'],['Estat','En rehabilitació integral · s\'entrega reformada'],['Dormitoris','4'],['Banys','2'],['Despatx','Sí'],['Exterior','Pati i balcó']],
-  fotos:[[A+'facana-pati.jpg','Pati i façana posterior'],[A+'sala-cuina-pati.jpg','Sala-menjador i cuina oberta amb sortida al pati'],[A+'cuina.jpg','Cuina'],[A+'dormitori.jpg','Habitació amb sortida al balcó'],[A+'bany.jpg','Bany complet']]}
+  descripcio:'Casa de dues plantes amb pati a Anglès. Durant el 2027 s\'hi iniciarà una rehabilitació integral i s\'entregarà totalment reformada, amb acabats d\'obra nova i a punt per entrar a viure.\n\nLa sala-menjador és el cor de la casa: oberta, lluminosa i amb sortida directa al pati, perfecta per aprofitar l\'exterior tot l\'any.\n\nDistribució:\n\nPlanta baixa\n- Sala-menjador amb sortida directa al pati\n- Cuina oberta\n- 1 habitació\n- Bany complet\n\nPlanta primera\n- 3 habitacions\n- Despatx\n- Bany complet\n- Sortida a balcó\n\nAltres característiques:\n- Rehabilitació integral amb inici previst durant el 2027\n- S\'entrega totalment reformada, amb acabats d\'obra nova\n- Espai exterior a les dues plantes: pati i balcó\n- Certificat energètic: en tràmit\n\nUna casa àmplia i pensada per al dia a dia, en un poble tranquil i ben comunicat.',
+  fitxa:[['Tipus','Casa'],['Plantes','2 (baixa + primera)'],['Estat','Rehabilitació integral prevista per al 2027 · s\'entrega reformada'],['Dormitoris','4'],['Banys','2'],['Despatx','Sí'],['Exterior','Pati i balcó'],['Certificat energètic','En tràmit']],
+  fotos:[[A+'facana-pati.jpg','Pati i façana posterior'],[A+'planol.jpg','Plànol de la casa (planta baixa i planta primera)'],[A+'cuina.jpg','Cuina'],[A+'bany.jpg','Bany complet'],[A+'facana-carrer.jpg','Façana principal']]}
 ;
+IMMOBLES.venda.push(CASA_ANGLES);
 
 // Residencial Salt III (pisos i local): retirats de la web de moment (30-11-2026).
 // Per tornar-los a publicar, afegir ...SALT_III a la llista de venda.
