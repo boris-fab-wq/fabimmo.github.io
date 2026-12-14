@@ -9,389 +9,469 @@
 <link rel="icon" type="image/png" href="logo-web.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-<style>html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,sans-serif;color:#13285B;background:#FFFFFF}
-h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;margin:0}
-p{margin:0}
-a{color:#13285B}a:hover{color:#A8500C}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #E8832F;outline-offset:2px}
-
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="immobles.css?v=202612141530">
+<style>
+:root{--navy:#13285B;--navy2:#0E1E46;--or:#E8832F;--or2:#A8500C;--soft:#F3F5FA;--line:#E3E8F2;--txt:#3E4C70;--serif:Fraunces,Georgia,serif;--sans:Manrope,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--navy);background:#fff;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+p{margin:0;line-height:1.7;color:var(--txt)}
+a{color:var(--navy)}a:hover{color:var(--or2)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 [hidden]{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.kick{display:inline-flex;align-items:center;gap:12px;font:700 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--or2)}
+.kick:before{content:"";width:28px;height:2px;background:var(--or)}
+.dark .kick{color:#F2A25E}
+.h2{font-size:clamp(30px,4.2vw,48px);line-height:1.1;margin-top:14px}
+.h2 em{font-style:italic;color:var(--or)}
+.lead{font-size:18px;max-width:620px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 15px var(--sans);text-decoration:none;padding:15px 24px;border-radius:999px;transition:transform .2s,background .2s,color .2s;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn-or{background:var(--or);color:var(--navy)}.btn-or:hover{background:#F2A25E;color:var(--navy)}
+.btn-ln{border:1.5px solid currentColor;color:var(--navy);background:transparent}
+.dark .btn-ln,.hero .btn-ln{color:#fff}
+.sec{padding:110px 0;position:relative}
+.dark{background:var(--navy);color:#fff}.dark p{color:#C9D2E8}
+.soft{background:var(--soft)}
+
+/* Capçalera */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+header.scrolled{border-color:var(--line);box-shadow:0 6px 24px rgba(19,40,91,.06)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 32px;max-width:1200px;margin:0 auto}
+.hd img{height:58px;display:block}
+.nav{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap}
+.nav a{font:600 15px var(--sans);text-decoration:none;padding:8px 0;position:relative}
+.nav a:not(.btn):after{content:"";position:absolute;left:0;bottom:2px;width:0;height:2px;background:var(--or);transition:width .25s}
+.nav a:not(.btn):hover:after{width:100%}
+.nav .btn{padding:11px 20px}
+#burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+@media (max-width:980px){
+ #burger{display:block}
+ .nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;padding:16px 32px 24px;border-bottom:1px solid var(--line)}
+ header.open .nav{display:flex}
+}
+
+/* Portada */
+.hero{background:var(--navy);color:#fff;overflow:hidden;position:relative;padding:84px 0 90px}
+.hero svg.lines{position:absolute;right:-60px;bottom:0;width:min(1100px,95%);opacity:.35;z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(40px,6.4vw,82px);line-height:1.02;max-width:900px;margin-top:22px}
+.hero h1 em{font-style:italic;color:var(--or)}
+.hero .lead{color:#C9D2E8}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:70px;border-top:1px solid rgba(255,255,255,.15)}
+.stat{padding:26px 22px 0 0}
+.stat b{display:block;font:500 clamp(36px,4.4vw,54px)/1 var(--serif);color:#fff}
+.stat b span{color:var(--or)}
+.stat small{display:block;margin-top:10px;font-size:14px;color:#C9D2E8;line-height:1.5}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr);row-gap:18px}}
+
+/* Immobles */
+.imm-hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:40px}
+.imm-hd .tabs{display:flex;gap:10px}
+.imm-hd .tabs a{font:700 14px var(--sans);text-decoration:none;padding:11px 20px;border-radius:999px;border:1.5px solid var(--navy)}
+.imm-hd .tabs a:first-child{background:var(--navy);color:#fff}
+#destacatsGrid .im-card{box-shadow:0 1px 3px rgba(19,40,91,.12);transition:transform .3s,box-shadow .3s}
+#destacatsGrid .im-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(19,40,91,.16)}
+
+
+/* Targeta nova: poble i tipus / característiques / preu, alineats entre targetes (subgrid) */
+#destacatsGrid{grid-auto-rows:auto;row-gap:20px}
+#destacatsGrid .c-nova{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
+.c-nova .im-body{display:contents}
+.c-nova .im-body>*{padding-left:20px;padding-right:20px;text-align:center}
+.c-poble{padding-top:22px;font:400 20px/1.25 var(--serif);letter-spacing:.03em;text-transform:uppercase;color:var(--navy);align-self:end}
+.c-carac{padding-top:8px;font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--or2)}
+.c-preu{padding-top:6px;font:600 22px/1.25 var(--serif);color:var(--navy)}
+.c-nova .im-acc{justify-content:center;padding:14px 20px 22px;margin:0}
+.c-nova .im-tag,.c-nova .im-estat{display:none}
+/* Qui soc */
+.who{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:70px;align-items:center}
+.photo{position:relative;max-width:320px}
+.photo:before{content:"";position:absolute;inset:16px -16px -16px 16px;border:2px solid var(--or);border-radius:18px}
+.photo img{position:relative;width:100%;height:auto;aspect-ratio:4/4.3;object-fit:cover;object-position:50% 15%;display:block;border-radius:18px;background:#fff;box-shadow:0 30px 60px rgba(19,40,91,.18)}
+.photo .badge{position:absolute;left:-26px;bottom:34px;background:var(--navy);color:#fff;border-radius:14px;padding:16px 20px;box-shadow:0 16px 30px rgba(19,40,91,.25)}
+.badge b{font:500 34px/1 var(--serif);color:var(--or)}.badge small{display:block;font-size:12px;letter-spacing:.08em;margin-top:6px;color:#C9D2E8}
+.who p+p{margin-top:16px}
+.quote{font:italic 400 clamp(22px,2.4vw,28px)/1.4 var(--serif);color:var(--navy);margin-top:26px;padding-left:22px;border-left:3px solid var(--or)}
+.sign{margin-top:26px;font:600 15px var(--sans)}.sign span{display:block;font-weight:500;color:var(--txt);font-size:14px}
+.creds{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.creds span{font:600 13px var(--sans);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+@media (max-width:900px){.who{grid-template-columns:1fr;gap:56px}.photo{margin:0 auto 0 22px}}
+
+/* Trajectòria */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:56px;position:relative}
+.tl:before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:rgba(255,255,255,.18)}
+.tl .it{position:relative;padding-top:36px}
+.tl .it:before{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--navy);border:3px solid var(--or)}
+.tl .it.now:before{background:var(--or)}
+.tl b{font:500 30px var(--serif);color:var(--or)}
+.tl h3{font:700 17px var(--sans);margin:10px 0 8px;color:#fff}
+.tl p{font-size:15px}
+@media (max-width:860px){.tl{grid-template-columns:1fr 1fr;row-gap:40px}.tl:before{display:none}}
+@media (max-width:520px){.tl{grid-template-columns:1fr}}
+
+/* Serveis */
+.srv{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:56px}
+.srv article{background:#fff;border:1px solid var(--line);border-radius:22px;padding:44px 40px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.srv article:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(19,40,91,.12)}
+.srv .num{font:500 15px var(--serif);color:var(--or2)}
+.srv h3{font-size:32px;margin:14px 0 14px}
+.srv ul{list-style:none;padding:0;margin:24px 0 30px;display:grid;gap:12px}
+.srv li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--txt)}
+.srv li:before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:2px;background:var(--or);transform:rotate(45deg)}
+.srv svg.deco{position:absolute;right:-30px;bottom:-20px;width:220px;opacity:.07}
+@media (max-width:860px){.srv{grid-template-columns:1fr}.srv article{padding:34px 28px}}
+
+/* Com treballo */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.step{padding:36px 32px 10px 0;border-right:1px solid var(--line);margin-right:32px}
+.step:last-child{border-right:0;margin-right:0}
+.step b{font:500 56px/1 var(--serif);color:transparent;-webkit-text-stroke:1.5px var(--or)}
+.step h3{font-size:24px;margin:18px 0 12px}
+.step p{font-size:15.5px}
+@media (max-width:860px){.steps{grid-template-columns:1fr}.step{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding:30px 0}}
+.vals{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:56px;padding:30px 36px;border-radius:20px;background:var(--navy);color:#fff;align-items:center;justify-content:space-between}
+.vals span{font:500 italic clamp(22px,2.6vw,30px) var(--serif)}.vals i{width:8px;height:8px;background:var(--or);transform:rotate(45deg);display:inline-block}
+
+/* Zona */
+.zone{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:60px;align-items:center}
+.map{background:#fff;border-radius:24px;border:1px solid var(--line);padding:18px;box-shadow:0 20px 50px rgba(19,40,91,.08)}
+.map svg{width:100%;height:auto;display:block}
+.map .t{font:600 13px var(--sans);fill:var(--navy)}
+.map .t.big{font:700 15px var(--sans)}
+.map .pulse{transform-origin:center;transform-box:fill-box;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.4);opacity:0}}
+.towns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.towns span{font:600 14px var(--sans);padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff}
+.towns span.k{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (max-width:900px){.zone{grid-template-columns:1fr}}
+
+/* Incidències */
+.inc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;border:1px dashed #B9C3DA;border-radius:22px;padding:36px 40px;background:#fff}
+.inc h3{font-size:28px}.inc p{margin-top:8px;max-width:640px}
+.lock{display:inline-flex;align-items:center;gap:8px;font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--or2);margin-bottom:12px}
+
+/* On som + contacte */
+.where{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px rgba(19,40,91,.14);margin-top:56px}
+.where .info{margin:0;background:var(--navy);color:#fff;padding:48px 42px;display:flex;flex-direction:column;gap:26px}
+.where dt{font:700 11px var(--sans);letter-spacing:.2em;color:#F2A25E}
+.where dd{margin:8px 0 0;font-size:17px;line-height:1.5}
+.where dd a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+.where iframe{width:100%;height:100%;min-height:420px;border:0;display:block;filter:saturate(.85)}
+@media (max-width:860px){.where{grid-template-columns:1fr}.where iframe{min-height:320px}}
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:70px;align-items:start}
+.form{background:#fff;border-radius:24px;padding:40px;box-shadow:0 20px 60px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:18px;color:var(--navy)}
+.form label{font:600 14px var(--sans);display:block;margin-bottom:8px}
+.form input,.form select,.form textarea{width:100%;font:500 16px var(--sans);padding:14px 16px;border:1px solid #B9C3DA;border-radius:10px;background:#fff;color:var(--navy)}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form button{align-self:flex-start}
+#formStatus{font-size:14px;color:var(--txt);margin:0}
+.ch{display:flex;flex-direction:column;gap:14px;margin-top:34px}
+.ch a{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;font:600 17px var(--sans);padding:16px 20px;border:1px solid rgba(255,255,255,.18);border-radius:14px;transition:background .2s}
+.ch a:hover{background:rgba(255,255,255,.07);color:#fff}
+.ch svg{flex:none}
+@media (max-width:900px){.contact{grid-template-columns:1fr;gap:44px}.form{padding:28px}.form .two{grid-template-columns:1fr}}
+
+footer{background:var(--navy2);color:#C9D2E8;padding:60px 0 40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:center}
+footer img{height:56px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 26px}
+footer nav a{color:#fff;text-decoration:none;font-size:15px}
+footer small{display:block;width:100%;font-size:13px;border-top:1px solid rgba(255,255,255,.12);padding-top:24px;margin-top:10px}
+
+
+footer .ig{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font:600 15px var(--sans);padding:9px 16px;border:1px solid rgba(255,255,255,.25);border-radius:999px}
+footer .ig:hover{color:var(--or);border-color:var(--or)}
+/* Finestreta «Vol que el truqui?» */
+#pop{position:fixed;right:20px;bottom:20px;z-index:60;width:300px;background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(19,40,91,.28);border-top:4px solid var(--or);padding:20px 20px 18px;transform:translateY(24px);opacity:0;pointer-events:none;transition:opacity .4s,transform .4s cubic-bezier(.2,.7,.2,1)}
+#pop.on{opacity:1;transform:none;pointer-events:auto}
+#pop h3{font-size:20px;padding-right:26px}#pop p{font-size:13.5px;line-height:1.5;margin:6px 0 12px}
+#pop input{width:100%;font:500 14px var(--sans);padding:10px 12px;border:1px solid #B9C3DA;border-radius:8px;margin-bottom:8px;color:var(--navy)}
+#pop button[type=submit]{width:100%;justify-content:center;padding:12px;font-size:14px;margin-top:2px}
+#pop .x{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;border:0;background:var(--soft);color:var(--navy);font-size:18px;line-height:1;cursor:pointer}
+#popSt{font-size:12.5px!important;margin:8px 0 0!important}
+#popBtn{position:fixed;right:20px;bottom:20px;z-index:59;width:56px;height:56px;border-radius:50%;border:0;background:var(--or);box-shadow:0 10px 26px rgba(19,40,91,.3);cursor:pointer;display:none;align-items:center;justify-content:center}
+#popBtn.on{display:flex}
+@media (max-width:520px){#pop{left:12px;right:12px;bottom:12px;width:auto}}
+/* Animacions en fer scroll */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.map .pulse{animation:none}html{scroll-behavior:auto}}
+@media (max-width:640px){.wrap,.hd{padding-left:20px;padding-right:20px}.sec{padding:80px 0}.hero{padding:60px 0 70px}}
 </style>
-<link rel="stylesheet" href="immobles.css?v=202612100930">
 </head>
 <body>
-<div style="min-width: 0; background: #FFFFFF">
 
-<header style="background: #FFFFFF; border-bottom: 1px solid #E3E8F2">
-<div style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#inici" style="display: block; line-height: 0">
-<img src="logo-web.png" alt="FAB Serveis Immobiliaris, inici" style="height: 72px; width: auto; display: block">
-</a>
-<nav aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px">
-<a href="#serveis" style="font-size: 15px; font-weight: 600; text-decoration: none; padding: 10px 0">Serveis</a>
-<button type="button" aria-haspopup="true" id="menuBtn" aria-expanded="false" style="font-family: Inter, sans-serif; font-size: 15px; font-weight: 600; color: #13285B; background: none; border: 0; padding: 10px 0; cursor: pointer; display: flex; align-items: center; gap: 6px">Immobles
-<svg id="chevUp" hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#13285B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"></path></svg>
-<svg id="chevDown" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#13285B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
-</button>
-<a href="#per-que-fab" style="font-size: 15px; font-weight: 600; text-decoration: none; padding: 10px 0">Per què FAB</a>
-<a href="#qui-som" style="font-size: 15px; font-weight: 600; text-decoration: none; padding: 10px 0">Qui som</a>
-<a href="#com-treballem" style="font-size: 15px; font-weight: 600; text-decoration: none; padding: 10px 0">Com treballem</a>
-<a href="#contacte" style="font-size: 15px; font-weight: 700; text-decoration: none; background: #E8832F; color: #13285B; padding: 13px 22px; border-radius: 6px">Contacti'ns</a>
+<header id="hd">
+<div class="hd">
+<a href="#inici"><img src="logo-web.png" alt="FAB Serveis Immobiliaris, inici"></a>
+<button id="burger" aria-label="Obrir el menú" aria-expanded="false"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#13285B" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav class="nav" aria-label="Principal">
+<a href="#immobles">Immobles</a>
+<a href="#qui-soc">Qui soc</a>
+<a href="#serveis">Serveis</a>
+<a href="#zona">Zona</a>
+<a href="#on-som">On som</a>
+<a href="#contacte" class="btn btn-or">Contacti'ns</a>
 </nav>
-</div>
-<div id="menuPanel" hidden style="background: #F3F5FA; border-top: 1px solid #E3E8F2">
-<div style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
-<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.18em; color: #A8500C; margin-right: 8px">ELS NOSTRES IMMOBLES</span>
-<a href="immobles.html?op=venda" style="font-size: 16px; font-weight: 700; text-decoration: none; background: #13285B; color: #FFFFFF; padding: 12px 24px; border-radius: 6px">En venda</a>
-<a href="immobles.html?op=lloguer" style="font-size: 16px; font-weight: 700; text-decoration: none; background: #E8832F; color: #13285B; padding: 12px 24px; border-radius: 6px">En lloguer</a>
-</div>
 </div>
 </header>
 
-<section id="inici" style="background: #13285B; color: #FFFFFF; position: relative; overflow: hidden; z-index: 0">
-<svg viewBox="0 0 1560 360" aria-hidden="true" style="position: absolute; left: 0; bottom: 0; width: 100%; height: auto; z-index: -1; color: #FFFFFF; opacity: 0.5">
-<path d="M0 235 L740 77 V360 M608 360 V145 L875 216 V360 M1250 360 V118 L1355 88 V360 M1355 205 L1559 142" fill="none" stroke="#E8832F" stroke-width="6" stroke-linejoin="round"></path>
-<path d="M797 360 V133 L1080 203 V360 M1080 258 L1208 222 M1208 360 V3 L1425 75 V360 M1355 208 L1559 258" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"></path>
+<section class="hero" id="inici">
+<svg class="lines" viewBox="0 0 1560 360" aria-hidden="true">
+<path d="M0 235 L740 77 V360 M608 360 V145 L875 216 V360 M1250 360 V118 L1355 88 V360 M1355 205 L1559 142" fill="none" stroke="#E8832F" stroke-width="5" stroke-linejoin="round"/>
+<path d="M797 360 V133 L1080 203 V360 M1080 258 L1208 222 M1208 360 V3 L1425 75 V360 M1355 208 L1559 258" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
 </svg>
-<div id="immobles" style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 24px">
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.22em; color: #F2A25E">AGÈNCIA IMMOBILIÀRIA · SANTA COLOMA DE FARNERS</span>
-<h1 style="font-size: clamp(28px, 5vw, 40px); line-height: 1.12; font-weight: 800; color: #FFFFFF; overflow-wrap: break-word">Deixi les claus del seu immoble <span style="color: #E8832F">en bones mans</span></h1>
+<div class="wrap">
+<span class="kick rv">Agència immobiliària · Santa Coloma de Farners · Girona</span>
+<h1 class="rv d1">Deixi les claus del seu immoble <em>en bones mans</em></h1>
+<p class="lead rv d2">Compravenda i administració de comunitats amb un tracte proper, una gestió transparent i una sola persona de referència.</p>
+<div class="cta rv d3">
+<a href="#immobles" class="btn btn-or">Veure els immobles <span aria-hidden="true">→</span></a>
+<a href="valoracio.html" class="btn btn-ln">Valori el seu immoble</a>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="immobles.html?op=venda" style="font-size: 16px; font-weight: 700; text-decoration: none; background: #FFFFFF; color: #13285B; padding: 13px 22px; border-radius: 6px">En venda <span id="nVenda"></span></a>
-<a href="immobles.html?op=lloguer" style="font-size: 16px; font-weight: 700; text-decoration: none; background: #E8832F; color: #13285B; padding: 13px 22px; border-radius: 6px">En lloguer <span id="nLloguer"></span></a>
+<div class="stats">
+<div class="stat rv"><b>+6</b><small>anys al sector immobiliari</small></div>
+<div class="stat rv d1"><b>4</b><small>anys gestionant comunitats de propietaris</small></div>
+<div class="stat rv d2"><b>+150</b><small>propietaris en macrocomunitats</small></div>
+<div class="stat rv d3"><b>1<span>·</span>1</b><small>una sola persona de referència per a cada client</small></div>
 </div>
-</div>
-<div id="destacatsGrid"></div>
-<a href="immobles.html?op=venda" style="align-self: center; font-size: 16px; font-weight: 700; color: #FFFFFF">Veure tots els immobles →</a>
 </div>
 </section>
 
-<section id="serveis" style="background: #F3F5FA; position: relative; overflow: hidden; z-index: 0">
-<svg viewBox="0 0 1560 360" aria-hidden="true" style="position: absolute; right: 0; bottom: 0; width: 760px; max-width: 70%; height: auto; z-index: -1; opacity: 0.25; color: #13285B">
-<path d="M0 235 L740 77 V360 M608 360 V145 L875 216 V360 M1250 360 V118 L1355 88 V360 M1355 205 L1559 142" fill="none" stroke="#E8832F" stroke-width="6" stroke-linejoin="round"></path>
-<path d="M797 360 V133 L1080 203 V360 M1080 258 L1208 222 M1208 360 V3 L1425 75 V360 M1355 208 L1559 258" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"></path>
-</svg>
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
-<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #A8500C">ELS NOSTRES SERVEIS</span>
-<h2 style="font-size: 44px; line-height: 1.15; font-weight: 800">Com el podem <span style="color: #D9690F">ajudar?</span></h2>
-<p style="font-size: 19px; line-height: 1.6; color: #3E4C70; max-width: 560px">Un tracte proper, una gestió transparent i compromís amb el seu immoble.</p>
-<p style="font-family: Montserrat, sans-serif; font-size: 16px; font-weight: 600; color: #13285B; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px">
-<span>Professionalitat</span><span aria-hidden="true" style="width: 7px; height: 7px; background: #E8832F"></span><span>Proximitat</span><span aria-hidden="true" style="width: 7px; height: 7px; background: #E8832F"></span><span>Transparència</span>
-</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; padding-top: 6px">
-<a href="#contacte" style="font-size: 16px; font-weight: 700; text-decoration: none; background: #E8832F; color: #13285B; padding: 16px 28px; border-radius: 6px">Demani una valoració</a>
+<section class="sec" id="immobles">
+<div class="wrap">
+<div class="imm-hd">
+<div><span class="kick rv">Els nostres immobles</span><h2 class="h2 rv d1">Cases i pisos <em>disponibles</em></h2></div>
+<div class="tabs rv d2"><a href="immobles.html?op=venda">En venda <span id="nVenda"></span></a><a href="immobles.html?op=lloguer">En lloguer <span id="nLloguer"></span></a></div>
 </div>
+<div id="destacatsGrid" class="rv d2"></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 24px; max-width: 920px">
+</section>
 
-<article style="background: #FFFFFF; border-radius: 12px; padding: 28px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; box-shadow: 0 1px 2px rgba(19,40,91,0.08)">
-<svg width="76" height="76" viewBox="0 0 64 64" fill="none" stroke="#E8832F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 32 32 10l26 22"></path><path d="M44 20v-8h6v14"></path><path d="M12 28v26h40V28"></path><path d="M26 54V38h12v16"></path></svg>
-<div style="flex: 1 1 240px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; border-left: 3px solid #E8832F; padding-left: 24px; overflow-wrap: anywhere">
-<h3 style="font-size: 24px; line-height: 1.2; font-weight: 700">Compravenda</h3>
-<p style="font-size: 17px; line-height: 1.6; color: #3E4C70">L'acompanyem en la valoració, promoció i gestió del seu immoble, des del primer contacte fins a la signatura.</p>
+<section class="sec soft" id="qui-soc">
+<div class="wrap who">
+<div class="photo rv">
+<img src="boris.jpg" alt="Boris Fabricio Guaillas, responsable de FAB Serveis Immobiliaris" width="533" height="650" loading="lazy">
 </div>
+<div>
+<span class="kick rv">Qui soc</span>
+<h2 class="h2 rv d1">Hola, soc en <em>Boris</em></h2>
+<p class="lead rv d2">FAB neix de més de sis anys d'experiència al sector immobiliari, a Santa Coloma de Farners i Girona. El meu objectiu és facilitar-li totes les tramitacions del seu immoble perquè pugui decidir amb tranquil·litat i seguretat.</p>
+<p class="rv d2">He treballat com a agent immobiliari i com a administrador de comunitats, i els últims anys he gestionat macrocomunitats amb més de 150 propietaris. D'aquí em ve la manera de treballar: eficient, resolutiva i informant de tot en cada pas.</p>
+<p class="quote rv d3">«Em caracteritzo per la capacitat d'anàlisi, la perseverància i la proximitat.»</p>
+<p class="sign rv d3">Boris Fabricio Guaillas<span>Responsable de FAB Serveis Immobiliaris</span></p>
+<div class="creds rv d3"><span>API núm. 15047</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec dark" id="trajectoria">
+<div class="wrap">
+<span class="kick rv">La meva trajectòria</span>
+<h2 class="h2 rv d1">Experiència feta <em>a peu de carrer</em></h2>
+<div class="tl">
+<div class="it rv"><b>2019</b><h3>Agent immobiliari</h3><p>Comença la meva trajectòria a Santa Coloma de Farners, en la compravenda d'habitatges.</p></div>
+<div class="it rv d1"><b>2022</b><h3>Agent i administrador</h3><p>Combino la venda d'immobles amb la gestió de comunitats de propietaris.</p></div>
+<div class="it rv d2"><b>2024</b><h3>Macrocomunitats a Girona</h3><p>Administro macrocomunitats amb més de 150 propietaris.</p></div>
+<div class="it now rv d3"><b>2026</b><h3>Neix FAB</h3><p>Inicio el meu propi projecte, amb oficina a Santa Coloma de Farners.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="serveis">
+<div class="wrap">
+<span class="kick rv">Serveis</span>
+<h2 class="h2 rv d1">Com el puc <em>ajudar?</em></h2>
+<div class="srv">
+<article class="rv">
+<svg class="deco" viewBox="0 0 100 120" aria-hidden="true"><path d="M10 120V40L50 10V120M50 60L90 75V120" fill="none" stroke="#13285B" stroke-width="6"/></svg>
+<span class="num">01</span>
+<h3>Compravenda</h3>
+<p>L'acompanyo en la valoració, la promoció i la gestió del seu immoble, des del primer contacte fins a la signatura.</p>
+<ul><li>Estudi de mercat i preu de sortida realista</li><li>Fotos, renders i vídeo de presentació de l'immoble</li><li>Difusió a web, xarxes i portals</li><li>Visites, negociació i acompanyament fins a la notaria</li></ul>
+<a href="valoracio.html" class="btn btn-or">Demani una valoració</a>
 </article>
-
-<article style="background: #FFFFFF; border-radius: 12px; padding: 28px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; box-shadow: 0 1px 2px rgba(19,40,91,0.08)">
-<svg width="76" height="76" viewBox="0 0 64 64" fill="none" stroke="#E8832F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="32" cy="18" r="8"></circle><path d="M18 54v-8a14 14 0 0 1 28 0v8z"></path><circle cx="12" cy="28" r="5"></circle><path d="M4 52v-4a8 8 0 0 1 8-8"></path><circle cx="52" cy="28" r="5"></circle><path d="M60 52v-4a8 8 0 0 0-8-8"></path></svg>
-<div style="flex: 1 1 240px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; border-left: 3px solid #E8832F; padding-left: 24px; overflow-wrap: anywhere">
-<h3 style="font-size: 24px; line-height: 1.2; font-weight: 700">Administració de comunitats</h3>
-<p style="font-size: 17px; line-height: 1.6; color: #3E4C70">Gestió econòmica i administrativa, seguiment d'incidències, manteniment i organització de juntes.</p>
-</div>
-</article>
-
-</div>
-</div>
-</section>
-
-<section id="per-que-fab" style="background: #FFFFFF; position: relative; overflow: hidden; z-index: 0">
-<svg viewBox="0 0 1560 360" aria-hidden="true" style="position: absolute; left: 0; bottom: 0; width: 760px; max-width: 70%; height: auto; z-index: -1; opacity: 0.22; color: #13285B; transform: scaleX(-1)">
-<path d="M0 235 L740 77 V360 M608 360 V145 L875 216 V360 M1250 360 V118 L1355 88 V360 M1355 205 L1559 142" fill="none" stroke="#E8832F" stroke-width="6" stroke-linejoin="round"></path>
-<path d="M797 360 V133 L1080 203 V360 M1080 258 L1208 222 M1208 360 V3 L1425 75 V360 M1355 208 L1559 258" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"></path>
-</svg>
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 180px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
-<div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px">
-<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #A8500C">PER QUÈ FAB</span>
-<h2 style="font-size: 40px; line-height: 1.15; font-weight: 700">Tres compromisos en cada gestió</h2>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 40px 40px">
-<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<div style="width: 48px; height: 6px; background: #E8832F"></div>
-<h3 style="font-size: 24px; font-weight: 700; padding-top: 8px">Professionalitat</h3>
-<p style="font-size: 17px; line-height: 1.6; color: #3E4C70">Més de sis anys al sector ens permeten unir el coneixement del mercat immobiliari amb una gestió rigorosa d'immobles i comunitats.</p>
-</div>
-<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<div style="width: 48px; height: 6px; background: #E8832F"></div>
-<h3 style="font-size: 24px; font-weight: 700; padding-top: 8px">Proximitat</h3>
-<p style="font-size: 17px; line-height: 1.6; color: #3E4C70">Un tracte proper i directe, des de Santa Coloma de Farners, per resoldre els seus dubtes en cada pas.</p>
-</div>
-<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<div style="width: 48px; height: 6px; background: #E8832F"></div>
-<h3 style="font-size: 24px; font-weight: 700; padding-top: 8px">Transparència</h3>
-<p style="font-size: 17px; line-height: 1.6; color: #3E4C70">Una gestió clara: li expliquem cada pas i cada cost, sense sorpreses ni lletra petita.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section id="qui-som" style="background: #F3F5FA; position: relative; overflow: hidden; z-index: 0">
-<svg viewBox="0 0 1560 360" aria-hidden="true" style="position: absolute; right: 0; bottom: 0; width: 640px; max-width: 70%; height: auto; z-index: -1; opacity: 0.22; color: #13285B">
-<path d="M0 235 L740 77 V360 M608 360 V145 L875 216 V360 M1250 360 V118 L1355 88 V360 M1355 205 L1559 142" fill="none" stroke="#E8832F" stroke-width="6" stroke-linejoin="round"></path>
-<path d="M797 360 V133 L1080 203 V360 M1080 258 L1208 222 M1208 360 V3 L1425 75 V360 M1355 208 L1559 258" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"></path>
-</svg>
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 64px">
-<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<h2 style="font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #A8500C">QUI HI HA DARRERE DE FAB</h2>
-<p style="font-size: 18px; line-height: 1.7; color: #3E4C70">FAB és un projecte que neix amb més de sis anys d'experiència al sector immobiliari, desenvolupada a Santa Coloma de Farners i Girona. El nostre objectiu principal és facilitar-li totes les tramitacions vinculants al seu immoble, perquè pugui decidir amb tranquil·litat i seguretat.</p>
-<p style="font-size: 18px; line-height: 1.7; color: #3E4C70">Sóc en Boris i em caracteritzo per la capacitat d'anàlisi, la perseverància i la proximitat.</p>
-<p style="font-size: 20px; line-height: 1.6; font-weight: 600; color: #13285B">Si busca algú que l'acompanyi, el guiï i li proporcioni la millor solució, aquesta és la seva immobiliària.</p>
-<a href="#contacte" style="align-self: flex-start; font-size: 16px; font-weight: 700; text-decoration: none; background: #E8832F; color: #13285B; padding: 14px 24px; border-radius: 6px; margin-top: 8px">Parlem-ne</a>
-</div>
-<div style="flex: 1 1 320px; max-width: 460px; min-width: 0; background: #13285B; border-radius: 12px; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
-<span style="font-family: Montserrat, sans-serif; font-size: 112px; font-weight: 800; line-height: 1; color: #E8832F">+6</span>
-<span style="font-size: 20px; font-weight: 600; line-height: 1.35; color: #FFFFFF">anys d'experiència al sector immobiliari</span>
-<div style="width: 100%; height: 2px; background: #E8832F; margin: 8px 0"></div>
-<div style="display: flex; flex-direction: column; gap: 4px; font-size: 15px; font-weight: 600; letter-spacing: 0.1em; color: #F2A25E; overflow-wrap: anywhere"><span>SANTA COLOMA DE FARNERS</span><span>GIRONA</span></div>
-</div>
-</div>
-</section>
-
-<section id="com-treballem" style="background: #13285B; color: #FFFFFF; position: relative; overflow: hidden; z-index: 0">
-<svg viewBox="0 0 1560 360" aria-hidden="true" style="position: absolute; right: 0; bottom: 0; width: 900px; max-width: 80%; height: auto; z-index: -1; opacity: 0.3; color: #FFFFFF">
-<path d="M0 235 L740 77 V360 M608 360 V145 L875 216 V360 M1250 360 V118 L1355 88 V360 M1355 205 L1559 142" fill="none" stroke="#E8832F" stroke-width="6" stroke-linejoin="round"></path>
-<path d="M797 360 V133 L1080 203 V360 M1080 258 L1208 222 M1208 360 V3 L1425 75 V360 M1355 208 L1559 258" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"></path>
-</svg>
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
-<div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
-<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #F2A25E">COM TREBALLEM</span>
-<h2 style="font-size: 40px; line-height: 1.15; font-weight: 700; color: #FFFFFF">El seu immoble, pas a pas</h2>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 32px">
-<div style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 14px; border-top: 2px solid #E8832F; padding-top: 24px">
-<span style="font-family: Montserrat, sans-serif; font-size: 44px; font-weight: 800; color: #F2A25E; line-height: 1">01</span>
-<h3 style="font-size: 22px; font-weight: 700; color: #FFFFFF">Valoració i estratègia</h3>
-<p style="font-size: 16px; line-height: 1.6; color: #D3DBEE">Analitzem l'immoble i el mercat de la zona per fixar un preu de sortida competitiu i realista, i definim l'estratègia que millor s'adapta al seu cas.</p>
-<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
-<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: #FFFFFF"><span style="flex: none; width: 8px; height: 8px; background: #E8832F; margin-top: 7px"></span>Estudi de mercat i preu de sortida</li>
-<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: #FFFFFF"><span style="flex: none; width: 8px; height: 8px; background: #E8832F; margin-top: 7px"></span>Revisió de la documentació de l'immoble</li>
-<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: #FFFFFF"><span style="flex: none; width: 8px; height: 8px; background: #E8832F; margin-top: 7px"></span>Pla de venda o lloguer a mida</li>
-</ul>
-</div>
-<div style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 14px; border-top: 2px solid #E8832F; padding-top: 24px">
-<span style="font-family: Montserrat, sans-serif; font-size: 44px; font-weight: 800; color: #F2A25E; line-height: 1">02</span>
-<h3 style="font-size: 22px; font-weight: 700; color: #FFFFFF">Promoció i visites</h3>
-<p style="font-size: 16px; line-height: 1.6; color: #D3DBEE">Preparem la presentació de l'immoble i el donem a conèixer als compradors o llogaters adequats, mantenint-lo informat en tot moment.</p>
-<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
-<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: #FFFFFF"><span style="flex: none; width: 8px; height: 8px; background: #E8832F; margin-top: 7px"></span>Presentació i difusió de l'immoble</li>
-<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: #FFFFFF"><span style="flex: none; width: 8px; height: 8px; background: #E8832F; margin-top: 7px"></span>Selecció i filtratge d'interessats</li>
-<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: #FFFFFF"><span style="flex: none; width: 8px; height: 8px; background: #E8832F; margin-top: 7px"></span>Coordinació de visites i seguiment</li>
-</ul>
-</div>
-<div style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 14px; border-top: 2px solid #E8832F; padding-top: 24px">
-<span style="font-family: Montserrat, sans-serif; font-size: 44px; font-weight: 800; color: #F2A25E; line-height: 1">03</span>
-<h3 style="font-size: 22px; font-weight: 700; color: #FFFFFF">Negociació i signatura</h3>
-<p style="font-size: 16px; line-height: 1.6; color: #D3DBEE">Negociem les condicions amb totes les parts i ens encarreguem de les tramitacions vinculants, des de la reserva fins a la signatura.</p>
-<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
-<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: #FFFFFF"><span style="flex: none; width: 8px; height: 8px; background: #E8832F; margin-top: 7px"></span>Negociació d'ofertes i condicions</li>
-<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: #FFFFFF"><span style="flex: none; width: 8px; height: 8px; background: #E8832F; margin-top: 7px"></span>Revisió dels contractes i la documentació</li>
-<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: #FFFFFF"><span style="flex: none; width: 8px; height: 8px; background: #E8832F; margin-top: 7px"></span>Acompanyament en la signatura i en les gestions posteriors</li>
-</ul>
-</div>
-</div>
-</div>
-</section>
-
-<section id="comunitats" style="background: #F3F5FA">
-<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; box-sizing: border-box">
-<article style="background: #FFFFFF; border-radius: 12px; padding: 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 32px 48px; box-shadow: 0 1px 2px rgba(19,40,91,0.08)">
-<svg width="104" height="104" viewBox="0 0 64 64" fill="none" stroke="#E8832F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="32" cy="18" r="8"></circle><path d="M18 54v-8a14 14 0 0 1 28 0v8z"></path><circle cx="12" cy="28" r="5"></circle><path d="M4 52v-4a8 8 0 0 1 8-8"></path><circle cx="52" cy="28" r="5"></circle><path d="M60 52v-4a8 8 0 0 0-8-8"></path></svg>
-<div style="flex: 1 1 360px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; border-left: 3px solid #E8832F; padding-left: 32px; overflow-wrap: anywhere">
-<h2 style="font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #A8500C">ELS NOSTRES SERVEIS · COMUNITATS</h2>
-<h3 style="font-size: 34px; line-height: 1.2; font-weight: 800">Administració de comunitats</h3>
-<p style="font-size: 18px; line-height: 1.65; color: #3E4C70">Gestionem la seva comunitat de propietaris amb dedicació, rigor i proximitat, perquè els veïns visquin tranquils i l'edifici estigui sempre ben cuidat.</p>
-<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 32px">
-<li style="flex: 1 1 240px; min-width: 0; display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.5"><span style="flex: none; width: 10px; height: 10px; background: #E8832F; margin-top: 7px"></span>Gestió econòmica i administrativa</li>
-<li style="flex: 1 1 240px; min-width: 0; display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.5"><span style="flex: none; width: 10px; height: 10px; background: #E8832F; margin-top: 7px"></span>Seguiment d'incidències</li>
-<li style="flex: 1 1 240px; min-width: 0; display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.5"><span style="flex: none; width: 10px; height: 10px; background: #E8832F; margin-top: 7px"></span>Manteniment de l'edifici</li>
-<li style="flex: 1 1 240px; min-width: 0; display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.5"><span style="flex: none; width: 10px; height: 10px; background: #E8832F; margin-top: 7px"></span>Organització de juntes</li>
-</ul>
-<a href="#contacte" style="align-self: flex-start; font-size: 16px; font-weight: 700; text-decoration: none; background: #E8832F; color: #13285B; padding: 16px 28px; border-radius: 6px; margin-top: 6px">Sol·liciti una proposta</a>
-</div>
+<article class="rv d1">
+<svg class="deco" viewBox="0 0 100 120" aria-hidden="true"><path d="M10 120V20H60V120M60 50H90V120M22 40h12M22 60h12M22 80h12" fill="none" stroke="#13285B" stroke-width="6"/></svg>
+<span class="num">02</span>
+<h3>Administració de comunitats</h3>
+<p>Gestiono la seva comunitat amb dedicació i rigor, perquè els veïns visquin tranquils i l'edifici estigui sempre ben cuidat.</p>
+<ul><li>Persona de referència per a la comunitat</li><li>Gestió econòmica i administrativa</li><li>Seguiment automàtic d'incidències</li><li>Organització de juntes, amb sales de reunions</li></ul>
+<a href="#contacte" class="btn btn-or" data-servei="1">Sol·liciti una proposta</a>
 </article>
 </div>
-</section>
-
-<section id="incidencies" style="background: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px 56px">
-<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #A8500C">ÀREA DE CLIENTS · COMUNITATS</span>
-<h2 style="font-size: 40px; line-height: 1.15; font-weight: 700">Notifiqui una <span style="color: #D9690F">incidència</span></h2>
-</div>
-<p style="font-size: 18px; line-height: 1.65; color: #3E4C70">Si la seva comunitat forma part de la nostra cartera de clients, podrà informar-nos de qualsevol incidència directament des d'aquesta pàgina, amb el seu accés personal.</p>
-<div style="display: flex; align-items: center; gap: 14px; background: #13285B; color: #FFFFFF; border-radius: 10px; padding: 18px 22px; align-self: flex-start; max-width: 100%; box-sizing: border-box">
-<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E8832F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
-<span style="font-size: 16px; font-weight: 600; line-height: 1.4">Servei exclusiu per a clients de FAB</span>
-</div>
-<p style="font-size: 16px; line-height: 1.6; color: #3E4C70">Encara no som els administradors de la seva comunitat? Estarem encantats d'explicar-li com treballem.</p>
-<a href="#contacte" style="align-self: flex-start; font-size: 16px; font-weight: 700; text-decoration: none; background: #E8832F; color: #13285B; padding: 16px 28px; border-radius: 6px">Sol·liciti una proposta</a>
-</div>
-<form aria-label="Formulari d'incidències, disponible només per a clients" style="flex: 1 1 440px; min-width: 0; background: #F3F5FA; border: 1px dashed #7B88A8; border-radius: 12px; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
-<p style="display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: #3E4C70">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A8500C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
-Disponible només per a clients amb accés
-</p>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<label for="inc-comunitat" style="font-size: 14px; font-weight: 600; color: #3E4C70">Comunitat</label>
-<input id="inc-comunitat" type="text" disabled style="width: 100%; box-sizing: border-box; font-family: Inter, sans-serif; font-size: 16px; padding: 14px 16px; border: 1px solid #C5CCDD; border-radius: 6px; background: #E9EDF5; color: #5B6787; cursor: not-allowed">
-</div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<label for="inc-nom" style="font-size: 14px; font-weight: 600; color: #3E4C70">Nom i cognoms</label>
-<input id="inc-nom" type="text" disabled style="width: 100%; box-sizing: border-box; font-family: Inter, sans-serif; font-size: 16px; padding: 14px 16px; border: 1px solid #C5CCDD; border-radius: 6px; background: #E9EDF5; color: #5B6787; cursor: not-allowed">
-</div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<label for="inc-descripcio" style="font-size: 14px; font-weight: 600; color: #3E4C70">Descripció de la incidència</label>
-<textarea id="inc-descripcio" rows="4" disabled style="width: 100%; box-sizing: border-box; font-family: Inter, sans-serif; font-size: 16px; padding: 14px 16px; border: 1px solid #C5CCDD; border-radius: 6px; background: #E9EDF5; color: #5B6787; resize: none; cursor: not-allowed"></textarea>
-</div>
-<button type="button" disabled style="font-family: Montserrat, sans-serif; font-size: 16px; font-weight: 700; background: #C5CCDD; color: #3E4C70; border: 0; padding: 16px 28px; border-radius: 6px; cursor: not-allowed; align-self: flex-start">Enviï la incidència</button>
-</form>
 </div>
 </section>
 
-<section id="contacte" style="background: #FFFFFF; position: relative; overflow: hidden; z-index: 0">
-<svg viewBox="0 0 1560 360" aria-hidden="true" style="position: absolute; left: 0; bottom: 0; width: 700px; max-width: 70%; height: auto; z-index: -1; opacity: 0.2; color: #13285B; transform: scaleX(-1)">
-<path d="M0 235 L740 77 V360 M608 360 V145 L875 216 V360 M1250 360 V118 L1355 88 V360 M1355 205 L1559 142" fill="none" stroke="#E8832F" stroke-width="6" stroke-linejoin="round"></path>
-<path d="M797 360 V133 L1080 203 V360 M1080 258 L1208 222 M1208 360 V3 L1425 75 V360 M1355 208 L1559 258" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"></path>
+<section class="sec soft" id="com-treballo">
+<div class="wrap">
+<span class="kick rv">Com treballo</span>
+<h2 class="h2 rv d1">El seu immoble, <em>pas a pas</em></h2>
+<div class="steps">
+<div class="step rv"><b>01</b><h3>Valoració i estratègia</h3><p>Analitzo l'immoble i el mercat de la zona per fixar un preu competitiu i realista, i defineixo l'estratègia que millor s'adapta al seu cas.</p></div>
+<div class="step rv d1"><b>02</b><h3>Promoció i visites</h3><p>Preparo la presentació de l'immoble, el dono a conèixer als compradors adequats i el mantinc informat en tot moment.</p></div>
+<div class="step rv d2"><b>03</b><h3>Negociació i signatura</h3><p>Negocio les condicions i m'encarrego de les tramitacions, des de la reserva fins a la signatura i les gestions posteriors.</p></div>
+</div>
+<div class="vals rv"><span>Professionalitat</span><i></i><span>Proximitat</span><i></i><span>Transparència</span></div>
+</div>
+</section>
+
+<section class="sec" id="zona">
+<div class="wrap zone">
+<div>
+<span class="kick rv">Zona on treballem</span>
+<h2 class="h2 rv d1">Des de Santa Coloma de Farners <em>a Girona</em></h2>
+<p class="lead rv d2">Conec el mercat de cada poble perquè hi treballo cada dia. Des de l'oficina de Santa Coloma de Farners arribo a tota la comarca de la Selva i a Girona i rodalies.</p>
+</div>
+<div class="map rv d1">
+<svg viewBox="40 90 560 480" role="img" aria-label="Mapa de la zona: Santa Coloma de Farners, Girona i pobles del voltant">
+<defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E8832F" stop-opacity=".16"/><stop offset="1" stop-color="#E8832F" stop-opacity="0"/></radialGradient></defs>
+<rect x="40" y="90" width="560" height="480" fill="#F7F8FC"/>
+<path d="M60 180 C140 150 220 200 300 170 S440 120 590 150" fill="none" stroke="#C7D7EE" stroke-width="7" stroke-linecap="round"/>
+<path d="M90 470 C170 430 240 380 300 330 S420 240 470 160" fill="none" stroke="#E3E8F2" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>
+<circle cx="171" cy="411" r="190" fill="url(#g)"/>
+<circle cx="433" cy="137" r="120" fill="url(#g)"/>
+<g fill="#13285B">
+<circle cx="383" cy="146" r="5"/><circle cx="121" cy="190" r="5"/><circle cx="525" cy="347" r="5"/><circle cx="253" cy="498" r="5"/><circle cx="301" cy="531" r="5"/><circle cx="292" cy="167" r="5"/><circle cx="290" cy="354" r="5"/><circle cx="208" cy="308" r="5"/><circle cx="465" cy="227" r="5"/>
+</g>
+<g class="t">
+<text x="372" y="172">Salt</text><text x="108" y="214">Anglès</text><text x="470" y="374">Cassà de la Selva</text><text x="263" y="502">Riudarenes</text><text x="312" y="535">Sils</text><text x="262" y="193">Bescanó</text><text x="300" y="358">Vilobí d'Onyar</text><text x="216" y="300">Brunyola</text><text x="476" y="231">Quart</text>
+</g>
+<circle class="pulse" cx="433" cy="137" r="10" fill="#E8832F"/><circle cx="433" cy="137" r="8" fill="#13285B" stroke="#fff" stroke-width="3"/>
+<text class="t big" x="450" y="128">Girona</text>
+<circle class="pulse" cx="171" cy="411" r="12" fill="#E8832F"/><circle cx="171" cy="411" r="10" fill="#E8832F" stroke="#fff" stroke-width="3"/>
+<text class="t big" x="70" y="448">Santa Coloma</text><text class="t big" x="70" y="467">de Farners · FAB</text>
 </svg>
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px">
-<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #A8500C">CONTACTE</span>
-<h2 style="font-size: 40px; line-height: 1.15; font-weight: 700">Parlem del seu immoble</h2>
-<p style="font-size: 18px; line-height: 1.6; color: #3E4C70">Deixi'ns les seves dades i el tornarem a trucar. També ens pot trucar o escriure directament.</p>
 </div>
-<dl style="margin: 0; display: flex; flex-direction: column; gap: 20px">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<dt style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: #A8500C">TELÈFON</dt>
-<dd style="margin: 0; font-size: 19px; font-weight: 600; display: flex; align-items: center; gap: 12px">
-<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E8832F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"></path></svg>
-<a href="tel:650369778" style="text-decoration: none">650 369 778</a>
-</dd>
 </div>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<dt style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: #A8500C">CORREU ELECTRÒNIC</dt>
-<dd style="margin: 0; font-size: 19px; font-weight: 600; display: flex; align-items: center; gap: 12px">
-<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E8832F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
-<a href="mailto:boris-fab@fabimmo.com" style="text-decoration: none; overflow-wrap: anywhere">boris-fab@fabimmo.com</a>
-</dd>
+</section>
+
+<section class="sec soft" id="incidencies" style="padding-top:0;background:linear-gradient(#fff 50%,var(--soft) 50%)">
+<div class="wrap">
+<div class="inc rv">
+<div><span class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Àrea de clients · Comunitats</span>
+<h3>Notifiqui una incidència de la seva comunitat</h3>
+<p>Si la seva comunitat forma part de la cartera de FAB, podrà informar-me de qualsevol incidència amb el seu accés personal i seguir-ne l'estat.</p></div>
+<a href="#contacte" class="btn btn-ln" data-servei="1">Encara no és client? Parlem-ne</a>
 </div>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<dt style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: #A8500C">HORARI</dt>
-<dd style="margin: 0; font-size: 19px; font-weight: 600; display: flex; align-items: center; gap: 12px">
-<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E8832F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
-<span>Dilluns a divendres, de 09:00 a 18:00</span>
-</dd>
 </div>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<dt style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: #A8500C">ADREÇA</dt>
-<dd style="margin: 0; font-size: 19px; font-weight: 600; display: flex; align-items: center; gap: 12px">
-<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E8832F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Ctra.+de+Sils+39+Santa+Coloma+de+Farners" target="_blank" rel="noopener" style="text-decoration: none">Ctra. de Sils, 39 (Eix de Negoci)<br>Santa Coloma de Farners</a>
-</dd>
-</div>
+</section>
+
+<section class="sec soft" id="on-som" style="padding-top:40px">
+<div class="wrap">
+<span class="kick rv">On som</span>
+<h2 class="h2 rv d1">Vingui a veure'ns <em>a l'oficina</em></h2>
+<div class="where rv d2">
+<dl class="info">
+<div><dt>ADREÇA</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Ctra.+de+Sils+39+Santa+Coloma+de+Farners" target="_blank" rel="noopener">Ctra. de Sils, 39 (Eix de Negoci)<br>17430 Santa Coloma de Farners</a></dd></div>
+<div><dt>HORARI</dt><dd>Dilluns a divendres<br>de 09:00 a 18:00</dd></div>
+<div><dt>TELÈFON I WHATSAPP</dt><dd><a href="tel:+34650369778">650 369 778</a></dd></div>
+<div><dt>CORREU</dt><dd><a href="mailto:boris-fab@fabimmo.com">boris-fab@fabimmo.com</a></dd></div>
 </dl>
-</div>
-<form id="contactForm" style="flex: 1 1 440px; min-width: 0; background: #F3F5FA; border-radius: 12px; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<label for="nom" style="font-size: 14px; font-weight: 600">Nom i cognoms</label>
-<input id="nom" type="text" name="nom" required autocomplete="name" style="width: 100%; box-sizing: border-box; font-family: Inter, sans-serif; font-size: 16px; padding: 14px 16px; border: 1px solid #7B88A8; border-radius: 6px; background: #FFFFFF; color: #13285B">
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 20px">
-<div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
-<label for="telefon" style="font-size: 14px; font-weight: 600">Telèfon</label>
-<input id="telefon" type="tel" name="telefon" autocomplete="tel" style="width: 100%; box-sizing: border-box; font-family: Inter, sans-serif; font-size: 16px; padding: 14px 16px; border: 1px solid #7B88A8; border-radius: 6px; background: #FFFFFF; color: #13285B">
-</div>
-<div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
-<label for="correu" style="font-size: 14px; font-weight: 600">Correu electrònic</label>
-<input id="correu" type="email" name="correu" required autocomplete="email" style="width: 100%; box-sizing: border-box; font-family: Inter, sans-serif; font-size: 16px; padding: 14px 16px; border: 1px solid #7B88A8; border-radius: 6px; background: #FFFFFF; color: #13285B">
+<iframe title="Mapa de l'oficina de FAB a Santa Coloma de Farners" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Ctra.%20de%20Sils%2039%2C%20Santa%20Coloma%20de%20Farners&amp;z=15&amp;output=embed"></iframe>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<label for="servei" style="font-size: 14px; font-weight: 600">En què el podem ajudar?</label>
-<select id="servei" style="width: 100%; box-sizing: border-box; font-family: Inter, sans-serif; font-size: 16px; padding: 14px 16px; border: 1px solid #7B88A8; border-radius: 6px; background: #FFFFFF; color: #13285B">
-<option>Compravenda d'un immoble</option>
-<option>Administració de la meva comunitat</option>
-<option>Una altra consulta</option>
-</select>
+</section>
+
+<section class="sec dark" id="contacte">
+<div class="wrap contact">
+<div>
+<span class="kick rv">Contacte</span>
+<h2 class="h2 rv d1">Parlem del seu <em>immoble</em></h2>
+<p class="lead rv d2">Deixi'm les seves dades i el trucaré. També em pot escriure directament pel canal que prefereixi.</p>
+<div class="ch rv d3">
+<a href="https://wa.me/34650369778" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="#E8832F"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.1Z"/></svg>WhatsApp · 650 369 778</a>
+<a href="tel:+34650369778"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8832F" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>Truqui'm</a>
+<a href="mailto:boris-fab@fabimmo.com"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8832F" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>boris-fab@fabimmo.com</a>
 </div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<label for="missatge" style="font-size: 14px; font-weight: 600">Missatge</label>
-<textarea id="missatge" rows="4" name="missatge" required style="width: 100%; box-sizing: border-box; font-family: Inter, sans-serif; font-size: 16px; padding: 14px 16px; border: 1px solid #7B88A8; border-radius: 6px; background: #FFFFFF; color: #13285B; resize: vertical"></textarea>
 </div>
-<input type="checkbox" id="botcheck" tabindex="-1" autocomplete="off" style="display: none">
-<button type="submit" id="send" style="font-family: Montserrat, sans-serif; font-size: 16px; font-weight: 700; border: 0; cursor: pointer; background: #E8832F; color: #13285B; padding: 16px 28px; border-radius: 6px; align-self: flex-start">Enviï la consulta</button>
-<p id="formStatus" role="status" aria-live="polite" style="font-size: 14px; color: #3E4C70; margin: 0"></p>
+<form id="contactForm" class="form rv d1">
+<div><label for="nom">Nom i cognoms</label><input id="nom" type="text" name="nom" required autocomplete="name"></div>
+<div class="two">
+<div><label for="telefon">Telèfon</label><input id="telefon" type="tel" name="telefon" autocomplete="tel"></div>
+<div><label for="correu">Correu electrònic</label><input id="correu" type="email" name="correu" required autocomplete="email"></div>
+</div>
+<div><label for="servei">En què el puc ajudar?</label>
+<select id="servei"><option>Compravenda d'un immoble</option><option>Administració de la meva comunitat</option><option>Una altra consulta</option></select></div>
+<div><label for="missatge">Missatge</label><textarea id="missatge" rows="4" name="missatge" required></textarea></div>
+<input type="checkbox" id="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+<button type="submit" id="send" class="btn btn-or">Enviï la consulta</button>
+<p id="formStatus" role="status" aria-live="polite"></p>
 </form>
 </div>
 </section>
 
-<footer style="background: #13285B; color: #D3DBEE">
-<div style="max-width: 1200px; margin: 0 auto; padding: 48px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
-<img src="logo-web-clar.png" alt="FAB Serveis Immobiliaris" style="height: 64px; width: auto; display: block">
-<nav aria-label="Peu de pàgina" style="display: flex; flex-wrap: wrap; gap: 8px 28px">
-<a href="#serveis" style="font-size: 15px; color: #FFFFFF; text-decoration: none; padding: 8px 0">Serveis</a>
-<a href="immobles.html?op=venda" style="font-size: 15px; color: #FFFFFF; text-decoration: none; padding: 8px 0">En venda</a>
-<a href="immobles.html?op=lloguer" style="font-size: 15px; color: #FFFFFF; text-decoration: none; padding: 8px 0">En lloguer</a>
-<a href="#per-que-fab" style="font-size: 15px; color: #FFFFFF; text-decoration: none; padding: 8px 0">Per què FAB</a>
-<a href="#qui-som" style="font-size: 15px; color: #FFFFFF; text-decoration: none; padding: 8px 0">Qui som</a>
-<a href="#contacte" style="font-size: 15px; color: #FFFFFF; text-decoration: none; padding: 8px 0">Contacte</a>
-</nav>
-<p style="font-size: 14px; color: #D3DBEE">© 2026 FAB Serveis Immobiliaris · Ctra. de Sils, 39 · Santa Coloma de Farners · fabimmo.com · Núm. d'identificació API: 15047</p>
+<footer>
+<div class="wrap">
+<img src="logo-web-clar.png" alt="FAB Serveis Immobiliaris">
+<nav aria-label="Peu de pàgina"><a href="immobles.html?op=venda">En venda</a><a href="immobles.html?op=lloguer">En lloguer</a><a href="#qui-soc">Qui soc</a><a href="#serveis">Serveis</a><a href="#zona">Zona</a><a href="#contacte">Contacte</a></nav>
+<a class="ig" href="https://www.instagram.com/immo_fab/" target="_blank" rel="noopener" aria-label="Instagram de FAB: @immo_fab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@immo_fab</a>
+<small>© 2026 FAB Serveis Immobiliaris · Ctra. de Sils, 39 · Santa Coloma de Farners · fabimmo.com · Núm. d'identificació API: 15047</small>
 </div>
 </footer>
 
-</div>
+
+<aside id="pop" aria-label="Vol que el truqui?" aria-hidden="true">
+<button type="button" class="x" id="popX" aria-label="Tancar">×</button>
+<h3>Vol que el truqui?</h3>
+<p>Deixi'm el seu nom i telèfon i el truco sense compromís.</p>
+<form id="popForm">
+<input id="popNom" type="text" placeholder="Nom" aria-label="Nom" required autocomplete="name">
+<input id="popTel" type="tel" placeholder="Telèfon" aria-label="Telèfon" required autocomplete="tel">
+<button type="submit" class="btn btn-or" id="popSend">Truqui'm</button>
+<p id="popSt" role="status" aria-live="polite"></p>
+</form>
+</aside>
+<button type="button" id="popBtn" aria-label="Vol que el truqui? Obrir el formulari"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#13285B" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></button>
+<script>window.FAB_TARGETA='nova'</script>
 <script src="immobles.js?v=202612141605"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-function setMenu(o){$('menuPanel').hidden=!o;$('menuBtn').setAttribute('aria-expanded',o);$('chevUp').hidden=!o;$('chevDown').hidden=o}
-$('menuBtn').addEventListener('click',function(){setMenu($('menuPanel').hidden)});
-document.querySelectorAll('[data-close]').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
-document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault()})});
+var hd=$('hd'),bg=$('burger');
+addEventListener('scroll',function(){hd.classList.toggle('scrolled',scrollY>10)},{passive:true});
+bg.addEventListener('click',function(){var o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){hd.classList.remove('open');bg.setAttribute('aria-expanded',false)})});
+document.querySelectorAll('[data-servei]').forEach(function(a){a.addEventListener('click',function(){$('servei').selectedIndex=+a.getAttribute('data-servei')})});
+// Apareixen en fer scroll
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'}):null;
+document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+// Formulari de contacte
 var WEB3FORMS_KEY='ba2afb10-fc47-41fe-a4f3-07c6c401b167';
 var cf=$('contactForm'),st=$('formStatus'),sb=$('send');
 cf.addEventListener('submit',function(e){
   e.preventDefault();
   if($('botcheck').checked)return;
   sb.disabled=true;sb.style.opacity='.6';st.style.color='#3E4C70';st.textContent='Enviant…';
-  fetch('https://api.web3forms.com/submit',{
-    method:'POST',
-    headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify({
-      access_key:WEB3FORMS_KEY,
-      subject:'Consulta web: '+$('servei').value,
-      from_name:'Web FAB Serveis Immobiliaris',
-      name:$('nom').value,
-      phone:$('telefon').value,
-      email:$('correu').value,
-      servei:$('servei').value,
-      message:$('missatge').value
-    })
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'Consulta web: '+$('servei').value,from_name:'Web FAB Serveis Immobiliaris',name:$('nom').value,phone:$('telefon').value,email:$('correu').value,servei:$('servei').value,message:$('missatge').value})
   }).then(function(r){return r.json()}).then(function(d){
-    if(d&&d.success){cf.reset();st.style.color='#1E7A3E';st.textContent='Gràcies! Hem rebut la seva consulta i el tornarem a trucar aviat.'}
-    else{throw new Error()}
-  }).catch(function(){
-    st.style.color='#B3261E';st.textContent='No s\'ha pogut enviar. Pot trucar-nos al 650 369 778 o escriure a boris-fab@fabimmo.com.';
-  }).then(function(){sb.disabled=false;sb.style.opacity=''});
+    if(d&&d.success){cf.reset();st.style.color='#1E7A3E';st.textContent='Gràcies! He rebut la seva consulta i el trucaré aviat.'}else{throw new Error()}
+  }).catch(function(){st.style.color='#B3261E';st.textContent='No s\'ha pogut enviar. Pot trucar-me al 650 369 778 o escriure a boris-fab@fabimmo.com.'})
+  .then(function(){sb.disabled=false;sb.style.opacity=''});
 });
+// Finestreta «Vol que el truqui?»: surt 1 segon després d'obrir la pàgina; si la tanca, queda un botó petit
+var pop=$('pop'),pb=$('popBtn');
+function popShow(o){pop.classList.toggle('on',o);pop.setAttribute('aria-hidden',!o);pb.classList.toggle('on',!o)}
+var tancat=false;try{tancat=sessionStorage.getItem('fabPop')==='0'}catch(e){}
+setTimeout(function(){tancat?pb.classList.add('on'):popShow(true)},1000);
+$('popX').addEventListener('click',function(){popShow(false);try{sessionStorage.setItem('fabPop','0')}catch(e){}});
+pb.addEventListener('click',function(){popShow(true);$('popNom').focus()});
+$('popForm').addEventListener('submit',function(e){
+  e.preventDefault();var ps=$('popSt'),bt=$('popSend');bt.disabled=true;ps.style.color='#3E4C70';ps.textContent='Enviant…';
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'Web: vol que el truquin',from_name:'Web FAB Serveis Immobiliaris',name:$('popNom').value,phone:$('popTel').value,message:'Petició de trucada des de la finestreta de la web.'})
+  }).then(function(r){return r.json()}).then(function(d){
+    if(d&&d.success){$('popForm').reset();ps.style.color='#1E7A3E';ps.textContent='Gràcies! El trucaré aviat.';try{sessionStorage.setItem('fabPop','0')}catch(e){}}else{throw new Error()}
+  }).catch(function(){ps.style.color='#B3261E';ps.textContent='No s\'ha pogut enviar. Truqui al 650 369 778.'}).then(function(){bt.disabled=false});
+});
+// Immobles destacats
 var IM=window.FAB.IMMOBLES,dg=$('destacatsGrid');
 IM.venda.concat(IM.lloguer).filter(function(x){return x.portada}).sort(function(x,y){return x.portada-y.portada}).slice(0,8).forEach(function(it){dg.appendChild(window.FAB.card(it))});
 $('nVenda').textContent='('+IM.venda.length+')';$('nLloguer').textContent='('+IM.lloguer.length+')';
@@ -399,7 +479,5 @@ var q=new URLSearchParams(location.search).get('interes');
 if(q){$('missatge').value=q;$('servei').selectedIndex=0;history.replaceState(null,'',location.pathname+'#contacte')}
 })();
 </script>
-<!-- Estadístiques de visites (GoatCounter, sense galetes) -->
-<script data-goatcounter="https://fabimmo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
