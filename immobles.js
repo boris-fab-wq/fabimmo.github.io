@@ -45,8 +45,9 @@ var IMMOBLES={venda:[
   fotos:[[L+'cuina.jpg','Cuina equipada'],[L+'sala-balco.jpg','Espai principal amb sortida al balcó'],[L+'sala-cuina.jpg','Espai obert amb cuina'],[L+'sala-passadis.jpg','Vista general del loft'],[L+'cuina-2.jpg','Cuina i sortida al balcó'],[L+'cuina-armari.jpg','Cuina i armari encastat'],[L+'bany.jpg','Bany'],[L+'balco.jpg','Balcó'],[L+'balco-2.jpg','Balcó'],[L+'safareig.jpg','Safareig amb termo elèctric']]},
  {portada:3,carac:['81,50 m²','3 hab.','1 bany'],etiqueta:'PLANTA BAIXA AMB PATI',tipus:['Cases'],estat:'En rehabilitació',fotosReals:true,municipi:'Santa Coloma de Farners',titol:'Planta baixa amb pati, al costat de la plaça Farners',poblacio:'Santa Coloma de Farners (Girona)',preu:'295.000 €',
   detalls:'3 hab. · 1 bany · 81,50 m² útils · Porxo i pati',
-  descripcio:'Habitatge en procés de rehabilitació integral a tocar de la plaça Farners. Ho tindràs tot a peu: comerços, escoles i serveis.\n\nQuè ofereix:\n- Planta baixa amb pati\n- Sala-menjador-cuina oberta amb sortida directa al pati\n- 3 habitacions\n- Bany complet\n- Galeria\n\nUna distribució pensada per al dia a dia, amb acabats d\'obra nova.',
-  fitxa:[['Planta','Baixa'],['Estat','En rehabilitació integral'],['Superfície construïda','101,25 m²'],['Superfície útil','81,50 m²'],['Dormitoris','3'],['Banys','1'],['Exterior','Pati'],['Galeria','Sí']],
+  descripcio:'Habitatge en procés de rehabilitació integral a tocar de la plaça Farners. Ho tindràs tot a peu: comerços, escoles i serveis.\n\nQuè ofereix:\n- Planta baixa amb pati\n- Sala-menjador-cuina oberta amb sortida directa al pati\n- 3 habitacions\n- Bany complet\n- Galeria\n- Certificat energètic: F (80 kWh/m² any) / F (15 kg CO₂/m² any)\n\nUna distribució pensada per al dia a dia, amb acabats d\'obra nova.',
+  fitxa:[['Planta','Baixa'],['Estat','En rehabilitació integral'],['Superfície construïda','101,25 m²'],['Superfície útil','81,50 m²'],['Dormitoris','3'],['Banys','1'],['Exterior','Pati'],['Galeria','Sí'],['Certificat energètic','F (80 kWh/m² any) · F (15 kg CO₂/m² any)']],
+  cee:P+'cee.png',
   planol:{img:P+'planol.jpg?v=2',ample:17.5},
   fotos:[[P+'dormitori.jpg','Dormitori'],[P+'facana.jpg','Façana de l\'edifici'],[P+'sala-cuina.jpg','Sala amb la cuina al fons'],[P+'planol.jpg?v=2','Plànol de l\'habitatge']]}
 ],lloguer:[]};
@@ -124,7 +125,7 @@ var MODAL='<div id="imModal" hidden role="dialog" aria-modal="true" aria-labelle
  '<span id="imCount"></span><p id="imCaption"></p><div id="imThumbs"></div></div>'+
  '<div id="imInfo"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><span id="imEtiqueta"></span>'+
  '<button type="button" id="imClose" aria-label="Tancar">×</button></div>'+
- '<span id="imTipus" class="im-tipus"></span><span id="imPreu"></span><h3 id="imTitol"></h3><p id="imPoblacio"></p><p id="imDesc"></p><ul id="imFitxa"></ul>'+
+ '<span id="imTipus" class="im-tipus"></span><span id="imPreu"></span><h3 id="imTitol"></h3><p id="imPoblacio"></p><p id="imDesc"></p><img id="imCee" alt="Etiqueta de qualificació energètica" style="display:block;width:100%;max-width:340px;height:auto;margin:4px 0 18px;border-radius:6px" hidden><ul id="imFitxa"></ul>'+
  '<p id="imAvis" style="font-size:13px;color:#7B88A8">Imatges orientatives, no contractuals.</p>'+
  '<p id="imLegal" style="font-size:11px;line-height:1.45;color:#9AA3B8;margin:4px 0 14px"></p>'+
  '<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><a href="index.html#contacte" id="imInfoBtn" class="im-btn">Demani informació</a>'+
@@ -160,6 +161,7 @@ function openIm(it){
   setup();cur=it;lastFocus=document.activeElement;var f=fotos(it);
   $('imEtiqueta').textContent=[it.etiqueta,it.estat&&it.estat.toUpperCase()].filter(Boolean).join(' · ');$('imTipus').textContent=tipusPoble(it);$('imTipus').hidden=!it.tipus;$('imPreu').textContent=it.preu||'';$('imTitol').textContent=it.titol||'';
   $('imPoblacio').textContent=it.poblacio||'';$('imDesc').textContent=it.descripcio||it.detalls||'';
+  var ce=$('imCee');if(it.cee){ce.src=it.cee;ce.hidden=false}else{ce.removeAttribute('src');ce.hidden=true}
   var ul=$('imFitxa');ul.innerHTML='';
   (it.fitxa||[]).forEach(function(r){var li=document.createElement('li');li.innerHTML='<span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span>';ul.appendChild(li)});
   var th=$('imThumbs');th.innerHTML='';
