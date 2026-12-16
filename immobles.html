@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="logo-web.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>html{scroll-behavior:smooth}
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#13285B;background:#FFFFFF}
 h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;margin:0}
@@ -19,7 +19,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 [hidden]{display:none!important}
 </style>
-<link rel="stylesheet" href="immobles.css?v=202612100930">
+<link rel="stylesheet" href="immobles.css?v=202612161840">
 </head>
 <body>
 <div style="min-width: 0; background: #FFFFFF">
@@ -81,7 +81,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <section style="background: #FFFFFF">
 <div style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <p id="pCount" role="status" aria-live="polite" style="font-size: 16px; font-weight: 600; color: #3E4C70"></p>
-<div id="pGrid" style="display: flex; flex-wrap: wrap; gap: 28px"></div>
+<div id="pGrid" class="c-grid"></div>
 <div id="pEmpty" hidden style="border: 2px dashed #7B88A8; border-radius: 12px; padding: 40px; box-sizing: border-box; background: #F3F5FA; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
 <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
 <h3 id="pEmptyT" style="font-size: 22px; line-height: 1.25; font-weight: 700"></h3>
@@ -127,6 +127,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .op-tab span{font-weight:500;opacity:.8}
 @media (max-width:640px){#pTitol{font-size:36px!important}#pFiltres{position:static!important}}
 </style>
+<script>window.FAB_TARGETA='nova'</script>
 <script src="immobles.js?v=202612161815"></script>
 <script>
 (function(){

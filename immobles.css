@@ -56,3 +56,20 @@
 #destacatsGrid .im-tag,#destacatsGrid .im-estat{font-size:11px;padding:5px 8px}
 #destacatsGrid .im-estat{left:12px;right:auto;top:42px}
 #destacatsGrid .im-tipus{font-size:11px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Pàgina d'immobles: mateixa targeta que la portada (files de 4, poble · tipus / característiques / preu) */
+.c-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;grid-auto-rows:auto}
+@media (max-width:1000px){.c-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.c-grid{grid-template-columns:1fr}}
+.c-grid .im-card{max-width:none;box-shadow:0 1px 3px rgba(19,40,91,.12);transition:transform .3s,box-shadow .3s}
+.c-grid .im-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(19,40,91,.16)}
+.c-grid .im-photo img{height:170px}
+.c-grid .c-nova{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
+.c-grid .c-nova .im-body{display:contents}
+.c-grid .c-nova .im-body>*{padding-left:20px;padding-right:20px;text-align:center}
+.c-grid .c-poble{padding-top:22px;font:400 20px/1.25 Fraunces,Georgia,serif;letter-spacing:.03em;text-transform:uppercase;color:#13285B;align-self:end}
+.c-grid .c-carac{padding-top:8px;font:600 12px Manrope,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#A8500C}
+.c-grid .c-preu{padding-top:6px;font:600 22px/1.25 Fraunces,Georgia,serif;color:#13285B}
+.c-grid .c-nova .im-acc{justify-content:center;padding:14px 20px 22px;margin:0}
+.c-grid .c-nova .im-tag,.c-grid .c-nova .im-estat{display:none}
+.c-grid .im-link{font-family:Manrope,system-ui,sans-serif}
