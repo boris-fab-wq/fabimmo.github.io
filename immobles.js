@@ -62,6 +62,18 @@ var CASA_ANGLES=
   fotos:[[A+'facana-pati.jpg','Pati i façana posterior'],[A+'planol.jpg','Plànol de la casa (planta baixa i planta primera)'],[A+'cuina.jpg','Cuina'],[A+'bany.jpg','Bany complet'],[A+'facana-carrer.jpg','Façana principal']]}
 ;
 IMMOBLES.venda.push(CASA_ANGLES);
+// Pis de 125 m² a la plaça de la Coma (Cassà de la Selva) · afegit 16-12-2026
+var PC='immobles/pis-placa-coma/';
+IMMOBLES.venda.unshift(
+ {id:'pis-placa-coma',portada:1,carac:['125 m²','Ascensor','2 banys'],etiqueta:'PIS A LA PLAÇA',tipus:['Pisos'],fotosReals:true,municipi:'Cassà de la Selva',titol:'Pis de 125 m² a la plaça de la Coma, amb vistes a la plaça',poblacio:'Cassà de la Selva (Girona)',preu:'240.000 €',
+  detalls:'125 m² · Ascensor · 2 banys · Balcó interior',
+  descripcio:'Pis de 125 m² situat just a la plaça de la Coma, en una ubicació espectacular: grans finestrals amb vistes a la plaça i molta llum natural durant tot el dia.\n\nHo té tot a peu: just al costat del notari, de comerços, restaurants i escoles.\n\nEstà registrat com a habitatge i és un espai ampli i diàfan, a punt perquè cadascú el faci a la seva mida aprofitant tota la superfície.\n\nDistribució:\n- 125 m² per distribuir al seu gust\n- 2 banys\n- Petit balcó a la part interior\n\nAltres característiques:\n- Registrat com a habitatge\n- Edifici amb ascensor\n- Adaptat per a persones amb mobilitat reduïda\n- 2 splits d\'aire condicionat de fred i calor\n- Grans finestrals a la plaça, amb molta llum natural\n\nUn espai amb moltes possibilitats en un dels punts més emblemàtics del poble. Demani informació i vingui a veure\'l.',
+  fitxa:[['Tipus','Pis'],['Superfície','125 m²'],['Ascensor','Sí'],['Estat','Per reformar al seu gust'],['Ús registrat','Habitatge'],['Banys','2'],['Exterior','Petit balcó interior'],['Accessibilitat','Adaptat per a mobilitat reduïda'],['Climatització','2 splits fred/calor'],['Certificat energètic','E (161 kWh/m² any) · E (27 kg CO₂/m² any)']],
+  cee:PC+'cee.jpg',
+  fotos:[[PC+'placa.jpg','Vistes a la plaça de la Coma'],[PC+'sala-principal.jpg','Espai principal amb grans finestres'],[PC+'entrada.jpg','Entrada i espai obert'],[PC+'sala-finestres.jpg','Zona amb finestres a la plaça'],[PC+'zona-posterior.jpg','Zona posterior'],[PC+'zona-posterior-2.jpg','Zona posterior']]}
+);
+IMMOBLES.venda.forEach(function(x,i){if(i&&x.portada)x.portada+=1});
+
 
 // Residencial Salt III (pisos i local): retirats de la web de moment (30-11-2026).
 // Per tornar-los a publicar, afegir ...SALT_III a la llista de venda.
@@ -178,5 +190,6 @@ function closeIm(){if(!ready||$('imModal').hidden)return;$('imModal').hidden=tru
 (function(){var q=new URLSearchParams(location.search).get('disseny');if(!q)return;var k=q.indexOf('.'),id=q.slice(0,k),dades=q.slice(k+1);
   setTimeout(function(){withDz(function(){var D=window.FABDisseny,all=IMMOBLES.venda.concat(IMMOBLES.lloguer||[]);
     var it=all.filter(function(x){return x.planol&&D.slug(x)===id})[0];if(!it)return;openIm(it);D.open(it,D.decode(dades))})},300)})();
+(function(){var q=new URLSearchParams(location.search).get('immoble');if(!q)return;var all=IMMOBLES.venda.concat(IMMOBLES.lloguer||[]);var it=all.filter(function(x){return x.id===q})[0];if(it)setTimeout(function(){openIm(it)},200)})();
 window.FAB={TIPUS:['Obra nova','Cases','Pisos','Pàrquings','Locals'],IMMOBLES:IMMOBLES,card:card,open:openIm};
 })();
