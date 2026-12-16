@@ -124,7 +124,7 @@ function card(it){
   a.className='im-card';
   a.innerHTML='<button type="button" data-open class="im-photo" aria-label="Veure fotos: '+esc(it.titol)+'">'+
     '<img src="'+esc(f[0]?f[0][0]:'')+'" alt="'+esc(it.titol)+'" loading="lazy">'+
-    (it.etiqueta?'<span class="im-tag">'+esc(it.etiqueta)+'</span>':'')+(it.estat?'<span class="im-estat">'+esc(it.estat)+'</span>':'')+
+    /* sense etiquetes a les portades (16-12-2026) */
     (f.length>1?'<span class="im-n">'+f.length+' fotos</span>':'')+'</button>'+
     '<div class="im-body">'+(it.tipus?'<span class="im-tipus">'+esc(tipusPoble(it))+'</span>':'')+'<span class="im-preu">'+esc(it.preu)+'</span><h3>'+esc(it.titol)+'</h3>'+
     '<div class="im-acc"><button type="button" data-open class="im-link">Veure fotos i detalls</button></div></div>';
