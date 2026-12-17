@@ -53,7 +53,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <form id="valForm" style="background: #FFFFFF; border-radius: 12px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 1px 3px rgba(19,40,91,0.12)">
 <div class="camp"><label for="nom">Nom i cognoms</label><input id="nom" type="text" required autocomplete="name"></div>
 <div class="camp"><label for="telefon">Telèfon</label><input id="telefon" type="tel" required autocomplete="tel" inputmode="tel"></div>
-<div class="camp"><label for="correu">Correu electrònic <span style="font-weight: 400; color: #5A6788">(opcional)</span></label><input id="correu" type="email" autocomplete="email"></div>
+<div class="camp"><label for="correu">Correu electrònic</label><input id="correu" type="email" required autocomplete="email"></div>
 <fieldset class="camp opcions-wrap" style="border: 0; margin: 0; padding: 0">
 <legend style="margin-bottom: 8px">Què necessita?</legend>
 <div class="opcions">
@@ -63,7 +63,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <label><input type="radio" name="necessitat" value="Administració de la meva comunitat"> Administració de la meva comunitat</label>
 </div>
 </fieldset>
-<div class="camp"><label for="poblacio">A quina població?</label><input id="poblacio" type="text" required autocomplete="address-level2" placeholder="Ex.: Santa Coloma de Farners"></div>
+<div class="camp"><label for="poblacio">Població</label><input id="poblacio" type="text" required autocomplete="address-level2" placeholder="Ex.: Santa Coloma de Farners"></div>
+<div class="camp" id="campAdreca"><label for="adreca">Adreça de l'immoble</label><input id="adreca" type="text" required autocomplete="street-address" placeholder="Carrer i número"></div>
+<div id="campPisPorta" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px"><div class="camp"><label for="pis">Pis <span style="font-weight: 400; color: #5A6788">(si n'hi ha)</span></label><input id="pis" type="text" placeholder="Ex.: 2n"></div><div class="camp"><label for="porta">Porta <span style="font-weight: 400; color: #5A6788">(si n'hi ha)</span></label><input id="porta" type="text" placeholder="Ex.: 1a"></div></div>
 <div class="camp"><label for="comentaris">Vol afegir alguna cosa? <span style="font-weight: 400; color: #5A6788">(opcional)</span></label><textarea id="comentaris" rows="3" style="resize: vertical"></textarea></div>
 <input type="checkbox" id="botcheck" tabindex="-1" autocomplete="off" style="display: none">
 <button type="submit" id="send" style="font-family: Montserrat, sans-serif; font-size: 17px; font-weight: 700; border: 0; cursor: pointer; background: #E8832F; color: #13285B; padding: 16px 28px; border-radius: 6px">Demani la valoració gratuïta</button>
@@ -91,6 +93,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 var $=function(i){return document.getElementById(i)};
 var WEB3FORMS_KEY='ba2afb10-fc47-41fe-a4f3-07c6c401b167';
 var f=$('valForm'),st=$('formStatus'),sb=$('send');
+function adr(){var c=((f.querySelector('input[name="necessitat"]:checked')||{}).value==='Comprar');$('campAdreca').hidden=c;$('campPisPorta').hidden=c;$('adreca').required=!c}
+f.querySelectorAll('input[name="necessitat"]').forEach(function(r){r.addEventListener('change',adr)});adr();
 f.addEventListener('submit',function(e){
   e.preventDefault();
   if($('botcheck').checked)return;
@@ -105,9 +109,12 @@ f.addEventListener('submit',function(e){
       from_name:'Web FAB · Formulari de valoració',
       name:$('nom').value,
       phone:$('telefon').value,
-      email:$('correu').value||'(no indicat)',
+      email:$('correu').value,
       necessitat:nec,
       poblacio:$('poblacio').value,
+      adreca:$('adreca').value||'(no indicada)',
+      pis:$('pis').value||'-',
+      porta:$('porta').value||'-',
       message:$('comentaris').value||'(sense comentaris)'
     })
   }).then(function(r){return r.json()}).then(function(d){
